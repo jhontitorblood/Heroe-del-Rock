@@ -122,7 +122,9 @@ func _motivo_no_combatir(n: Dictionary, bloqueo: String) -> String:
 
 
 func _combatir(n: Dictionary) -> void:
-	UI.dialogo(self, n.get("dialogo_antes", []), func():
+	# El diálogo de presentación solo se muestra mientras el combate no se haya ganado
+	var dlg: Array = [] if Estado.nodo_vencido(n["id"]) else n.get("dialogo_antes", [])
+	UI.dialogo(self, dlg, func():
 		Estado.d["energia"] = int(Estado.d["energia"]) - Estado.costo_nodo(n)
 		Estado.guardar()
 		Estado.ir("combate", {"zona": zona["id"], "nodo": n["id"]}))

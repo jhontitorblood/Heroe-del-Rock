@@ -36,7 +36,27 @@
               313,
               438
             ],
-            "corto": "Entrada"
+            "corto": "Entrada",
+            "dialogo_antes": [
+              [
+                "J. Hawkins",
+                "¡Alto ahí! Nadie entra a Cotoca sin pasar por mi guitarra."
+              ],
+              [
+                "J. Hawkins",
+                "Desde que la laguna empezó a hervir, cualquier forastero es una amenaza. Órdenes de Olivier."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "J. Hawkins",
+                "Tocas distinto... tu música no lastima, despierta."
+              ],
+              [
+                "J. Hawkins",
+                "Si de verdad quieres ayudar, sigue hasta el monumento. Lokillo y Umbra no te la harán fácil."
+              ]
+            ]
           },
           {
             "id": "c2",
@@ -60,7 +80,27 @@
             "corto": "Monumento",
             "requiere": {
               "nodo": "c1"
-            }
+            },
+            "dialogo_antes": [
+              [
+                "P. Lokillo",
+                "¡Tun, tun, tun! ¿Escuchas? Así suena la tamborita cuando alguien viene a molestar."
+              ],
+              [
+                "R. Umbra",
+                "Hace días que mi voz suena ajena, como si alguien cantara por mí. No te acerques."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "R. Umbra",
+                "La voz ajena... se calló. Por primera vez en días me escucho a mí misma."
+              ],
+              [
+                "P. Lokillo",
+                "Entonces es cierto lo que dicen: algo bajo la laguna nos está desafinando a todos."
+              ]
+            ]
           },
           {
             "id": "c3",
@@ -81,7 +121,27 @@
             "corto": "Cancha",
             "requiere": {
               "nodo": "c2"
-            }
+            },
+            "dialogo_antes": [
+              [
+                "R. Rosie",
+                "En esta cancha manda el bajo. Si pierdes el compás, pierdes todo."
+              ],
+              [
+                "P. IDarkness",
+                "Dejé la eléctrica cuando empezaron los zumbidos. Pero ni la acústica se salva de esa nota extraña."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "P. IDarkness",
+                "¿La sentiste? Esa nota que no suena pero se siente... contigo cerca, desaparece."
+              ],
+              [
+                "R. Rosie",
+                "Ivy debe saber más. Desde la plaza principal se escucha todo el pueblo."
+              ]
+            ]
           },
           {
             "id": "c4",
@@ -108,6 +168,20 @@
               [
                 "R. Ivy",
                 "¿Vienes a desafinar la plaza principal? ¡A ver si sigues mi voz!"
+              ],
+              [
+                "R. Miguel",
+                "Mi laúd tocaba serenatas en esta plaza. Ahora solo toca para la pelea."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "R. Ivy",
+                "En cada fiesta cantaba para el pueblo... últimamente cantaba para algo que vive en el agua."
+              ],
+              [
+                "R. Miguel",
+                "Cuidado en el curichi. DarkLordBeer se fue hacia allá y no ha vuelto a ser el mismo."
               ]
             ]
           },
@@ -130,7 +204,23 @@
             "requiere": {
               "nodo": "c4"
             },
-            "fuerza_hp": 1.8
+            "fuerza_hp": 1.8,
+            "dialogo_antes": [
+              [
+                "P. DarkLordBeer",
+                "El curichi me habla de noche. Mi clarinete ya no me obedece: toca lo que la laguna quiere."
+              ],
+              [
+                "P. DarkLordBeer",
+                "Si escuchas un lamento entre los juncos, es la laguna llorando. Y lo único que quiere es silencio."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "P. DarkLordBeer",
+                "El lamento se detuvo... gracias. Pero JiuJiu sigue allá, tocando para el agua."
+              ]
+            ]
           },
           {
             "id": "c6",
@@ -158,6 +248,24 @@
               [
                 "JiuJiu",
                 "Mis teclados hacen temblar esta laguna. Aquí suena lo que yo toque."
+              ],
+              [
+                "R. Sam",
+                "Nosotros sostenemos el ritmo de JiuJiu. Si él cae, se cae toda la base."
+              ],
+              [
+                "P. Herlanx",
+                "Mi sintetizador captó una frecuencia rara bajo la laguna. Desde entonces no puedo dejar de tocarla."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "JiuJiu",
+                "Vine de Warnes buscando el sonido más pesado... y encontré uno que no era humano."
+              ],
+              [
+                "P. Herlanx",
+                "La frecuencia viene del fondo de la laguna. Olivier fue el primero en escucharla."
               ]
             ]
           },
@@ -189,6 +297,14 @@
                 "¿Un músico que despierta a los caídos? El Jichi no perdona a quien agita sus aguas."
               ],
               [
+                "P. Peluca",
+                "¡Ni un paso más! Mientras yo marque el ritmo, nadie llega hasta Olivier."
+              ],
+              [
+                "P. Wendys",
+                "Mis coros acompañan a Olivier desde siempre. Si su voz se apaga, la mía también."
+              ],
+              [
                 "P. Olivier",
                 "Si quieres llegar a él, primero tendrás que callar mi voz."
               ]
@@ -201,6 +317,10 @@
               [
                 "P. Olivier",
                 "El Jichi está furioso. Alguien lo despertó a la fuerza... y ahora vive dentro de Dario, nuestro marimbista."
+              ],
+              [
+                "P. Wendys",
+                "Gracias por devolvernos la voz. Pero Dario... por favor, sálvalo a él también."
               ]
             ]
           },
@@ -244,6 +364,10 @@
                 "El Jichi... se fue de mi cuerpo. Vuelvo a sentir mis manos."
               ],
               [
+                "P. Dario",
+                "El que despertó al Jichi era un despertador como tú... pero su música obligaba, en vez de liberar."
+              ],
+              [
                 "Silvano Roca",
                 "Lo lograste. Cotoca vuelve a sonar como antes."
               ],
@@ -278,9 +402,27 @@
               [
                 "Narrador",
                 "Tu constancia abrió un sendero oculto entre los juncos..."
+              ],
+              [
+                "R. Tayuya",
+                "Nadie encuentra este lugar sin constancia. Mi flauta guarda el último eco limpio de la laguna."
+              ],
+              [
+                "R. Inumaki",
+                "Mis palabras son órdenes. Si te digo que te detengas... te detendrás."
               ]
             ],
-            "fuerza_hp": 1.3
+            "fuerza_hp": 1.3,
+            "dialogo_despues": [
+              [
+                "R. Inumaki",
+                "Tu constancia pesa más que mis palabras. Mi voz es tuya: la usarás mejor que yo."
+              ],
+              [
+                "R. Tayuya",
+                "Cuando enfrentes al Jichi, recuerda este eco. El agua también recuerda cómo sonaba antes."
+              ]
+            ]
           }
         ],
         "identidad": {
