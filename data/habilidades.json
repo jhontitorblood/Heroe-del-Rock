@@ -621,7 +621,7 @@
     ]
   },
   "jichi_cola": {
-    "nombre": "Coletazo",
+    "nombre": "Mazazo del Jichi",
     "desc": "Golpe a un enemigo.",
     "objetivo": "enemigo",
     "poder": 1.1,

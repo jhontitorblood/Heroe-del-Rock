@@ -155,7 +155,7 @@
     "clase": "marimbista",
     "genero": "gotico",
     "rareza": "mitico",
-    "banda": "Espíritu de la laguna",
+    "banda": "Poseído por el Jichi",
     "imagen": "j_dario",
     "mult": {
       "hp": 1.4,
@@ -170,7 +170,7 @@
       "jichi_escamas"
     ],
     "definitiva": "jichi_def",
-    "bio": "El espíritu guardián de las aguas de Cotoca. Las leyendas dicen que, si se va, la laguna se seca.",
+    "bio": "Marimbista de Cotoca poseído por el Jichi, el espíritu guardián de las aguas, que usa su forma humana para tocar. Las leyendas dicen que, si el Jichi se va, la laguna se seca.",
     "familia": "idiofono",
     "instrumento": "Marimba"
   },

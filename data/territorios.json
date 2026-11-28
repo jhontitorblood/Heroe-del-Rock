@@ -200,7 +200,7 @@
               ],
               [
                 "P. Olivier",
-                "El Jichi está furioso. Alguien lo despertó a la fuerza antes que tú."
+                "El Jichi está furioso. Alguien lo despertó a la fuerza... y ahora vive dentro de Dario, nuestro marimbista."
               ]
             ]
           },
@@ -231,14 +231,18 @@
             "dialogo_antes": [
               [
                 "Narrador",
-                "La laguna hierve. Una cola de escamas negras rompe el agua."
+                "La laguna hierve. Dario sale del agua tocando su marimba, con los ojos negros y escamas brillándole en la piel."
               ],
               [
                 "P. Dario",
-                "Otro despertador... El último que vino me obligó a obedecer. A ti no te obedeceré."
+                "Otro despertador... El último que vino obligó al Jichi a obedecer. Ahora el Jichi toca con mis manos, y a ti no te obedecerá."
               ]
             ],
             "dialogo_despues": [
+              [
+                "P. Dario",
+                "El Jichi... se fue de mi cuerpo. Vuelvo a sentir mis manos."
+              ],
               [
                 "Silvano Roca",
                 "Lo lograste. Cotoca vuelve a sonar como antes."
@@ -254,7 +258,7 @@
             "nombre": "Secreto: Laguna Escondida",
             "tipo": "secreto",
             "nivel": 6,
-            "fuerza": 1.0,
+            "fuerza": 1.35,
             "enemigos": [
               "e_tayuya",
               "e_inumaki"
@@ -275,7 +279,8 @@
                 "Narrador",
                 "Tu constancia abrió un sendero oculto entre los juncos..."
               ]
-            ]
+            ],
+            "fuerza_hp": 1.3
           }
         ],
         "identidad": {
