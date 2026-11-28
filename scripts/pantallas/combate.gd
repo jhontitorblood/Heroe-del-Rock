@@ -75,7 +75,7 @@ class EfectoGolpe extends Control:
 					var pr := clampf(p * 1.4 - i * 0.2, 0.0, 1.0)
 					if pr > 0:
 						draw_arc(c, r * 0.15 + r * 0.6 * pr, 0, TAU, 40, Color(Color("#4a8bff"), (1.0 - pr) * a), 6.0, true)
-			"baterista", "tamborilero":
+			"baterista", "tamborilero", "marimbista":
 				# Golpe seco: estrella de impacto y aro
 				var pts := PackedVector2Array()
 				for i in 16:
@@ -84,7 +84,7 @@ class EfectoGolpe extends Control:
 					pts.append(c + Vector2(cos(ang2), sin(ang2)) * rr)
 				draw_colored_polygon(pts, Color(Color("#ffe07a"), a * 0.85))
 				draw_arc(c, r * (0.3 + 0.5 * p), 0, TAU, 40, Color(Color("#ffb02e"), a), 5.0, true)
-			"vocalista", "corista":
+			"vocalista", "corista", "orador":
 				# Notas musicales que suben
 				for i in 5:
 					var x := c.x + (rng.randf() - 0.5) * r * 1.2

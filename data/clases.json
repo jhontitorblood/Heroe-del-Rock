@@ -277,5 +277,49 @@
     "oficial": false,
     "familia": "aerofono",
     "nota": "Clase provisional fuera de las 7 oficiales; usa las habilidades de Flautista mientras no tenga propias"
+  },
+  "marimbista": {
+    "nombre": "Marimbista",
+    "funcion": "Protección",
+    "color": "#3a7be8",
+    "base": {
+      "hp": 150,
+      "atk": 13,
+      "def": 14,
+      "spd": 8
+    },
+    "habilidades": [
+      "b_golpe",
+      "b_muralla",
+      "b_linea",
+      "b_retumbe"
+    ],
+    "definitiva": "b_def",
+    "instrumento": "Marimba",
+    "oficial": false,
+    "familia": "idiofono",
+    "nota": "Clase provisional fuera de las 7 oficiales; usa las habilidades de Bajista mientras no tenga propias"
+  },
+  "orador": {
+    "nombre": "Orador",
+    "funcion": "Curación",
+    "color": "#3ae889",
+    "base": {
+      "hp": 100,
+      "atk": 13,
+      "def": 8,
+      "spd": 10
+    },
+    "habilidades": [
+      "v_grito",
+      "v_coro",
+      "v_balada",
+      "v_himno"
+    ],
+    "definitiva": "v_def",
+    "instrumento": "Voz",
+    "oficial": false,
+    "familia": "aerofono",
+    "nota": "Clase provisional fuera de las 7 oficiales; usa las habilidades de Vocalista mientras no tenga propias"
   }
 }

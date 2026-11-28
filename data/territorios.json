@@ -163,64 +163,64 @@
           },
           {
             "id": "c7",
-            "nombre": "Líder: Aruma",
+            "nombre": "Líder: P. Olivier",
             "tipo": "lider",
             "nivel": 7,
             "fuerza": 0.95,
             "fuerza_hp": 1.3,
             "enemigos": [
-              "l_aruma",
-              "e_tamborero",
-              "e_corista"
+              "l_olivier",
+              "e_peluca",
+              "e_wendys"
             ],
-            "despertable": "l_aruma",
+            "despertable": "l_olivier",
             "fondo": "esc_cotoca_laguna",
             "pos": [
               977,
               139
             ],
-            "corto": "Aruma",
+            "corto": "Olivier",
             "requiere": {
               "nodo": "c6"
             },
             "dialogo_antes": [
               [
-                "Aruma",
+                "P. Olivier",
                 "¿Un músico que despierta a los caídos? El Jichi no perdona a quien agita sus aguas."
               ],
               [
-                "Aruma",
+                "P. Olivier",
                 "Si quieres llegar a él, primero tendrás que callar mi voz."
               ]
             ],
             "dialogo_despues": [
               [
-                "Aruma",
+                "P. Olivier",
                 "Algo me arrancaba la voz desde adentro... ahora vuelvo a sentirla."
               ],
               [
-                "Aruma",
+                "P. Olivier",
                 "El Jichi está furioso. Alguien lo despertó a la fuerza antes que tú."
               ]
             ]
           },
           {
             "id": "c8",
-            "nombre": "Jefe: Jichi Ancestral",
+            "nombre": "Jefe: P. Dario",
             "tipo": "jefe",
             "nivel": 9,
             "fuerza": 1.3,
             "fuerza_hp": 1.35,
             "enemigos": [
-              "j_jichi"
+              "j_dario"
             ],
-            "despertable": "j_jichi",
+            "despertable": "j_dario",
             "fondo": "esc_cotoca_jichi",
             "pos": [
               815,
               215
             ],
-            "corto": "Jichi",
+            "corto": "Dario",
             "requiere": {
               "nodo": "c7",
               "nivel": 6,
@@ -234,7 +234,7 @@
                 "La laguna hierve. Una cola de escamas negras rompe el agua."
               ],
               [
-                "Jichi Ancestral",
+                "P. Dario",
                 "Otro despertador... El último que vino me obligó a obedecer. A ti no te obedeceré."
               ]
             ],
@@ -256,10 +256,10 @@
             "nivel": 6,
             "fuerza": 1.0,
             "enemigos": [
-              "e_vientista",
-              "e_corista"
+              "e_tayuya",
+              "e_inumaki"
             ],
-            "despertable": "e_corista",
+            "despertable": "e_inumaki",
             "fondo": "esc_cotoca_laguna",
             "pos": [
               594,

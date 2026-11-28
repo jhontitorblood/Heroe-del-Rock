@@ -64,13 +64,14 @@ En combate se muestran sin recuadro, con la sombra bajo los pies: deja los pies 
 | `s_jiujiu` | 06 · JiuJiu (sublíder, tecladista) |
 | `e_sam` | 06 · R. Sam (bajista) |
 | `e_herlanx` | 06 · P. Herlanx (tecladista, sintetizador) |
-| `e_tamborero` | Tamborero del Jichi (baterista) |
-| `e_corista` | Corista de Cotoca |
-| `e_vientista` | Flautero de la Niebla (vientista) |
+| `e_peluca` | 07 · P. Peluca (baterista) |
+| `e_wendys` | 07 · P. Wendys (corista) |
+| `e_tayuya` | Secreto · R. Tayuya (flautista) |
+| `e_inumaki` | Secreto · R. Inumaki (orador, voz) |
 | `e_cuerdero` | Cuerdero de la Laguna (guitarrista, sin uso en el mapa) |
 | `e_cantor` | Cantor del Taquirari (vocalista, sin uso en el mapa) |
-| `l_aruma` | Aruma (líder, vocalista) |
-| `j_jichi` | Jichi Ancestral, Señor de la Laguna (jefe) |
+| `l_olivier` | 07 · P. Olivier (líder, vocalista) |
+| `j_dario` | 08 · P. Dario (jefe, marimbista) |
 
 ## Escenarios — `assets/escenarios/` — 1280 × 720 px
 
@@ -139,7 +140,9 @@ Los sonidos actuales son **provisionales**, creados por código con `tools/gener
 | `ataque_baterista` | Redoble de batería |
 | `ataque_tamborilero` | Redoble de tambor |
 | `ataque_ingeniero` | Acople de consola |
-| `ataque_j_jichi` | Marimba del Jichi (sonido propio de un personaje: `ataque_<id>`) |
+| `ataque_marimbista` | Marimba |
+| `ataque_orador` | Voz grave que proclama |
+| `ataque_<id>` | Sonido propio de un personaje (por ejemplo `ataque_j_dario`), si lo subes |
 | `ataque_cordofono`, `ataque_membranofono`, `ataque_aerofono`, `ataque_electrofono`, `ataque_idiofono` | Respaldo por tipo de instrumento si la clase no tiene sonido |
 
 **Al recibir el golpe**

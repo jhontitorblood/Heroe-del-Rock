@@ -14,7 +14,7 @@ var casos := [
 	["c5", 4, [["e_rosie", 3]]],
 	["c6", 6, [["s_ivy", 5]]],
 	["c7", 7, [["e_darklordbeer", 6]]],
-	["c8", 7, [["l_aruma", 7], ["s_ivy", 6]]],
+	["c8", 7, [["l_olivier", 7], ["s_ivy", 6]]],
 	["cs", 6, [["s_ivy", 5]]],
 ]
 

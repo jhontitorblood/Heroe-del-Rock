@@ -100,7 +100,8 @@ const IDS_RENOMBRADOS := {
 	"e_sonso": "e_hawkins", "e_masaco": "e_lokillo", "e_boca_de_loca": "e_umbra",
 	"e_acopaibau": "e_rosie", "s_brisa": "s_ivy", "e_acopaibau_charango": "e_miguel",
 	"e_huracanes_max": "e_darklordbeer", "s_lazaro": "s_jiujiu", "e_bajista": "e_sam",
-	"e_tecladista": "e_herlanx",
+	"e_tecladista": "e_herlanx", "l_aruma": "l_olivier", "e_tamborero": "e_peluca",
+	"e_corista": "e_wendys", "j_jichi": "j_dario", "e_vientista": "e_tayuya",
 }
 
 

@@ -50,13 +50,13 @@
     "imagen": "e_cuerdero",
     "legado": true
   },
-  "e_tamborero": {
-    "nombre": "Tamborero del Jichi",
+  "e_peluca": {
+    "nombre": "P. Peluca",
     "clase": "baterista",
     "genero": "raiz",
-    "rareza": "comun",
+    "rareza": "raro",
     "banda": "Los Sonsos de Cotoca",
-    "imagen": "e_tamborero"
+    "imagen": "e_peluca"
   },
   "e_herlanx": {
     "nombre": "P. Herlanx",
@@ -75,21 +75,30 @@
     "banda": "Los Sonsos de Cotoca",
     "imagen": "e_sam"
   },
-  "e_corista": {
-    "nombre": "Corista de Cotoca",
+  "e_wendys": {
+    "nombre": "P. Wendys",
     "clase": "corista",
     "genero": "raiz",
     "rareza": "raro",
     "banda": "Los Sonsos de Cotoca",
-    "imagen": "e_corista"
+    "imagen": "e_wendys"
   },
-  "e_vientista": {
-    "nombre": "Flautero de la Niebla",
+  "e_tayuya": {
+    "nombre": "R. Tayuya",
     "clase": "vientista",
     "genero": "gotico",
-    "rareza": "raro",
+    "rareza": "legendario",
     "banda": "Los Sonsos de Cotoca",
-    "imagen": "e_vientista"
+    "imagen": "e_tayuya"
+  },
+  "e_inumaki": {
+    "nombre": "R. Inumaki",
+    "clase": "orador",
+    "instrumento": "Voz",
+    "genero": "raiz",
+    "rareza": "legendario",
+    "banda": "Los Sonsos de Cotoca",
+    "imagen": "e_inumaki"
   },
   "e_cantor": {
     "nombre": "Cantor del Taquirari",
@@ -127,13 +136,13 @@
     "bio": "Sublíder y tecladista de la banda. Llegó de Warnes con gustos metaleros.",
     "instrumento": "Teclado"
   },
-  "l_aruma": {
-    "nombre": "Aruma",
+  "l_olivier": {
+    "nombre": "P. Olivier",
     "clase": "vocalista",
     "genero": "raiz",
     "rareza": "legendario",
     "banda": "Los Sonsos de Cotoca",
-    "imagen": "l_aruma",
+    "imagen": "l_olivier",
     "mult": {
       "hp": 1.3,
       "atk": 1.2,
@@ -141,13 +150,13 @@
     },
     "bio": "Líder de Los Sonsos de Cotoca. Su voz calmaba la laguna, hasta que algo empezó a arrancársela desde adentro."
   },
-  "j_jichi": {
-    "nombre": "Jichi Ancestral, Señor de la Laguna",
-    "clase": "bajista",
+  "j_dario": {
+    "nombre": "P. Dario",
+    "clase": "marimbista",
     "genero": "gotico",
     "rareza": "mitico",
     "banda": "Espíritu de la laguna",
-    "imagen": "j_jichi",
+    "imagen": "j_dario",
     "mult": {
       "hp": 1.4,
       "atk": 2.3,

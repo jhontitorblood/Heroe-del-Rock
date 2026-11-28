@@ -101,11 +101,17 @@ def silueta(color, instrumento, semilla, femenino=False, monstruo=False, tam=256
             d.ellipse([120, 380, 392, 470], fill=(220, 220, 230, 255), outline=o, width=8)
             d.line([(150, 300), (110, 220)], fill=o, width=10)
             d.line([(362, 300), (402, 220)], fill=o, width=10)
-        elif instrumento in ("vocalista", "corista"):
+        elif instrumento in ("vocalista", "corista", "orador"):
             d.line([(340, 230), (390, 120)], fill=o, width=10)
             d.ellipse([370, 90, 410, 135], fill=(160, 160, 170, 255), outline=o, width=5)
             if instrumento == "corista":
                 d.ellipse([150, 20, 362, 60], outline=(255, 240, 160, 255), width=8)
+        elif instrumento == "marimbista":
+            d.rectangle([70, 360, 442, 380], fill=(110, 60, 30, 255), outline=o, width=4)
+            for i in range(10):
+                d.rectangle([80 + i * 36, 330, 106 + i * 36, 362 - i * 2], fill=(170, 100, 50, 255), outline=o, width=3)
+            d.line([(170, 300), (230, 330)], fill=o, width=8)
+            d.line([(342, 300), (282, 330)], fill=o, width=8)
         elif instrumento == "tecladista":
             d.rectangle([100, 330, 412, 390], fill=(30, 30, 40, 255), outline=o, width=6)
             for i in range(12):
@@ -372,7 +378,7 @@ def main():
             color = tuple(int(c * 0.85) for c in color)
         ruta_normal = os.path.join(ASSETS, "personajes", "pj_%s_normal.png" % img_id)
         if es_provisional(ruta_normal):
-            normal = silueta(color, p["clase"], img_id, femenino=img_id.endswith("_f") or img_id in ("l_aruma", "s_ivy", "e_corista"), monstruo=img_id == "j_jichi")
+            normal = silueta(color, p["clase"], img_id, femenino=img_id.endswith("_f") or img_id in ("s_ivy", "e_wendys", "e_tayuya"))
             guardar(normal, "personajes", "pj_%s_normal" % img_id)
         else:
             # Arte final del usuario: las variantes provisionales salen de su dibujo

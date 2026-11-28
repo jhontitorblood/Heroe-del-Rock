@@ -174,6 +174,21 @@ def voz():
     return normal(eco(x, 0.11, 0.25, 2))
 
 
+def orador():
+    # Voz grave y firme que proclama: "¡oh-aa!" con golpe de consonante
+    dur = 0.7
+    t = t_(dur)
+    f = 130 * (1 + 0.15 * np.exp(-((t - 0.25) / 0.08) ** 2)) * (1 + 0.015 * np.sin(2 * np.pi * 5 * t))
+    fuente = saw(f, t) + 0.15 * ruido(dur)
+    o = formantes(fuente, "o")
+    a = formantes(fuente, "a")
+    mezcla = np.clip((t - 0.2) / 0.15, 0, 1)
+    x = (1 - mezcla) * o + mezcla * a
+    x = distorsion(x * 2, 1.5) * env(dur, 0.02, 0.22, 0.28)
+    k = filtro(ruido(0.04), [2000, 6000], "band") * env(0.04, 0.001, 0.01) * 0.6
+    return normal(eco(mezclar((k, 0), (x, 0.02)), 0.14, 0.3, 3))
+
+
 def coro():
     dur = 0.8
     t = t_(dur)
@@ -344,14 +359,14 @@ SONIDOS = {
     "ataque_baterista": bateria,
     "ataque_tamborilero": tamborilero,
     "ataque_ingeniero": consola,
+    "ataque_marimbista": marimba,
+    "ataque_orador": orador,
     # por tipo de instrumento (respaldo)
     "ataque_cordofono": guitarra,
     "ataque_membranofono": bateria,
     "ataque_aerofono": flauta,
     "ataque_electrofono": teclado,
     "ataque_idiofono": marimba,
-    # personajes con sonido propio
-    "ataque_j_jichi": marimba,
     # al recibir
     "golpe": golpe,
     "golpe_fuerte": lambda: golpe(True),
