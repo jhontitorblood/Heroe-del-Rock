@@ -10,6 +10,8 @@ const MUSICA_MENU := "res://assets/musica/menu"
 const MUSICA_EN := ["titulo", "creacion", "centro", "escuadron", "equipo", "archivo", "tareas", "ensayo"]
 const BUS_MUSICA := "Musica"
 const BUS_EFECTOS := "Efectos"
+## Refuerzo general de volumen (+50 % ≈ +3,5 dB). Un limitador en Master evita que sature.
+const GANANCIA_DB := 3.5
 
 var ajustes := {"musica_on": true, "musica_vol": 0.7, "efectos_on": true, "efectos_vol": 0.9}
 var reproductor: AudioStreamPlayer
@@ -20,6 +22,10 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_crear_bus(BUS_MUSICA)
 	_crear_bus(BUS_EFECTOS)
+	if AudioServer.get_bus_effect_count(0) == 0:
+		var lim := AudioEffectHardLimiter.new()
+		lim.ceiling_db = -0.3
+		AudioServer.add_bus_effect(0, lim)
 	_cargar()
 	reproductor = AudioStreamPlayer.new()
 	reproductor.bus = BUS_MUSICA
@@ -79,7 +85,7 @@ func aplicar() -> void:
 		var vol: float = ajustes[par[1] + "_vol"]
 		var on: bool = ajustes[par[1] + "_on"]
 		AudioServer.set_bus_mute(i, not on or vol <= 0.001)
-		AudioServer.set_bus_volume_db(i, linear_to_db(max(vol, 0.001)))
+		AudioServer.set_bus_volume_db(i, linear_to_db(max(vol, 0.001)) + GANANCIA_DB)
 
 
 func cambiar(clave: String, valor) -> void:

@@ -206,8 +206,8 @@ func _opcion(texto: String, tam: int, centro: Vector2, destino: String) -> void:
 
 func _actualizar_estado() -> void:
 	var d := Estado.d
-	lbl_stats.text = "ENERGÍA %d/%d\nPÚAS ESPECTRALES %d\nRACHA %d DÍAS\nFAMA %d  ·  SEGUIDORES %d" % [
-		int(d["energia"]), int(Datos.reglas["energia"]["maxima"]), int(d["pua"]), int(d["racha"]), int(d["fama"]), d["seguidores"].size()]
+	lbl_stats.text = "ENERGÍA %d/%d  ·  %s\nPÚAS ESPECTRALES %d\nRACHA %d DÍAS\nFAMA %d  ·  SEGUIDORES %d" % [
+		int(d["energia"]), int(Datos.reglas["energia"]["maxima"]), Estado.texto_recarga().to_upper(), int(d["pua"]), int(d["racha"]), int(d["fama"]), d["seguidores"].size()]
 	if Estado.esta_desafinado():
 		lbl_desafinado.text = "¡DESAFINADOS! %s" % Estado.formato_tiempo(Estado.segundos_desafinado())
 		lbl_desafinado.add_theme_color_override("font_color", Color("#ff6a6a"))

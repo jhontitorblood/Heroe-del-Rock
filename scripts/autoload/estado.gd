@@ -92,6 +92,7 @@ func cargar() -> bool:
 	d = v
 	migrar_ids()
 	revisar_dia()
+	actualizar_energia()
 	return true
 
 
@@ -351,6 +352,49 @@ func costo_nodo(n: Dictionary) -> int:
 
 func sumar_energia(x: int) -> void:
 	d["energia"] = min(int(Datos.reglas["energia"]["maxima"]), int(d["energia"]) + x)
+
+
+## Recarga con el tiempo: +recarga_cantidad cada recarga_segundos mientras no esté llena.
+## También cuenta el tiempo con el juego cerrado.
+func actualizar_energia() -> void:
+	if d.is_empty():
+		return
+	var e: Dictionary = Datos.reglas["energia"]
+	var intervalo: int = int(e.get("recarga_segundos", 300))
+	var maxima: int = int(e["maxima"])
+	var t := ahora()
+	if int(d["energia"]) >= maxima or not d.has("energia_ts"):
+		d["energia_ts"] = t
+		return
+	var pasos: int = (t - int(d["energia_ts"])) / intervalo
+	if pasos > 0:
+		d["energia"] = min(maxima, int(d["energia"]) + pasos * int(e.get("recarga_cantidad", 1)))
+		d["energia_ts"] = t if int(d["energia"]) >= maxima else int(d["energia_ts"]) + pasos * intervalo
+		guardar()
+
+
+## Segundos para el próximo punto de energía (-1 si está llena).
+func segundos_para_energia() -> int:
+	if d.is_empty() or int(d["energia"]) >= int(Datos.reglas["energia"]["maxima"]):
+		return -1
+	var intervalo: int = int(Datos.reglas["energia"].get("recarga_segundos", 300))
+	return max(0, int(d.get("energia_ts", ahora())) + intervalo - ahora())
+
+
+## Texto corto de la recarga: "+1 en 4:32" o "llena".
+func texto_recarga() -> String:
+	var s := segundos_para_energia()
+	return "llena" if s < 0 else "+1 en %s" % formato_tiempo(s)
+
+
+var _reloj := 0.0
+
+
+func _process(delta: float) -> void:
+	_reloj += delta
+	if _reloj >= 1.0:
+		_reloj = 0.0
+		actualizar_energia()
 
 
 # =====================================================================

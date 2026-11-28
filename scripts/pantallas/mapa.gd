@@ -1,6 +1,8 @@
 extends "res://scripts/pantallas/pantalla.gd"
 ## Mapa de una zona: combates, sublíderes, líder, jefe y secretos.
 
+var lbl_energia: Label
+
 const BASE := Vector2(1280, 720)
 
 var zona: Dictionary
@@ -30,7 +32,10 @@ func _ready() -> void:
 	var iv := VBoxContainer.new()
 	info.add_child(iv)
 	iv.add_child(UI.etiqueta("Banda: %s" % zona["banda"], 22, UI.ORO))
-	iv.add_child(UI.etiqueta("%s\nEnergía: %d   ·   Púas: %d" % [txt, int(Estado.d["energia"]), int(Estado.d["pua"])], 20))
+	iv.add_child(UI.etiqueta(txt, 20))
+	lbl_energia = UI.etiqueta("", 20)
+	iv.add_child(lbl_energia)
+	_refrescar_energia()
 	var ident: Dictionary = zona.get("identidad", {})
 	if not ident.is_empty():
 		var fi := HBoxContainer.new()
@@ -117,8 +122,18 @@ func _motivo_no_combatir(n: Dictionary, bloqueo: String) -> String:
 	if r > 0:
 		return "El enemigo se desvaneció. Reaparece en %s." % Estado.formato_tiempo(r)
 	if int(Estado.d["energia"]) < Estado.costo_nodo(n):
-		return "No tienes energía suficiente. Completa tareas reales para recargarla."
+		return "No tienes energía suficiente. Se recarga +1 cada 5 minutos (%s) y con tus tareas reales." % Estado.texto_recarga()
 	return ""
+
+
+func _refrescar_energia() -> void:
+	if lbl_energia:
+		lbl_energia.text = "Energía: %d/%d (%s)   ·   Púas: %d" % [int(Estado.d["energia"]), int(Datos.reglas["energia"]["maxima"]), Estado.texto_recarga(), int(Estado.d["pua"])]
+
+
+func _process(_delta: float) -> void:
+	if Engine.get_process_frames() % 30 == 0:
+		_refrescar_energia()
 
 
 func _combatir(n: Dictionary) -> void:

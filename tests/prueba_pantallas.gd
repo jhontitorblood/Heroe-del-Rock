@@ -122,6 +122,14 @@ func _ready() -> void:
 	main.actual._ventana_sonido()
 	await _esperar(2)
 	_ok("ventana de sonido", true)
+	# Energía: +1 cada 5 minutos, también con el juego cerrado
+	Estado.d["energia"] = 10
+	Estado.d["energia_ts"] = Estado.ahora() - 3 * 300 - 20
+	Estado.actualizar_energia()
+	_ok("recarga de energia con el tiempo", int(Estado.d["energia"]) == 13 and Estado.segundos_para_energia() > 270 and Estado.segundos_para_energia() <= 280)
+	Estado.d["energia"] = int(Datos.reglas["energia"]["maxima"])
+	Estado.actualizar_energia()
+	_ok("energia llena no cuenta", Estado.segundos_para_energia() == -1 and Estado.texto_recarga() == "llena")
 	print("FIN DE LA PRUEBA")
 	get_tree().quit()
 

@@ -22,6 +22,7 @@ func _ready() -> void:
 	video.stream = load(RUTA_VIDEO)
 	video.set_anchors_preset(Control.PRESET_FULL_RECT)
 	video.expand = true
+	video.volume_db = Sonido.GANANCIA_DB
 	video.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(video)
 	video.finished.connect(_salir)
