@@ -113,10 +113,16 @@ func _ready() -> void:
 	_ok("musica de menu cargada", Sonido.reproductor.stream != null)
 	Estado.ir("centro")
 	await _esperar(4)
-	_ok("musica suena en el menu", Sonido.reproductor.playing)
+	_ok("musica suena en el menu", Sonido.sonando())
 	Estado.ir("campana")
 	await get_tree().create_timer(1.2).timeout
-	_ok("musica se apaga en campaña", not Sonido.reproductor.playing)
+	_ok("musica sigue en campaña", Sonido.sonando())
+	Estado.ir("combate", {"zona": "cotoca", "nodo": "c1"})
+	await get_tree().create_timer(1.2).timeout
+	_ok("musica se apaga en combate", not Sonido.sonando())
+	Estado.ir("mapa", {"zona": "cotoca"})
+	await get_tree().create_timer(1.2).timeout
+	_ok("musica vuelve al salir del combate", Sonido.sonando())
 	Estado.ir("centro")
 	await _esperar(4)
 	main.actual._ventana_sonido()

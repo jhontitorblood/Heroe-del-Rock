@@ -1,13 +1,14 @@
 extends Node
 ## Música de fondo y volumen del juego.
-## - La música de menús suena en las pantallas de MUSICA_EN y se apaga (con desvanecido)
-##   en las demás: video de intro, campaña, mapa y combate.
+## - La música de menús suena en todas las pantallas y se apaga (con desvanecido)
+##   solo en SIN_MUSICA: el video de intro y el combate.
 ## - Los ajustes (música y efectos: encendido y volumen) se guardan en user://ajustes.json,
 ##   aparte de la partida, así se conservan aunque empieces una partida nueva.
 
 const RUTA_AJUSTES := "user://ajustes.json"
 const MUSICA_MENU := "res://assets/musica/menu"
-const MUSICA_EN := ["titulo", "creacion", "centro", "escuadron", "equipo", "archivo", "tareas", "ensayo"]
+## Pantallas sin música de menús (todas las demás la tienen)
+const SIN_MUSICA := ["intro", "combate"]
 const BUS_MUSICA := "Musica"
 const BUS_EFECTOS := "Efectos"
 ## Refuerzo general de volumen (+50 % ≈ +3,5 dB). Un limitador en Master evita que sature.
@@ -60,13 +61,19 @@ func _cargar_musica() -> AudioStream:
 func pantalla(nombre: String) -> void:
 	if reproductor == null or reproductor.stream == null:
 		return
-	if nombre in MUSICA_EN:
-		if not reproductor.playing:
+	if not (nombre in SIN_MUSICA):
+		if reproductor.stream_paused:
+			reproductor.stream_paused = false  # sigue desde donde quedó
+		elif not reproductor.playing:
 			reproductor.volume_db = -40.0
 			reproductor.play()
 		_desvanecer(0.0, 0.8)
-	elif reproductor.playing:
+	elif reproductor.playing and not reproductor.stream_paused:
 		_desvanecer(-40.0, 0.8, true)
+
+
+func sonando() -> bool:
+	return reproductor != null and reproductor.playing and not reproductor.stream_paused
 
 
 func _desvanecer(destino_db: float, dur: float, detener := false) -> void:
@@ -75,7 +82,7 @@ func _desvanecer(destino_db: float, dur: float, detener := false) -> void:
 	tw = create_tween()
 	tw.tween_property(reproductor, "volume_db", destino_db, dur)
 	if detener:
-		tw.tween_callback(reproductor.stop)
+		tw.tween_callback(func(): reproductor.stream_paused = true)
 
 
 ## Aplica encendido/volumen a los buses de música y efectos.

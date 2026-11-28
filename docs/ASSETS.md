@@ -156,6 +156,6 @@ Los sonidos actuales son **provisionales**, creados por código con `tools/gener
 
 | Archivo | Dónde suena |
 | --- | --- |
-| `menu.mp3` | Música de los menús ("Last Lap Hero"): inicio, selección de personaje, menú principal, Escuadrón, Equipo, Archivo, Tareas reales y Sala de Ensayo. Se repite sola y no se reinicia al pasar de un menú a otro. Se apaga con un desvanecido en el video de intro, campaña, mapa y combate |
+| `menu.mp3` | Música de los menús ("Last Lap Hero"): todas las pantallas (menús, campaña y mapas). Se repite sola y no se reinicia al pasar de una pantalla a otra. Se apaga con un desvanecido solo en el video de intro y en el combate |
 
 Para cambiarla, sube otra canción con el mismo nombre (`menu.mp3` u `menu.ogg`). El volumen y el encendido de la música y de los efectos se ajustan en **SONIDO** del menú principal y se guardan aparte de la partida.
