@@ -35,10 +35,28 @@ func _ready() -> void:
 	for o in opciones:
 		_opcion(o[0], o[1], Vector2(o[2], o[3]), o[4])
 	_pista()
-	var ver := _texto("VERSIÓN 0.2 · BETA DE COTOCA", 18, ROJO, Color.BLACK, 5)
-	ver.position = Vector2(1060, 4)
-	lienzo.add_child(ver)
+	_version()
 	_actualizar_estado()
+
+
+## Versión arriba en el borde derecho de la pantalla, sobre un rectángulo oscuro translúcido.
+func _version() -> void:
+	var caja := PanelContainer.new()
+	var est := StyleBoxFlat.new()
+	est.bg_color = Color(0, 0, 0, 0.55)
+	est.set_corner_radius_all(6)
+	est.content_margin_left = 12
+	est.content_margin_right = 12
+	est.content_margin_top = 2
+	est.content_margin_bottom = 2
+	caja.add_theme_stylebox_override("panel", est)
+	caja.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	caja.add_child(_texto("VERSIÓN 0.2 · BETA DE COTOCA", 18, ROJO, Color.BLACK, 4))
+	caja.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	caja.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	caja.offset_right = -8
+	caja.offset_top = 8
+	add_child(caja)
 
 
 ## Pista guía al pie, como las de los juegos de consola.
