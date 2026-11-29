@@ -305,7 +305,7 @@ func _prueba_misiones() -> void:
 	var pant = main.actual
 	var boton: Button = null
 	for b in pant.contenido.find_children("*", "Button", true, false):
-		if b.text == "Completar" and b.is_visible_in_tree():
+		if b.tooltip_text == "Completar" and b.is_visible_in_tree():
 			boton = b
 			break
 	var pend_antes := Misiones.pendientes_hoy().size()
@@ -340,7 +340,7 @@ func _prueba_misiones() -> void:
 	pant.inercia = {}
 	await _esperar(3)
 	for b in pant.contenido.find_children("*", "Button", true, false):
-		if b.text == "Completar" and b.is_visible_in_tree():
+		if b.tooltip_text == "Completar" and b.is_visible_in_tree():
 			boton = b
 			break
 	var c0: Vector2 = a_ventana * boton.get_global_rect().get_center()

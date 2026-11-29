@@ -6,7 +6,8 @@ const ANCHO_LATERAL := 330
 
 var pestana := "hoy"          # hoy | semana | accion
 var sub_accion := "enfoque"   # enfoque | entreno
-var filtro := "todas"         # todas | pendientes | hechas
+var expandida := ""           # misión abierta en la lista de Hoy
+var ver_hechas := false
 var enfoque_min := 25
 var enfoque_tipo := "practica"
 var enfoque_mision := ""
@@ -30,7 +31,7 @@ const UMBRAL_ARRASTRE := 12.0
 func _ready() -> void:
 	Estado.revisar_dia()
 	pestana = String(params.get("pestana", "hoy"))
-	UI.fondo(self, Datos.textura("escenarios", "esc_centro_mando"), 0.78)
+	UI.fondo(self, Datos.textura("escenarios", "esc_centro_mando"), 0.9)
 	var mc := UI.margen(self, 16)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
@@ -163,12 +164,20 @@ func _input(event: InputEvent) -> void:
 ## Al empezar a arrastrar, el botón que estaba bajo el dedo no debe activarse:
 ## se le envía una "suelta" fuera de pantalla para que la descarte.
 func _cancelar_toque_de_boton() -> void:
-	var ev := InputEventMouseButton.new()
-	ev.button_index = MOUSE_BUTTON_LEFT
-	ev.pressed = false
-	ev.position = Vector2(-5000, -5000)
-	ev.global_position = ev.position
-	get_viewport().push_input.call_deferred(ev)
+	# Godot activa el botón si el puntero sigue "dentro" al soltar, y eso se decide con
+	# el movimiento: primero se mueve el puntero lejos y luego se suelta allí.
+	var lejos := Vector2(-5000, -5000)
+	var mov := InputEventMouseMotion.new()
+	mov.position = lejos
+	mov.global_position = lejos
+	mov.button_mask = MOUSE_BUTTON_MASK_LEFT
+	var suelta := InputEventMouseButton.new()
+	suelta.button_index = MOUSE_BUTTON_LEFT
+	suelta.pressed = false
+	suelta.position = lejos
+	suelta.global_position = lejos
+	get_viewport().push_input(mov)
+	get_viewport().push_input(suelta)
 
 
 func _mover_inercia(delta: float) -> void:
@@ -393,213 +402,305 @@ func _toast(titulo: String, msgs: Array) -> void:
 # =====================================================================
 
 func _lateral_hoy() -> void:
-	var d := Estado.d
 	var lista := Misiones.lista_hoy()
 	var hechas := 0
 	for x in lista:
 		if x["hecha"]:
 			hechas += 1
-	lateral.add_child(_titulo("HOY", "%d/%d" % [hechas, lista.size()]))
-	lateral.add_child(UI.barra(hechas, max(1, lista.size()), Color("#3ae889"), 16))
-	var rt: Dictionary = Datos.reglas["tareas"]
-	var n_hechas: int = d["hoy"]["hechas"].size()
-	# Cadenas
-	lateral.add_child(UI.etiqueta("CADENAS", 22, UI.ORO))
-	var corta: bool = d["hoy"]["cadena_corta"]
-	lateral.add_child(UI.etiqueta("%sCadena corta: %d/%d tareas → +%d energía" % ["LISTA · " if corta else "", min(n_hechas, int(rt["cadena_corta"])), int(rt["cadena_corta"]), int(rt["energia_cadena_corta"])], 17, Color("#3ae889") if corta else UI.TEXTO, true))
+	# Anillo de progreso del día
+	var anillo_dia := Control.new()
+	anillo_dia.custom_minimum_size = Vector2(0, 210)
+	anillo_dia.draw.connect(func():
+		var c := anillo_dia
+		var centro := c.size / 2.0
+		var r: float = min(c.size.x, c.size.y) / 2.0 - 14.0
+		c.draw_arc(centro, r, 0, TAU, 96, Color(1, 1, 1, 0.08), 16.0, true)
+		if hechas > 0:
+			c.draw_arc(centro, r, -PI / 2.0, -PI / 2.0 + TAU * float(hechas) / max(1, lista.size()), 96, Color("#3ae889"), 16.0, true)
+		var f: Font = UI.FUENTE_ROCK
+		var t := "%d/%d" % [hechas, lista.size()]
+		var w := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 64).x
+		c.draw_string(f, centro + Vector2(-w / 2.0, 14), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 64, UI.TEXTO)
+		var sub := "HECHAS HOY"
+		var w2 := f.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
+		c.draw_string(f, centro + Vector2(-w2 / 2.0, 46), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, UI.TENUE))
+	lateral.add_child(anillo_dia)
+	# Cadena completa: los 4 tipos
+	var d := Estado.d
 	var completa: bool = d["hoy"]["cadena_completa"]
-	lateral.add_child(UI.etiqueta("%sCadena completa: una de cada tipo → +%d energía y 1 Púa" % ["LISTA · " if completa else "", int(rt["energia_cadena_completa"])], 17, Color("#3ae889") if completa else UI.TEXTO, true))
+	var cap := UI.etiqueta("CADENA COMPLETA" if not completa else "¡CADENA COMPLETA!", 18, Color("#3ae889") if completa else UI.ORO)
+	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lateral.add_child(cap)
 	var cats := HBoxContainer.new()
-	cats.add_theme_constant_override("separation", 8)
+	cats.alignment = BoxContainer.ALIGNMENT_CENTER
+	cats.add_theme_constant_override("separation", 10)
 	var hechas_cat := Estado.categorias_hechas_hoy()
 	for c in Datos.tareas["categorias"]:
-		var ic := _icono(Misiones.icono_categoria(c), 44)
-		ic.modulate = Color.WHITE if c in hechas_cat else Color(1, 1, 1, 0.25)
-		ic.tooltip_text = Misiones.nombre_categoria(c)
+		var ic := _icono(Misiones.icono_categoria(c), 46)
+		ic.modulate = Color.WHITE if c in hechas_cat else Color(1, 1, 1, 0.22)
 		cats.add_child(ic)
 	lateral.add_child(cats)
-	# Datos del día
-	_dato(lateral, "XP por tareas hoy", "%d/%d" % [int(d["hoy"]["xp"]), int(rt["xp_tope_diario"])], UI.ORO)
+	var rt: Dictionary = Datos.reglas["tareas"]
+	var premio := UI.etiqueta("Una de cada tipo: +%d energía y 1 Púa" % int(rt["energia_cadena_completa"]), 15, UI.TENUE, true)
+	premio.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lateral.add_child(premio)
+	var esp := Control.new()
+	esp.custom_minimum_size = Vector2(0, 6)
+	lateral.add_child(esp)
 	_dato(lateral, "Racha", _dias(int(d["racha"])), UI.ORO)
-	var le := _dato(lateral, "Energía", "", UI.ESPECTRAL)
-	var f_energia := func(): return "%d/%d (%s)" % [int(Estado.d["energia"]), int(Datos.reglas["energia"]["maxima"]), Estado.texto_recarga()]
-	le.text = f_energia.call()
-	vivos.append([le, f_energia])
-	_dato(lateral, "Púas espectrales", str(int(d["pua"])))
-	_dato(lateral, "Ejercicio acumulado", str(int(d["totales"]["ejercicio"])))
-	var extra := UI.boton("+ Ejercicio extra", _extra, Vector2(0, 52))
-	extra.tooltip_text = "Suma al acumulado de ejercicio y quita 1 minuto de Desafinados"
-	lateral.add_child(extra)
-	if Estado.esta_desafinado():
-		var ld := UI.etiqueta("", 17, UI.ACENTO, true)
-		var f_des := func(): return "Desafinados: " + Estado.formato_tiempo(Estado.segundos_desafinado())
-		ld.text = f_des.call()
-		vivos.append([ld, f_des])
-		lateral.add_child(ld)
+	_dato(lateral, "XP de tareas hoy", "%d/%d" % [int(d["hoy"]["xp"]), int(rt["xp_tope_diario"])])
 
 
 func _contenido_hoy() -> void:
-	# Filtros y crear
+	# Franja superior: micro-órdenes compactas y botón para crear
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 10)
-	for f in [["todas", "Todas"], ["pendientes", "Pendientes"], ["hechas", "Hechas"]]:
-		fila.add_child(_chip(f[1], filtro == f[0], func():
-			filtro = f[0]
-			_refrescar(), Vector2(150, 50)))
+	for r in Datos.misiones["recurrentes"]:
+		fila.add_child(_chip_recurrente(r))
 	var esp := Control.new()
 	esp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fila.add_child(esp)
-	var crear := UI.boton("+ Crear misión", _formulario.bind(""), Vector2(220, 50))
-	fila.add_child(crear)
+	fila.add_child(UI.boton("+ Nueva", _formulario.bind(""), Vector2(150, 54)))
 	contenido.add_child(fila)
-	# Misiones
-	contenido.add_child(_titulo("MISIONES DE HOY", "Se renuevan cada día"))
-	var g := _grilla(2)
-	contenido.add_child(g)
-	var n := 0
+	# Lista: pendientes; las hechas se agrupan abajo
+	var pendientes := []
+	var hechas := []
 	for mi in Misiones.lista_hoy():
-		if (filtro == "pendientes" and mi["hecha"]) or (filtro == "hechas" and not mi["hecha"]):
-			continue
-		_tarjeta_mision(g, mi)
-		n += 1
-	if n == 0:
-		contenido.add_child(UI.etiqueta("No hay misiones en este filtro." if filtro != "pendientes" else "¡Todas las misiones de hoy están hechas! Descansa y prepara el próximo show.", 20, UI.TENUE, true))
-	# Micro-órdenes
-	contenido.add_child(_titulo("MICRO-ÓRDENES", "Cada pocas horas · XP menor"))
-	var g2 := _grilla(2)
-	contenido.add_child(g2)
-	for r in Datos.misiones["recurrentes"]:
-		_tarjeta_recurrente(g2, r)
-	# Programadas
-	var prog := []
+		(hechas if mi["hecha"] else pendientes).append(mi)
+	if pendientes.is_empty():
+		var l := UI.etiqueta("¡Todo hecho por hoy! Descansa y prepara el próximo show.", 22, UI.ORO, true)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		contenido.add_child(l)
+	for mi in pendientes:
+		_fila_mision(mi)
+	if not hechas.is_empty():
+		var bh := _chip("%s Hechas (%d)" % ["Ocultar" if ver_hechas else "Ver", hechas.size()], false, func():
+			ver_hechas = not ver_hechas
+			_refrescar(), Vector2(0, 46))
+		bh.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		contenido.add_child(bh)
+		if ver_hechas:
+			for mi in hechas:
+				_fila_mision(mi)
+	# Programadas para otro momento: solo un enlace discreto
+	var ocultas := 0
 	for p in Misiones.m()["propias"]:
-		if Misiones.programada(p):
-			prog.append(p)
-	if not prog.is_empty():
-		contenido.add_child(_titulo("PROGRAMADAS", "Aparecen solas en su día y hora"))
-		for p in prog:
-			var h := _tarjeta(contenido, Misiones.color_categoria(p["categoria"]))
-			h.add_child(_icono(Datos.textura("ui", "mis_enfoque"), 40))
-			var vv := VBoxContainer.new()
-			vv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			vv.add_child(UI.etiqueta(p["nombre"], 20))
-			var cuando: String = Misiones.texto_dias(p.get("dias", []))
-			if String(p.get("hora", "")) != "":
-				cuando += " · desde las " + String(p["hora"])
-			vv.add_child(UI.etiqueta(cuando + ("" if Misiones.propia_visible(p) else " · aún no aparece hoy"), 16, UI.TENUE))
-			h.add_child(vv)
-			h.add_child(UI.boton("Editar", _formulario.bind(p["id"]), Vector2(110, 48)))
-			h.add_child(UI.boton("Borrar", _confirmar_borrar.bind(p["id"]), Vector2(110, 48)))
+		if Misiones.programada(p) and not Misiones.propia_visible(p):
+			ocultas += 1
+	if ocultas > 0:
+		var bp := UI.boton("%d programada%s para otro momento" % [ocultas, "" if ocultas == 1 else "s"], _ver_programadas, Vector2(0, 44))
+		bp.flat = true
+		bp.add_theme_color_override("font_color", UI.TENUE)
+		bp.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		contenido.add_child(bp)
 
 
-func _tarjeta_mision(padre: Control, mi: Dictionary) -> void:
+## Fila de misión: ícono, nombre, una línea suave y un círculo para completar.
+## Al tocar la fila se despliegan los detalles (descripción, pasos y acciones).
+func _fila_mision(mi: Dictionary) -> void:
 	var hecha: bool = mi["hecha"]
-	var col := Misiones.color_categoria(mi["categoria"])
-	var h := _tarjeta(padre, col, hecha)
-	h.add_child(_icono(Datos.textura("ui", "mis_hecha") if hecha else Misiones.icono_categoria(mi["categoria"])))
+	var abierta: bool = expandida == mi["id"] and not hecha
+	var p := PanelContainer.new()
+	var s := StyleBoxFlat.new()
+	s.bg_color = Color(1, 1, 1, 0.045) if not abierta else Color(1, 1, 1, 0.08)
+	s.border_color = Color(Misiones.color_categoria(mi["categoria"]), 0.9 if not hecha else 0.3)
+	s.border_width_left = 4
+	s.set_corner_radius_all(14)
+	s.content_margin_left = 14
+	s.content_margin_right = 12
+	s.content_margin_top = 8
+	s.content_margin_bottom = 8
+	p.add_theme_stylebox_override("panel", s)
+	p.mouse_filter = Control.MOUSE_FILTER_STOP
+	contenido.add_child(p)
 	var v := VBoxContainer.new()
-	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.add_theme_constant_override("separation", 4)
-	h.add_child(v)
-	var t := UI.etiqueta(mi["nombre"], 21, UI.TENUE if hecha else UI.TEXTO, true)
-	v.add_child(t)
-	if String(mi["desc"]) != "":
-		v.add_child(UI.etiqueta(mi["desc"], 16, UI.TENUE, true))
-	var pills := HFlowContainer.new()
-	pills.add_theme_constant_override("h_separation", 6)
-	pills.add_theme_constant_override("v_separation", 4)
-	pills.add_child(_pastilla("+%d XP" % int(mi["xp"]), UI.ORO))
-	pills.add_child(_pastilla(Misiones.nombre_categoria(mi["categoria"]), col))
-	if mi["propia"]:
-		var pr: Dictionary = Datos.misiones["prioridades"][mi["prioridad"]]
-		pills.add_child(_pastilla("Prioridad " + String(pr["nombre"]).to_lower(), Color(pr["color"])))
-	if not mi["pasos"].is_empty():
+	v.add_theme_constant_override("separation", 8)
+	p.add_child(v)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 14)
+	v.add_child(h)
+	var ic := _icono(Misiones.icono_categoria(mi["categoria"]), 42)
+	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if hecha:
+		ic.modulate = Color(1, 1, 1, 0.35)
+	h.add_child(ic)
+	var tv := VBoxContainer.new()
+	tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tv.add_theme_constant_override("separation", 0)
+	h.add_child(tv)
+	tv.add_child(UI.etiqueta(mi["nombre"], 22, UI.TENUE if hecha else UI.TEXTO))
+	var sub := [Misiones.nombre_categoria(mi["categoria"]), "+%d XP" % int(mi["xp"])]
+	if not mi["pasos"].is_empty() and not hecha:
 		var nh := 0
 		for ps in mi["pasos"]:
 			if ps["hecho"]:
 				nh += 1
-		pills.add_child(_pastilla("%d/%d pasos" % [nh if not hecha else mi["pasos"].size(), mi["pasos"].size()]))
+		sub.append("%d/%d pasos" % [nh, mi["pasos"].size()])
+	if mi["propia"] and mi["prioridad"] == "alta" and not hecha:
+		sub.append("prioridad alta")
+	tv.add_child(UI.etiqueta(" · ".join(sub), 16, UI.TENUE))
+	# Círculo para completar
 	if hecha:
-		pills.add_child(_pastilla("HECHA", Color("#3ae889")))
-	v.add_child(pills)
-	# Pasos
-	if not mi["pasos"].is_empty() and not hecha:
-		for i in mi["pasos"].size():
-			var ps: Dictionary = mi["pasos"][i]
-			var cb := CheckBox.new()
-			cb.text = ps["t"]
-			cb.button_pressed = ps["hecho"]
-			cb.add_theme_font_size_override("font_size", 17)
-			for est in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
-				cb.add_theme_stylebox_override(est, StyleBoxEmpty.new())
-			cb.add_theme_color_override("font_color", UI.TEXTO)
-			cb.add_theme_color_override("font_pressed_color", Color("#3ae889"))
-			cb.add_theme_color_override("font_hover_color", UI.ORO)
-			cb.add_theme_color_override("font_hover_pressed_color", Color("#3ae889"))
-			cb.add_theme_icon_override("unchecked", _casilla(false))
-			cb.add_theme_icon_override("checked", _casilla(true))
-			cb.toggled.connect(func(_on):
-				var msgs := Misiones.alternar_paso(mi["id"], i)
-				if not msgs.is_empty():
-					_recompensa("¡Misión cumplida!", msgs)
-				else:
-					_refrescar())
-			v.add_child(cb)
-	# Botones
-	if not hecha:
-		var bh := HBoxContainer.new()
-		bh.add_theme_constant_override("separation", 8)
-		var bc := UI.boton("Completar", func(): _recompensa("¡Misión cumplida!", Misiones.completar(mi["id"])), Vector2(150, 48))
-		bh.add_child(bc)
-		if mi["categoria"] in ["practica", "trabajo"] or mi["propia"]:
-			bh.add_child(UI.boton("Enfocar", func():
-				enfoque_mision = mi["id"]
-				if mi["categoria"] in ["practica", "trabajo"]:
-					enfoque_tipo = mi["categoria"]
-				sub_accion = "enfoque"
-				_ir_pestana("accion"), Vector2(120, 48)))
-		if mi["id"] == "d_ejercicio":
-			bh.add_child(UI.boton("Rutina", func():
-				sub_accion = "entreno"
-				_ir_pestana("accion"), Vector2(120, 48)))
-		if mi["propia"]:
-			bh.add_child(UI.boton("Editar", _formulario.bind(mi["id"]), Vector2(100, 48)))
-			bh.add_child(UI.boton("Borrar", _confirmar_borrar.bind(mi["id"]), Vector2(100, 48)))
-		v.add_child(bh)
+		h.add_child(_icono(Datos.textura("ui", "mis_hecha"), 46))
+	else:
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(54, 54)
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		b.tooltip_text = "Completar"
+		for est in [["normal", UI.TENUE, 0.0], ["hover", UI.ORO, 0.0], ["pressed", Color("#3ae889"), 0.5]]:
+			var c := StyleBoxFlat.new()
+			c.bg_color = Color(est[1], est[2])
+			c.border_color = est[1]
+			c.set_border_width_all(3)
+			c.set_corner_radius_all(27)
+			b.add_theme_stylebox_override(est[0], c)
+		b.pressed.connect(func(): _recompensa("¡Misión cumplida!", Misiones.completar(mi["id"])))
+		h.add_child(b)
+	# Tocar la fila abre o cierra los detalles
+	p.gui_input.connect(func(ev):
+		if hecha or not (ev is InputEventMouseButton) or ev.button_index != MOUSE_BUTTON_LEFT:
+			return
+		if ev.pressed:
+			p.set_meta("tocada", true)
+			return
+		# Solo cuenta si el toque empezó en esta fila y no se convirtió en arrastre
+		var valida: bool = p.get_meta("tocada", false)
+		p.set_meta("tocada", false)
+		if valida and Rect2(Vector2.ZERO, p.size).has_point(ev.position):
+			expandida = "" if expandida == mi["id"] else mi["id"]
+			_refrescar())
+	if not abierta:
+		return
+	# Detalles
+	if String(mi["desc"]) != "":
+		v.add_child(UI.etiqueta(mi["desc"], 17, UI.TENUE, true))
+	for i in mi["pasos"].size():
+		var ps: Dictionary = mi["pasos"][i]
+		var cb := CheckBox.new()
+		cb.text = ps["t"]
+		cb.button_pressed = ps["hecho"]
+		cb.add_theme_font_size_override("font_size", 18)
+		for est in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
+			cb.add_theme_stylebox_override(est, StyleBoxEmpty.new())
+		cb.add_theme_color_override("font_color", UI.TEXTO)
+		cb.add_theme_color_override("font_pressed_color", Color("#3ae889"))
+		cb.add_theme_color_override("font_hover_color", UI.ORO)
+		cb.add_theme_color_override("font_hover_pressed_color", Color("#3ae889"))
+		cb.add_theme_icon_override("unchecked", _casilla(false))
+		cb.add_theme_icon_override("checked", _casilla(true))
+		cb.toggled.connect(func(_on):
+			var msgs := Misiones.alternar_paso(mi["id"], i)
+			if not msgs.is_empty():
+				expandida = ""
+				_recompensa("¡Misión cumplida!", msgs)
+			else:
+				_refrescar())
+		v.add_child(cb)
+	var acciones := HBoxContainer.new()
+	acciones.add_theme_constant_override("separation", 10)
+	if mi["categoria"] in ["practica", "trabajo"] or mi["propia"]:
+		acciones.add_child(_boton_suave("Enfocar", func():
+			enfoque_mision = mi["id"]
+			if mi["categoria"] in ["practica", "trabajo"]:
+				enfoque_tipo = mi["categoria"]
+			sub_accion = "enfoque"
+			_ir_pestana("accion")))
+	if mi["id"] == "d_ejercicio":
+		acciones.add_child(_boton_suave("Ir a la rutina", func():
+			sub_accion = "entreno"
+			_ir_pestana("accion")))
+	if mi["propia"]:
+		acciones.add_child(_boton_suave("Editar", _formulario.bind(mi["id"])))
+		acciones.add_child(_boton_suave("Borrar", _confirmar_borrar.bind(mi["id"])))
+	if acciones.get_child_count() > 0:
+		v.add_child(acciones)
 
 
-func _tarjeta_recurrente(padre: Control, r: Dictionary) -> void:
+func _boton_suave(texto: String, cb: Callable) -> Button:
+	var b := UI.boton(texto, cb, Vector2(0, 44))
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color(1, 1, 1, 0.06)
+	st.set_corner_radius_all(22)
+	st.content_margin_left = 18
+	st.content_margin_right = 18
+	b.add_theme_stylebox_override("normal", st)
+	b.add_theme_font_size_override("font_size", 18)
+	return b
+
+
+## Micro-orden compacta: lista → se completa; esperando → muestra la cuenta y abre sus ajustes.
+func _chip_recurrente(r: Dictionary) -> Button:
 	var id: String = r["id"]
-	var e := Misiones.recurrente(id)
-	var h := _tarjeta(padre, Color("#3a8ff0"))
-	h.add_child(_icono(Datos.textura("ui", r["icono"]), 50))
-	var v := VBoxContainer.new()
-	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	h.add_child(v)
-	v.add_child(UI.etiqueta(r["nombre"], 20))
-	v.add_child(UI.etiqueta("%s%s" % [r["desc"], (" · hoy %d" % int(e["hoy"])) if int(e["hoy"]) > 0 else ""], 15, UI.TENUE, true))
-	var fila := HBoxContainer.new()
-	fila.add_theme_constant_override("separation", 8)
-	v.add_child(fila)
-	var b := UI.boton("", func(): _recompensa("¡Bien hecho!", Misiones.completar_recurrente(id)), Vector2(150, 46))
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(0, 54)
+	b.icon = Datos.textura("ui", r["icono"])
+	b.expand_icon = false
+	b.add_theme_constant_override("icon_max_width", 30)
+	b.add_theme_font_size_override("font_size", 18)
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color(1, 1, 1, 0.06)
+	st.border_color = Color("#3a8ff0")
+	st.set_border_width_all(2)
+	st.set_corner_radius_all(27)
+	st.content_margin_left = 14
+	st.content_margin_right = 18
+	b.add_theme_stylebox_override("normal", st)
+	var corto := "Agua" if id == "agua" else "Pausa activa"
 	var f_txt := func():
-		var s := Misiones.segundos_recurrente(id)
-		b.disabled = s > 0
-		return "+%d XP" % int(r["xp"]) if s <= 0 else Estado.formato_tiempo(s)
+		var seg := Misiones.segundos_recurrente(id)
+		return "%s  +%d XP" % [corto, int(r["xp"])] if seg <= 0 else "%s  %s" % [corto, Estado.formato_tiempo(seg)]
 	b.text = f_txt.call()
 	vivos.append([b, f_txt])
-	fila.add_child(b)
-	var ob := OptionButton.new()
-	ob.custom_minimum_size = Vector2(150, 46)
-	var horas: Array = Datos.misiones["horas_recurrentes"]
-	for i in horas.size():
-		ob.add_item("Cada %d h" % int(horas[i]))
-		if int(horas[i]) == int(e["cada"]):
-			ob.select(i)
-	ob.item_selected.connect(func(i):
-		Misiones.cambiar_intervalo(id, int(horas[i]))
-		_refrescar())
-	fila.add_child(ob)
+	b.pressed.connect(func():
+		if Misiones.segundos_recurrente(id) <= 0:
+			_recompensa("¡Bien hecho!", Misiones.completar_recurrente(id))
+		else:
+			_ajustes_recurrente(r))
+	return b
+
+
+func _ajustes_recurrente(r: Dictionary) -> void:
+	var id: String = r["id"]
+	var capa := UI.capa_modal(self)
+	var v := UI.centrado(capa, 640)
+	v.add_child(UI.etiqueta(r["nombre"], 28, UI.ORO))
+	v.add_child(UI.etiqueta(String(r["desc"]), 18, UI.TENUE, true))
+	v.add_child(UI.etiqueta("Disponible otra vez en " + Estado.formato_tiempo(Misiones.segundos_recurrente(id)), 20))
+	v.add_child(UI.etiqueta("Repetir cada:", 18, UI.TENUE))
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 8)
+	var actual := int(Misiones.recurrente(id)["cada"])
+	for hr in Datos.misiones["horas_recurrentes"]:
+		h.add_child(_chip("%d h" % int(hr), int(hr) == actual, func():
+			Misiones.cambiar_intervalo(id, int(hr))
+			capa.queue_free()
+			_refrescar(), Vector2(70, 48)))
+	v.add_child(h)
+	v.add_child(UI.boton("Cerrar", func(): capa.queue_free(), Vector2(0, 52)))
+
+
+func _ver_programadas() -> void:
+	var capa := UI.capa_modal(self)
+	var v := UI.centrado(capa, 760)
+	v.add_child(UI.etiqueta("PROGRAMADAS", 28, UI.ORO))
+	for p in Misiones.m()["propias"]:
+		if not Misiones.programada(p):
+			continue
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 10)
+		var vv := VBoxContainer.new()
+		vv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		vv.add_child(UI.etiqueta(p["nombre"], 20))
+		var cuando: String = Misiones.texto_dias(p.get("dias", []))
+		if String(p.get("hora", "")) != "":
+			cuando += " · desde las " + String(p["hora"])
+		vv.add_child(UI.etiqueta(cuando, 16, UI.TENUE))
+		h.add_child(vv)
+		h.add_child(_boton_suave("Editar", func():
+			capa.queue_free()
+			_formulario(p["id"])))
+		v.add_child(h)
+	v.add_child(UI.boton("Cerrar", func(): capa.queue_free(), Vector2(0, 52)))
 
 
 func _extra() -> void:
@@ -860,6 +961,9 @@ func _lateral_accion() -> void:
 		_dato(lateral, "Rutina de hoy", Misiones.tipo_rutina(), UI.ORO)
 		_dato(lateral, "Entrenamientos", str(int(t["total"])), UI.ORO)
 		lateral.add_child(UI.etiqueta("Alterna las rutinas A y B, 2 o 3 días por semana. Al terminar cuenta como tarea de Ejercicio (suma para el jefe y te da vida y ataque).", 15, UI.TENUE, true))
+		var extra := _boton_suave("+ Ejercicio extra", _extra)
+		extra.tooltip_text = "Suma al acumulado de ejercicio y quita 1 minuto de Desafinados"
+		lateral.add_child(extra)
 
 
 # ---------------------------------------------------------------------
