@@ -26,6 +26,13 @@ jobs:
           cp -r /root/.config/godot ~/.config/ || true
           ls ~/.config/godot || true
 
+      - name: Generar imágenes derivadas (espectrales y de ataque desde el arte subido)
+        run: |
+          if ! python3 -c "import PIL" 2>/dev/null; then
+            (apt-get update -qq && apt-get install -y -qq python3 python3-pil) || pip3 install pillow || true
+          fi
+          python3 tools/generar_placeholders.py || echo "No se pudieron regenerar las imágenes; se usan las del repositorio"
+
       - name: Importar recursos
         run: godot --headless --verbose --import || godot --headless --editor --quit || true
 
