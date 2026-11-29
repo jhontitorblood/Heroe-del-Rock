@@ -417,6 +417,8 @@ func bloqueo_nodo(n: Dictionary) -> String:
 	var faltan := []
 	if req.has("nodo") and not nodo_vencido(req["nodo"]):
 		faltan.append("vencer el combate anterior")
+	if req.has("sublider_de") and not sublider_vencido(req["sublider_de"]):
+		faltan.append("vencer al sublíder de %s" % Datos.zona(req["sublider_de"]).get("nombre", req["sublider_de"]))
 	if req.has("nivel") and int(d["nivel"]) < int(req["nivel"]):
 		faltan.append("nivel %d (tienes %d)" % [int(req["nivel"]), int(d["nivel"])])
 	if req.has("racha") and int(d["racha"]) < int(req["racha"]):
@@ -429,6 +431,14 @@ func bloqueo_nodo(n: Dictionary) -> String:
 	if faltan.is_empty():
 		return ""
 	return "Requiere: " + ", ".join(faltan)
+
+
+## ¿Ya venciste a algún sublíder de esa zona?
+func sublider_vencido(zona_id: String) -> bool:
+	for n in Datos.zona(zona_id).get("nodos", []):
+		if n.get("tipo", "") == "sublider" and nodo_vencido(n["id"]):
+			return true
+	return false
 
 
 func segundos_reaparece(nodo_id: String) -> int:

@@ -158,4 +158,6 @@ Los sonidos actuales son **provisionales**, creados por código con `tools/gener
 | --- | --- |
 | `menu.mp3` | Música de los menús ("Last Lap Hero"): todas las pantallas (menús, campaña y mapas). Se repite sola y no se reinicia al pasar de una pantalla a otra. Se apaga con un desvanecido solo en el video de intro y en el combate |
 
+| `batalla_cotoca.mp3` | Música de las batallas de Cotoca ("Last Note Standing"). Empieza en el segundo 10 y, si termina, vuelve al segundo 10. No suena en el secreto de la Laguna Escondida. Cada zona elige su música de batalla en `data/territorios.json` (`musica_batalla` y `musica_batalla_inicio`) |
+
 Para cambiarla, sube otra canción con el mismo nombre (`menu.mp3` u `menu.ogg`). El volumen y el encendido de la música y de los efectos se ajustan en **SONIDO** del menú principal y se guardan aparte de la partida.

@@ -120,9 +120,16 @@ func _ready() -> void:
 	Estado.ir("combate", {"zona": "cotoca", "nodo": "c1"})
 	await get_tree().create_timer(1.2).timeout
 	_ok("musica se apaga en combate", not Sonido.sonando())
+	_ok("musica de batalla en Cotoca desde el segundo 10", Sonido.sonando_batalla() and Sonido.reproductor_batalla.get_playback_position() >= 10.0)
 	Estado.ir("mapa", {"zona": "cotoca"})
 	await get_tree().create_timer(1.2).timeout
-	_ok("musica vuelve al salir del combate", Sonido.sonando())
+	_ok("musica vuelve al salir del combate", Sonido.sonando() and not Sonido.sonando_batalla())
+	Estado.ir("combate", {"zona": "cotoca", "nodo": "cs"})
+	await get_tree().create_timer(0.5).timeout
+	_ok("el secreto no tiene musica de batalla", not Sonido.sonando_batalla())
+	Estado.ir("mapa", {"zona": "cotoca"})
+	await get_tree().create_timer(0.3).timeout
+	_ok("secreto pide sublider de Warnes", Estado.bloqueo_nodo(Datos.nodo("cotoca", "cs")).contains("sublíder de Warnes"))
 	Estado.ir("centro")
 	await _esperar(4)
 	main.actual._ventana_sonido()

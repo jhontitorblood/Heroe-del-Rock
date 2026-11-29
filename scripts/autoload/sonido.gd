@@ -16,6 +16,10 @@ const GANANCIA_DB := 3.5
 
 var ajustes := {"musica_on": true, "musica_vol": 0.7, "efectos_on": true, "efectos_vol": 0.9}
 var reproductor: AudioStreamPlayer
+var reproductor_batalla: AudioStreamPlayer
+var tw_batalla: Tween
+## La música de batalla va un poco más baja que la de menús para que se oigan los golpes
+const BATALLA_DB := -3.0
 var tw: Tween
 
 
@@ -31,6 +35,9 @@ func _ready() -> void:
 	reproductor = AudioStreamPlayer.new()
 	reproductor.bus = BUS_MUSICA
 	add_child(reproductor)
+	reproductor_batalla = AudioStreamPlayer.new()
+	reproductor_batalla.bus = BUS_MUSICA
+	add_child(reproductor_batalla)
 	var st := _cargar_musica()
 	if st:
 		reproductor.stream = st
@@ -46,9 +53,9 @@ func _crear_bus(nombre: String) -> void:
 	AudioServer.set_bus_send(i, "Master")
 
 
-func _cargar_musica() -> AudioStream:
+func _cargar_musica(base := MUSICA_MENU) -> AudioStream:
 	for ext: String in [".ogg", ".mp3", ".wav"]:
-		var ruta: String = MUSICA_MENU + ext
+		var ruta: String = base + ext
 		if ResourceLoader.exists(ruta):
 			var st: AudioStream = load(ruta)
 			if "loop" in st:
@@ -59,6 +66,8 @@ func _cargar_musica() -> AudioStream:
 
 ## Llamar al cambiar de pantalla: decide si la música de menús suena o no.
 func pantalla(nombre: String) -> void:
+	if nombre != "combate" and reproductor_batalla.playing:
+		_parar_batalla()
 	if reproductor == null or reproductor.stream == null:
 		return
 	if not (nombre in SIN_MUSICA):
@@ -70,6 +79,35 @@ func pantalla(nombre: String) -> void:
 		_desvanecer(0.0, 0.8)
 	elif reproductor.playing and not reproductor.stream_paused:
 		_desvanecer(-40.0, 0.8, true)
+
+
+## Música de fondo de una batalla: empieza en el segundo "inicio" y al terminar
+## vuelve a ese mismo segundo. nombre vacío = batalla sin música.
+func batalla(nombre: String, inicio := 0.0) -> void:
+	if nombre == "":
+		return
+	var st := _cargar_musica("res://assets/musica/" + nombre)
+	if st == null:
+		return
+	if "loop_offset" in st:
+		st.set("loop_offset", inicio)
+	if tw_batalla:
+		tw_batalla.kill()
+	reproductor_batalla.stream = st
+	reproductor_batalla.volume_db = BATALLA_DB
+	reproductor_batalla.play(inicio)
+
+
+func _parar_batalla() -> void:
+	if tw_batalla:
+		tw_batalla.kill()
+	tw_batalla = create_tween()
+	tw_batalla.tween_property(reproductor_batalla, "volume_db", -40.0, 0.8)
+	tw_batalla.tween_callback(reproductor_batalla.stop)
+
+
+func sonando_batalla() -> bool:
+	return reproductor_batalla != null and reproductor_batalla.playing
 
 
 func sonando() -> bool:

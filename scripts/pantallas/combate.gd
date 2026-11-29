@@ -156,6 +156,8 @@ func _ready() -> void:
 	zona = Datos.zona(params["zona"])
 	nodo = Datos.nodo(params["zona"], params["nodo"])
 	info_enemigos = Estado.enemigos_de_nodo(zona, nodo)
+	# Música de batalla de la zona (un combate puede desactivarla con "musica_batalla": "")
+	Sonido.batalla(String(nodo.get("musica_batalla", zona.get("musica_batalla", ""))), float(zona.get("musica_batalla_inicio", 0)))
 	b = Batalla.new()
 	b.quimica = Estado.d["quimica"]
 	if bool(Estado.d.get("en_sintonia", false)):

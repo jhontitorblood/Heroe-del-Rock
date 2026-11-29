@@ -395,7 +395,7 @@
             ],
             "corto": "Secreto",
             "requiere": {
-              "nodo": "c3",
+              "sublider_de": "warnes",
               "racha": 3
             },
             "dialogo_antes": [
@@ -422,7 +422,8 @@
                 "R. Tayuya",
                 "Cuando enfrentes al Jichi, recuerda este eco. El agua también recuerda cómo sonaba antes."
               ]
-            ]
+            ],
+            "musica_batalla": ""
           }
         ],
         "identidad": {
@@ -430,7 +431,9 @@
           "secundario": "membranofono",
           "unico": "idiofono",
           "descripcion": "Bandas de pueblo y voces de fiesta, el ritmo de la tamborita camba y la marimba del Jichi."
-        }
+        },
+        "musica_batalla": "batalla_cotoca",
+        "musica_batalla_inicio": 10
       },
       {
         "id": "warnes",
@@ -444,7 +447,8 @@
         ],
         "bloqueo": "Vence a P. Dario en Cotoca (próxima versión)",
         "lider": "Kairón",
-        "jefe": "Yaguareté de Acero"
+        "jefe": "Yaguareté de Acero",
+        "nota_pendiente": "El diálogo final de su sublíder debe dar un indicio de la Laguna Escondida de Cotoca (vencerlo desbloquea ese secreto)."
       },
       {
         "id": "montero",
