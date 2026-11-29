@@ -57,7 +57,8 @@ func _crear_boton(n: Dictionary) -> void:
 	var espera := Estado.segundos_reaparece(n["id"])
 	var tipos := {"sublider": "SUBLÍDER · ", "lider": "LÍDER · ", "jefe": "JEFE · ", "secreto": ""}
 	var txt: String = "???" if secreto and bloqueo != "" else tipos.get(n["tipo"], "") + String(n.get("corto", n["nombre"])).to_upper()
-	txt += "  NV %d" % int(n["nivel"])
+	if not (secreto and bloqueo != ""):
+		txt += "  NV %d" % int(n["nivel"])
 	if espera > 0:
 		txt += "\nREAPARECE EN " + Estado.formato_tiempo(espera)
 	botones[n["id"]] = UI.marcador(lienzo, Vector2(n["pos"][0], n["pos"][1]), estado, txt, _abrir.bind(n), espera > 0)
@@ -68,8 +69,20 @@ func _abrir(n: Dictionary) -> void:
 	var v := UI.centrado(capa, 860)
 	var bloqueo := Estado.bloqueo_nodo(n)
 	var tipos := {"normal": "Combate", "sublider": "Sublíder", "lider": "Líder de banda", "jefe": "Jefe territorial", "secreto": "Zona secreta"}
-	v.add_child(UI.etiqueta("%s · %s · Nivel %d" % [n["nombre"] if (n["tipo"] != "secreto" or bloqueo == "") else "???", tipos[n["tipo"]], int(n["nivel"])], 28, UI.ORO))
-	if bloqueo != "":
+	var oculto: bool = n["tipo"] == "secreto" and bloqueo != ""
+	if oculto:
+		# Secreto bloqueado: nada de pistas, solo signos de interrogación
+		var t := UI.etiqueta("???", 40, UI.ORO)
+		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(t)
+		var q := UI.etiqueta("? ? ?", 28, UI.TENUE)
+		q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(q)
+	else:
+		v.add_child(UI.etiqueta("%s · %s · Nivel %d" % [n["nombre"], tipos[n["tipo"]], int(n["nivel"])], 28, UI.ORO))
+	if oculto:
+		pass
+	elif bloqueo != "":
 		v.add_child(UI.etiqueta(bloqueo, 22, Color("#ff9a9a"), true))
 	else:
 		var info := Estado.enemigos_de_nodo(zona, n)
