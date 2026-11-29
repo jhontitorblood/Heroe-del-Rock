@@ -318,6 +318,18 @@ def consola():
     return normal(filtro(x, 6000) * env(dur, 0.01, 0.3, 0.3))
 
 
+def maracas():
+    # Sacudidas de maracas: ráfagas de semillas (ruido agudo) con ritmo de fiesta
+    def sacudida(fuerza, dur=0.09):
+        t = t_(dur)
+        x = filtro(ruido(dur), [3500, 11000], "band")
+        return x * np.minimum(1, t / 0.008) * np.exp(-t * 35) * fuerza
+    patron = [(0.0, 0.7), (0.11, 0.5), (0.2, 1.0), (0.31, 0.6), (0.4, 0.6), (0.48, 1.1)]
+    capas = [(sacudida(f), ini) for ini, f in patron]
+    capas.append((sacudida(1.2, 0.3), 0.58))
+    return normal(mezclar(*capas))
+
+
 def marimba_nota(f, dur=0.45):
     t = t_(dur)
     return (sen(f, t) * np.exp(-t * 7) + 0.35 * sen(f * 3.9, t) * np.exp(-t * 18)
@@ -360,6 +372,7 @@ SONIDOS = {
     "ataque_tamborilero": tamborilero,
     "ataque_ingeniero": consola,
     "ataque_marimbista": marimba,
+    "ataque_maraquero": maracas,
     "ataque_orador": orador,
     # por tipo de instrumento (respaldo)
     "ataque_cordofono": guitarra,

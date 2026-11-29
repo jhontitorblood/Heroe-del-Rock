@@ -106,6 +106,10 @@ def silueta(color, instrumento, semilla, femenino=False, monstruo=False, tam=256
             d.ellipse([370, 90, 410, 135], fill=(160, 160, 170, 255), outline=o, width=5)
             if instrumento == "corista":
                 d.ellipse([150, 20, 362, 60], outline=(255, 240, 160, 255), width=8)
+        elif instrumento == "maraquero":
+            for cx, cy in ((150, 250), (362, 250)):
+                d.line([(cx, cy + 30), (cx, cy + 80)], fill=o, width=8)
+                d.ellipse([cx - 26, cy - 30, cx + 26, cy + 34], fill=(200, 60, 40, 255), outline=o, width=4)
         elif instrumento == "marimbista":
             d.rectangle([70, 360, 442, 380], fill=(110, 60, 30, 255), outline=o, width=4)
             for i in range(10):

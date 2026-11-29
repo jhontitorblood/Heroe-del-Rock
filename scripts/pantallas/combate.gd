@@ -75,7 +75,7 @@ class EfectoGolpe extends Control:
 					var pr := clampf(p * 1.4 - i * 0.2, 0.0, 1.0)
 					if pr > 0:
 						draw_arc(c, r * 0.15 + r * 0.6 * pr, 0, TAU, 40, Color(Color("#4a8bff"), (1.0 - pr) * a), 6.0, true)
-			"baterista", "tamborilero", "marimbista":
+			"baterista", "tamborilero", "marimbista", "maraquero":
 				# Golpe seco: estrella de impacto y aro
 				var pts := PackedVector2Array()
 				for i in 16:

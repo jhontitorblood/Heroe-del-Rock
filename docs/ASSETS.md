@@ -61,6 +61,7 @@ En combate se muestran sin recuadro, con la sombra bajo los pies: deja los pies 
 | `s_ivy` | 04 · R. Ivy (sublíder, vocalista) |
 | `e_miguel` | 04 · R. Miguel (laudista) |
 | `e_darklordbeer` | 05 · P. DarkLordBeer (clarinetista) |
+| `e_tulio` | 05 · Tulio (maraquero, maracas) |
 | `s_jiujiu` | 06 · JiuJiu (sublíder, tecladista) |
 | `e_sam` | 06 · R. Sam (bajista) |
 | `e_herlanx` | 06 · P. Herlanx (tecladista, sintetizador) |
@@ -142,6 +143,7 @@ Los sonidos actuales son **provisionales**, creados por código con `tools/gener
 | `ataque_tamborilero` | Redoble de tambor |
 | `ataque_ingeniero` | Acople de consola |
 | `ataque_marimbista` | Marimba |
+| `ataque_maraquero` | Maracas |
 | `ataque_orador` | Voz grave que proclama |
 | `ataque_<id>` | Sonido propio de un personaje (por ejemplo `ataque_j_dario`), si lo subes |
 | `ataque_cordofono`, `ataque_membranofono`, `ataque_aerofono`, `ataque_electrofono`, `ataque_idiofono` | Respaldo por tipo de instrumento si la clase no tiene sonido |

@@ -256,5 +256,14 @@
     "rareza": "raro",
     "banda": "Los Sonsos de Cotoca",
     "imagen": "e_darklordbeer"
+  },
+  "e_tulio": {
+    "nombre": "Tulio",
+    "clase": "maraquero",
+    "instrumento": "Maracas",
+    "genero": "raiz",
+    "rareza": "raro",
+    "banda": "Los Sonsos de Cotoca",
+    "imagen": "e_tulio"
   }
 }

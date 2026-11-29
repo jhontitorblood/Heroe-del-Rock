@@ -190,11 +190,15 @@
             "nombre": "Centrada de Curichi",
             "tipo": "normal",
             "nivel": 5,
-            "fuerza": 1.0,
+            "fuerza": 1.2,
             "enemigos": [
-              "e_darklordbeer"
+              "e_darklordbeer",
+              "e_tulio"
             ],
-            "despertable": "e_darklordbeer",
+            "despertable": [
+              "e_darklordbeer",
+              "e_tulio"
+            ],
             "fondo": "esc_cotoca_curiche",
             "pos": [
               884,
@@ -204,11 +208,15 @@
             "requiere": {
               "nodo": "c4"
             },
-            "fuerza_hp": 1.8,
+            "fuerza_hp": 1.2,
             "dialogo_antes": [
               [
                 "P. DarkLordBeer",
                 "El curichi me habla de noche. Mi clarinete ya no me obedece: toca lo que la laguna quiere."
+              ],
+              [
+                "Tulio",
+                "Yo le llevo el ritmo con mis maracas. Si la laguna quiere silencio, primero tendrá que callarnos a los dos."
               ],
               [
                 "P. DarkLordBeer",
@@ -216,6 +224,10 @@
               ]
             ],
             "dialogo_despues": [
+              [
+                "Tulio",
+                "Mis maracas ya no tiemblan solas... ese ritmo no era nuestro."
+              ],
               [
                 "P. DarkLordBeer",
                 "El lamento se detuvo... gracias. Pero JiuJiu sigue allá, tocando para el agua."

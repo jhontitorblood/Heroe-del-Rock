@@ -321,5 +321,27 @@
     "oficial": false,
     "familia": "aerofono",
     "nota": "Clase provisional fuera de las 7 oficiales; usa las habilidades de Vocalista mientras no tenga propias"
+  },
+  "maraquero": {
+    "nombre": "Maraquero",
+    "funcion": "Aturdimiento y control",
+    "color": "#e8b23a",
+    "base": {
+      "hp": 120,
+      "atk": 16,
+      "def": 10,
+      "spd": 11
+    },
+    "habilidades": [
+      "d_golpe",
+      "d_redoble",
+      "d_platillos",
+      "d_bombo"
+    ],
+    "definitiva": "d_def",
+    "instrumento": "Maracas",
+    "oficial": false,
+    "familia": "idiofono",
+    "nota": "Clase provisional fuera de las 7 oficiales; usa las habilidades de Baterista mientras no tenga propias"
   }
 }
