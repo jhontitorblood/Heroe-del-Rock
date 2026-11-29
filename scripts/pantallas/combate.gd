@@ -150,6 +150,8 @@ class Sombra extends Control:
 var esperando_jugador := false
 var auto := false
 var terminado := false
+var fase2_hecha := false
+var shader_madera: Shader
 
 
 func _ready() -> void:
@@ -278,6 +280,8 @@ func _unidad(u, fx: float, fy: float, s: int) -> Control:
 	n.add_child(sombra)
 	var spr := TextureRect.new()
 	spr.texture = Datos.sprite(u.imagen, u.espectral)
+	if u.madera:
+		spr.material = _material_madera()
 	spr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	spr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	spr.size = Vector2(s, s)
@@ -506,8 +510,7 @@ func _mostrar_habilidades(u) -> void:
 
 func _siguiente() -> void:
 	while true:
-		if b.resultado() != "":
-			_fin()
+		if await _termino():
 			return
 		var ev := b.siguiente_turno()
 		var saltar := false
@@ -517,8 +520,7 @@ func _siguiente() -> void:
 		await _mostrar(ev)
 		if not is_inside_tree():
 			return
-		if b.resultado() != "":
-			_fin()
+		if await _termino():
 			return
 		if not saltar:
 			break
@@ -692,6 +694,152 @@ func _retirarse() -> void:
 		Estado.aplicar_derrota()
 		Estado.ir("mapa", {"zona": zona["id"]}), Vector2(220, 64)))
 	v.add_child(h)
+
+
+## ¿Terminó el combate? Si es la primera victoria contra un jefe con segunda fase,
+## la juega y el combate continúa.
+func _termino() -> bool:
+	var r := b.resultado()
+	if r == "victoria" and not fase2_hecha and nodo.has("segunda_fase") and not bool(info_enemigos.get("aleatorio", false)):
+		await _segunda_fase()
+		return false
+	if r != "":
+		_fin()
+		return true
+	return false
+
+
+# ---------------------------------------------------------------------
+# Segunda fase del jefe
+# ---------------------------------------------------------------------
+
+func _segunda_fase() -> void:
+	fase2_hecha = true
+	var conf: Dictionary = nodo["segunda_fase"]
+	_mostrar_habilidades(null)
+	btn_usar.visible = false
+	await get_tree().create_timer(0.9).timeout
+	# Pantalla negra con la amenaza del jefe
+	var negro := ColorRect.new()
+	negro.color = Color.BLACK
+	negro.set_anchors_preset(Control.PRESET_FULL_RECT)
+	negro.mouse_filter = Control.MOUSE_FILTER_STOP
+	negro.z_index = 50
+	negro.modulate.a = 0.0
+	add_child(negro)
+	var lbl := Label.new()
+	lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lbl.add_theme_font_override("font", UI.FUENTE_ROCK)
+	lbl.add_theme_font_size_override("font_size", 52)
+	lbl.add_theme_color_override("font_color", Color("#ff3a3a"))
+	lbl.add_theme_color_override("font_outline_color", Color("#3a0000"))
+	lbl.add_theme_constant_override("outline_size", 10)
+	lbl.offset_left = 120
+	lbl.offset_right = -120
+	negro.add_child(lbl)
+	var tw := create_tween()
+	tw.tween_property(negro, "modulate:a", 1.0, 0.7)
+	await tw.finished
+	for linea in conf.get("texto", []):
+		lbl.text = linea
+		lbl.modulate.a = 0.0
+		var t1 := create_tween()
+		t1.tween_property(lbl, "modulate:a", 1.0, 0.4)
+		await get_tree().create_timer(2.8).timeout
+		var t2 := create_tween()
+		t2.tween_property(lbl, "modulate:a", 0.0, 0.35)
+		await t2.finished
+	# Con la pantalla negra: aparece la nueva forma del jefe (las copias aún no se ven)
+	var nuevos := b.segunda_fase(conf, int(info_enemigos["nivel"]))
+	for c in get_children():
+		if c != negro and not (c is AudioStreamPlayer):
+			c.queue_free()
+	tarjetas = {}
+	_construir()
+	for k in range(1, nuevos.size()):
+		tarjetas[nuevos[k].uid]["nodo"].modulate.a = 0.0
+	move_child(negro, get_child_count() - 1)
+	lbl_info.text = "%s aparece en el escenario..." % nuevos[0].nombre
+	lbl_turno.text = "¡Segunda fase!"
+	var tw2 := create_tween()
+	tw2.tween_property(negro, "modulate:a", 0.0, 0.8)
+	await tw2.finished
+	negro.queue_free()
+	# Golpea la nada dos veces: con cada golpe se forja una copia de madera
+	var jefe = nuevos[0]
+	for k in range(1, nuevos.size()):
+		await get_tree().create_timer(0.5).timeout
+		_golpe_al_vacio(jefe.uid)
+		_sonar(Datos.sonido_ataque(jefe.base_id))
+		await get_tree().create_timer(0.3).timeout
+		var tc: Dictionary = tarjetas[nuevos[k].uid]
+		var nd: Control = tc["nodo"]
+		var spr: TextureRect = tc["spr"]
+		_efecto_golpe(nuevos[k].uid, "marimbista")
+		_sonar(Datos.sonido("golpe"), -3.0)
+		spr.scale = Vector2(0.3, 0.3)
+		var ta := create_tween().set_parallel(true)
+		ta.tween_property(nd, "modulate:a", 1.0, 0.35)
+		ta.tween_property(spr, "scale", Vector2.ONE, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		lbl_info.text = "¡%s forja a %s!" % [jefe.nombre, nuevos[k].nombre]
+		await ta.finished
+	await get_tree().create_timer(0.7).timeout
+	# Todos recuperan su vida y empieza una batalla nueva
+	b.reiniciar()
+	for u in b.unidades:
+		var tu: Dictionary = tarjetas[u.uid]
+		tu["nodo"].modulate = Color.WHITE
+		tu["spr"].rotation = 0.0
+		tu["spr"].position = Vector2.ZERO
+		_anim_brillo(u.uid, Color(0.6, 1.6, 0.7))
+		UI.flotante(self, "¡Vida completa!", Color("#5aff8a"), tu["nodo"].global_position - global_position + Vector2(tu["nodo"].size.x * 0.2, 0))
+	_refrescar()
+	lbl_info.text = "¡Todos recuperan su vida! Comienza una nueva batalla contra %s." % jefe.nombre
+	await get_tree().create_timer(2.0).timeout
+
+
+## El jefe ataca hacia el vacío (sin objetivo).
+func _golpe_al_vacio(uid: String) -> void:
+	var t: Dictionary = tarjetas.get(uid, {})
+	if t.is_empty():
+		return
+	var spr: TextureRect = t["spr"]
+	if t["tex_ataque"] != null:
+		spr.texture = t["tex_ataque"]
+	var tw := spr.create_tween()
+	tw.tween_property(spr, "position:x", -70.0, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.15)
+	tw.tween_property(spr, "position:x", 0.0, 0.25)
+	tw.tween_callback(func(): spr.texture = t["tex_normal"])
+
+
+## Material que pinta un personaje como si estuviera tallado en madera.
+func _material_madera() -> ShaderMaterial:
+	if shader_madera == null:
+		shader_madera = Shader.new()
+		shader_madera.code = """
+shader_type canvas_item;
+varying vec4 tinte;
+void vertex() {
+	tinte = COLOR;  // solo el modulate (transparencia y destellos), sin el color del dibujo
+}
+void fragment() {
+	vec4 c = texture(TEXTURE, UV);
+	float l = dot(c.rgb, vec3(0.3, 0.59, 0.11));
+	float veta = sin((UV.x * 55.0) + sin(UV.y * 9.0) * 3.0) * 0.5 + 0.5;
+	vec3 oscuro = vec3(0.24, 0.13, 0.06);
+	vec3 claro = vec3(0.78, 0.52, 0.28);
+	vec3 col = mix(oscuro, claro, clamp(l * 1.25, 0.0, 1.0));
+	col *= 0.88 + veta * 0.16;
+	COLOR = vec4(col, c.a) * tinte;
+}
+"""
+	var m := ShaderMaterial.new()
+	m.shader = shader_madera
+	return m
 
 
 # ---------------------------------------------------------------------

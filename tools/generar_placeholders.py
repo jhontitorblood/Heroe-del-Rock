@@ -163,6 +163,24 @@ def espectral(img):
     return out
 
 
+def forja(img):
+    """Forma transformada PROVISIONAL de un jefe (p. ej. Dario el Forjador) a partir de su dibujo:
+    más oscuro, con tonos de brasa y un resplandor naranja alrededor."""
+    r, g, b, a = img.split()
+    rgb = Image.merge("RGB", (r, g, b))
+    gris = rgb.convert("L")
+    brasa = Image.merge("RGB", (gris.point(lambda x: min(255, int(40 + x * 1.0))),
+                                gris.point(lambda x: int(x * 0.45)),
+                                gris.point(lambda x: int(x * 0.18))))
+    mezcla = Image.blend(rgb, brasa, 0.6)
+    cuerpo = Image.merge("RGBA", (*mezcla.split(), a))
+    brillo = Image.new("RGBA", img.size, (255, 110, 20, 0))
+    brillo.putalpha(a.filter(ImageFilter.GaussianBlur(8)).point(lambda x: int(x * 0.95)))
+    out = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    out = Image.alpha_composite(out, brillo)
+    return Image.alpha_composite(out, cuerpo)
+
+
 def ataque(img):
     """Pose de ataque PROVISIONAL a partir de la imagen normal: inclinada hacia adelante,
     un poco más brillante y con líneas de velocidad detrás."""
@@ -377,7 +395,16 @@ def main():
         if pid.startswith("e_"):
             color = tuple(int(c * 0.85) for c in color)
         ruta_normal = os.path.join(ASSETS, "personajes", "pj_%s_normal.png" % img_id)
-        if es_provisional(ruta_normal):
+        base = personajes.get(p.get("derivado_de", ""), {}).get("imagen", p.get("derivado_de", ""))
+        ruta_base = os.path.join(ASSETS, "personajes", "pj_%s_normal.png" % base)
+        if base and es_provisional(ruta_normal) and os.path.exists(ruta_base) and not es_provisional(ruta_base):
+            # Forma transformada provisional a partir del dibujo final de su forma base
+            normal = forja(Image.open(ruta_base).convert("RGBA").resize((256, 256), Image.LANCZOS))
+            guardar(normal, "personajes", "pj_%s_normal" % img_id)
+            ruta_bat = os.path.join(ASSETS, "personajes", "pj_%s_normal_ataque.png" % base)
+            if es_provisional(os.path.join(ASSETS, "personajes", "pj_%s_normal_ataque.png" % img_id)) and os.path.exists(ruta_bat):
+                guardar(forja(Image.open(ruta_bat).convert("RGBA").resize((256, 256), Image.LANCZOS)), "personajes", "pj_%s_normal_ataque" % img_id)
+        elif es_provisional(ruta_normal):
             normal = silueta(color, p["clase"], img_id, femenino=img_id.endswith("_f") or img_id in ("s_ivy", "e_wendys", "e_tayuya"))
             guardar(normal, "personajes", "pj_%s_normal" % img_id)
         else:

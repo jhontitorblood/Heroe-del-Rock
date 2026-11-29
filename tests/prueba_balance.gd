@@ -38,7 +38,14 @@ func _ready() -> void:
 				b.agregar({"uid": "e%d" % j, "base_id": e, "nivel": n["nivel"], "fuerza": n.get("fuerza", 1.0), "fuerza_hp": n.get("fuerza_hp", 1.0)}, 1)
 				j += 1
 			var pasos := 0
-			while b.resultado() == "" and pasos < 400:
+			var fase2: Dictionary = n.get("segunda_fase", {})
+			while pasos < 800:
+				if b.resultado() == "victoria" and not fase2.is_empty():
+					b.segunda_fase(fase2, int(n["nivel"]))
+					b.reiniciar()
+					fase2 = {}
+				if b.resultado() != "":
+					break
 				var ev := b.siguiente_turno()
 				var aturd := false
 				for x in ev:

@@ -33,6 +33,7 @@ class Unidad:
 	var escudo: float = 0.0
 	var medidor: float = 0.0
 	var revivido: bool = false
+	var madera: bool = false  # copia de madera creada por un jefe
 
 	func vivo() -> bool:
 		return hp > 0
@@ -119,6 +120,70 @@ func agregar(datos: Dictionary, lado: int) -> Unidad:
 	u.definitiva = Datos.definitiva_de(datos["base_id"])
 	unidades.append(u)
 	return u
+
+
+## Segunda fase de un jefe: reemplaza a los enemigos por su nueva forma y agrega copias
+## de madera de los compañeros del jugador (si faltan, se copia al protagonista).
+## conf: {id, copias, fuerza, fuerza_hp, fuerza_copias}. Devuelve [jefe, copia1, copia2...].
+func segunda_fase(conf: Dictionary, nivel: int) -> Array:
+	var aliados := lado(ALIADO, false)
+	for u in lado(ENEMIGO, false):
+		unidades.erase(u)
+	var jefe := agregar({"uid": "f0", "base_id": conf["id"], "nivel": nivel,
+		"fuerza": float(conf.get("fuerza", 1.0)), "fuerza_hp": float(conf.get("fuerza_hp", 1.0))}, ENEMIGO)
+	var nuevos := [jefe]
+	var modelos := []
+	for a in aliados:
+		if not String(a.base_id).begins_with("protagonista"):
+			modelos.append(a)
+	for a in aliados:
+		if String(a.base_id).begins_with("protagonista"):
+			modelos.append(a)
+	var fc := float(conf.get("fuerza_copias", 1.0))  # la madera es algo más débil que el original
+	for i in min(int(conf.get("copias", 2)), modelos.size()):
+		var o: Unidad = modelos[i]
+		var c := Unidad.new()
+		c.uid = "m%d" % i
+		c.base_id = o.base_id
+		c.nombre = o.nombre + " de madera"
+		c.clase = o.clase
+		c.genero = o.genero
+		c.familia = o.familia
+		c.rareza = o.rareza
+		c.imagen = o.imagen
+		c.mira_izquierda = o.mira_izquierda
+		c.madera = true
+		c.lado = ENEMIGO
+		c.nivel = o.nivel
+		c.hp_max = int(o.hp_max * fc)
+		c.hp = c.hp_max
+		c.atk = o.atk * fc
+		c.def = o.def * fc
+		c.spd = o.spd
+		c.poder_extra = o.poder_extra
+		c.habilidades = o.habilidades.duplicate()
+		c.definitiva = o.definitiva
+		unidades.append(c)
+		nuevos.append(c)
+	return nuevos
+
+
+## Empieza una batalla nueva con los mismos combatientes: todos recuperan toda su vida
+## (también los caídos) y se borran estados, escudos, enfriamientos y medidores.
+func reiniciar() -> void:
+	for u in unidades:
+		u.hp = u.hp_max
+		u.estados = []
+		u.escudo = 0.0
+		u.enfriamientos = {}
+		u.medidor = 0.0
+		u.revivido = false
+	ronda = 0
+	cola = []
+	actual = null
+	golpes_ronda.clear()
+	adelantados = []
+	medidor_banda = 0.0
 
 
 func lado(l: int, solo_vivos := true) -> Array:

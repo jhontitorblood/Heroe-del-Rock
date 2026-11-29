@@ -143,6 +143,21 @@ func _ready() -> void:
 	Estado.d["energia"] = int(Datos.reglas["energia"]["maxima"])
 	Estado.actualizar_energia()
 	_ok("energia llena no cuenta", Estado.segundos_para_energia() == -1 and Estado.texto_recarga() == "llena")
+	# Segunda fase de Dario: forma nueva + 2 copias de madera y todos con vida completa
+	var B = load("res://scripts/core/batalla.gd")
+	var bt = B.new()
+	bt.agregar({"uid": "p", "base_id": "protagonista_m", "nivel": 7}, 0)
+	bt.agregar({"uid": "a0", "base_id": "s_ivy", "nivel": 6}, 0)
+	bt.agregar({"uid": "a1", "base_id": "e_sam", "nivel": 6}, 0)
+	bt.agregar({"uid": "e0", "base_id": "j_dario", "nivel": 8}, 1)
+	bt.por_uid("e0").hp = 0
+	bt.por_uid("a0").hp = 0
+	var nuevos: Array = bt.segunda_fase(Datos.nodo("cotoca", "c8")["segunda_fase"], 8)
+	bt.reiniciar()
+	var ok_fase: bool = nuevos.size() == 3 and nuevos[0].base_id == "j_dario_forjador" and nuevos[1].madera \
+		and nuevos[1].base_id == "s_ivy" and nuevos[2].base_id == "e_sam" and bt.lado(1).size() == 3 \
+		and bt.lado(0).size() == 3 and bt.por_uid("a0").hp == bt.por_uid("a0").hp_max
+	_ok("segunda fase de Dario el Forjador", ok_fase)
 	print("FIN DE LA PRUEBA")
 	get_tree().quit()
 
