@@ -373,6 +373,57 @@ def icono_tipo(tipo, color):
     return im.resize((128, 128), Image.LANCZOS)
 
 
+def icono_mision(clave, color):
+    """Íconos planos de misiones (círculo de color con pictograma blanco, 128x128)."""
+    S = 512
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    b = (255, 255, 255, 255)
+    col = color + (255,)
+    d.ellipse([16, 16, S - 16, S - 16], fill=(20, 14, 24, 255))
+    d.ellipse([40, 40, S - 40, S - 40], fill=col)
+    c = S // 2
+    if clave == "ejercicio":  # mancuerna
+        d.rounded_rectangle([c - 120, c - 22, c + 120, c + 22], 12, fill=b)
+        for x in (-150, -105, 105, 150):
+            d.rounded_rectangle([c + x - 22, c - 80, c + x + 22, c + 80], 14, fill=b)
+    elif clave == "practica":  # corchea
+        d.ellipse([c - 120, c + 40, c - 20, c + 130], fill=b)
+        d.rectangle([c - 40, c - 150, c - 16, c + 90], fill=b)
+        d.polygon([(c - 40, c - 150), (c + 110, c - 90), (c + 110, c - 40), (c - 16, c - 95)], fill=b)
+    elif clave == "casa":  # casa
+        d.polygon([(c, c - 150), (c + 160, c - 10), (c - 160, c - 10)], fill=b)
+        d.rectangle([c - 110, c - 20, c + 110, c + 140], fill=b)
+        d.rectangle([c - 30, c + 50, c + 30, c + 140], fill=col)
+    elif clave == "trabajo":  # libro abierto
+        d.polygon([(c - 160, c - 100), (c - 10, c - 70), (c - 10, c + 130), (c - 160, c + 100)], fill=b)
+        d.polygon([(c + 160, c - 100), (c + 10, c - 70), (c + 10, c + 130), (c + 160, c + 100)], fill=b)
+        for k in range(3):
+            y = c - 30 + k * 45
+            d.line([(c - 130, y - 10), (c - 40, y + 8)], fill=col, width=12)
+            d.line([(c + 130, y - 10), (c + 40, y + 8)], fill=col, width=12)
+    elif clave == "agua":  # gota
+        d.polygon([(c, c - 160), (c + 105, c + 10), (c - 105, c + 10)], fill=b)
+        d.ellipse([c - 110, c - 60, c + 110, c + 150], fill=b)
+    elif clave == "pausa":  # hoja
+        d.ellipse([c - 140, c - 110, c + 140, c + 110], fill=b)
+        d.line([(c - 120, c + 120), (c + 110, c - 100)], fill=col, width=16)
+    elif clave == "enfoque":  # reloj
+        d.ellipse([c - 150, c - 150, c + 150, c + 150], fill=b)
+        d.line([(c, c), (c, c - 100)], fill=col, width=22)
+        d.line([(c, c), (c + 75, c + 40)], fill=col, width=22)
+    elif clave == "reto":  # trofeo
+        d.pieslice([c - 120, c - 190, c + 120, c + 50], 0, 180, fill=b)
+        d.rectangle([c - 120, c - 130, c + 120, c - 70], fill=b)
+        d.rectangle([c - 22, c + 40, c + 22, c + 110], fill=b)
+        d.rounded_rectangle([c - 90, c + 100, c + 90, c + 140], 10, fill=b)
+        d.arc([c - 175, c - 120, c - 85, c - 10], 90, 270, fill=b, width=18)
+        d.arc([c + 85, c - 120, c + 175, c - 10], 270, 90, fill=b, width=18)
+    elif clave == "hecha":  # visto
+        d.line([(c - 120, c + 10), (c - 30, c + 100), (c + 130, c - 90)], fill=b, width=48)
+    return im.resize((128, 128), Image.LANCZOS)
+
+
 def icono():
     im = Image.new("RGBA", (192, 192), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -458,6 +509,9 @@ def main():
         fams = json.load(f)
     for fam, col in fams["colores"].items():
         guardar(icono_tipo(fam, hex_rgb(col)), "ui", "tipo_" + fam)
+    for clave, col in [("ejercicio", "#ff5a4e"), ("practica", "#e8b020"), ("casa", "#2fbf7a"), ("trabajo", "#3aa7e8"),
+                       ("agua", "#3a8ff0"), ("pausa", "#47c46a"), ("enfoque", "#9c72ff"), ("reto", "#f0a020"), ("hecha", "#3fd98f")]:
+        guardar(icono_mision(clave, hex_rgb(col)), "ui", "mis_" + clave)
     # Íconos de los puntos del mapa (256x256, transparentes)
     for estado in ("bloqueado", "desbloqueado", "vencido"):
         guardar(icono_mapa(estado), "ui", "icono_" + estado)

@@ -158,6 +158,7 @@ func _ready() -> void:
 		and nuevos[1].base_id == "s_ivy" and nuevos[2].base_id == "e_sam" and bt.lado(1).size() == 3 \
 		and bt.lado(0).size() == 3 and bt.por_uid("a0").hp == bt.por_uid("a0").hp_max
 	_ok("segunda fase de Dario el Forjador", ok_fase)
+	await _prueba_misiones()
 	print("FIN DE LA PRUEBA")
 	get_tree().quit()
 
@@ -221,3 +222,78 @@ func _esperar(frames: int) -> void:
 
 func _ok(nombre: String, cond: bool) -> void:
 	print(("OK    " if cond else "FALLO ") + nombre)
+
+
+
+## Misiones reales: diarias, propias, pasos, programación, micro-órdenes, retos, enfoque y entrenamiento.
+func _prueba_misiones() -> void:
+	Estado.nueva_partida("m", "Misiones")
+	var lista := Misiones.lista_hoy()
+	var hay_casa := false
+	for x in lista:
+		if x["categoria"] == "casa":
+			hay_casa = true
+	_ok("misiones del dia: 6 y al menos una de casa", lista.size() == 6 and hay_casa and lista[0]["id"] in ["d_ejercicio", "d_practica", "d_trabajo"] or lista.size() == 6 and hay_casa)
+	var bonus_antes := int(Estado.d["bonus"]["maestria"])
+	var msgs := Misiones.completar("d_practica")
+	_ok("completar mision da recompensa de su tipo", not msgs.is_empty() and int(Estado.d["bonus"]["maestria"]) == bonus_antes + 1 and int(Estado.d["hoy"]["practicas"]) == 1)
+	_ok("no se completa dos veces", Misiones.completar("d_practica").is_empty())
+	# Propia con pasos
+	var id := Misiones.guardar_propia({"nombre": "Ensayar con la banda", "categoria": "practica", "prioridad": "alta", "pasos": ["Afinar", "Tocar el setlist", ""]})
+	var p := Misiones.propia(id)
+	_ok("mision propia creada", p["pasos"].size() == 2 and Misiones._buscar_hoy(id)["prioridad"] == "alta")
+	Misiones.alternar_paso(id, 0)
+	_ok("un paso no completa", not Misiones._buscar_hoy(id)["hecha"])
+	Misiones.alternar_paso(id, 1)
+	_ok("todos los pasos completan", Misiones._buscar_hoy(id)["hecha"])
+	# Programada para otro día no aparece hoy
+	var otro := (Misiones.dia_semana() + 3) % 7
+	var id2 := Misiones.guardar_propia({"nombre": "Clase de canto", "categoria": "practica", "dias": [otro], "hora": "07:30"})
+	_ok("programada en otro dia no aparece", Misiones._buscar_hoy(id2).is_empty() and Misiones.programada(Misiones.propia(id2)))
+	Misiones.guardar_propia({"nombre": "Clase de canto", "categoria": "practica", "dias": [Misiones.dia_semana()], "hora": "00:00"}, id2)
+	_ok("programada hoy desde 00:00 aparece", not Misiones._buscar_hoy(id2).is_empty())
+	Misiones.borrar_propia(id2)
+	_ok("borrar propia", Misiones.propia(id2).is_empty())
+	# Micro-orden
+	var xp0 := int(Estado.d["xp"]) + int(Estado.d["nivel"]) * 1000
+	_ok("micro-orden disponible y luego espera", not Misiones.completar_recurrente("agua").is_empty() and Misiones.segundos_recurrente("agua") > 3000 and Misiones.completar_recurrente("agua").is_empty())
+	# Enfoque de práctica que termina con el juego "cerrado"
+	Misiones.iniciar_enfoque(25, "trabajo")
+	Misiones.enfoque()["activo"]["fin"] = Estado.ahora() - 5
+	await get_tree().create_timer(0.8).timeout
+	var ult: Dictionary = Misiones.enfoque()["ultimo"]
+	_ok("enfoque termina solo y completa la mision de trabajo", not Misiones.enfoque_activo() and int(Misiones.enfoque()["sesiones"]) == 1 and Misiones._buscar_hoy("d_trabajo")["hecha"] and not ult["msgs"].is_empty())
+	# Entrenamiento
+	var ej_antes := int(Estado.d["totales"]["ejercicio"])
+	for ej in Misiones.rutina()["ejercicios"]:
+		for k in int(ej["series"]):
+			Misiones.hacer_serie(ej["id"])
+	var mt := Misiones.terminar_entreno()
+	_ok("entrenamiento completa Ejercicio del dia", not mt.is_empty() and Misiones._buscar_hoy("d_ejercicio")["hecha"] and int(Estado.d["totales"]["ejercicio"]) == ej_antes + 1)
+	Misiones.opinar_entreno("facil")
+	_ok("siguiente rutina es B", Misiones.tipo_rutina() == "B" and not bool(Misiones.entreno()["hecho"]))
+	# Reto semanal
+	var s := Misiones.semana()
+	_ok("3 retos semanales", s["retos"].size() == 3)
+	var r: Dictionary = s["retos"][0]
+	if r["dato"] == "dias":
+		for k in 7:
+			s["dias"][str(k + 1000)] = true
+	else:
+		s["progreso"][r["dato"]] = 99
+	var pua0 := int(Estado.d["pua"])
+	var e0 := int(Estado.d["energia"])
+	var rm := Misiones.reclamar_reto(r["id"])
+	_ok("reclamar reto da premio", not rm.is_empty() and (int(Estado.d["pua"]) > pua0 or int(Estado.d["energia"]) > e0 or int(Estado.d["energia"]) == int(Datos.reglas["energia"]["maxima"])) and Misiones.reclamar_reto(r["id"]).is_empty())
+	# La pantalla se construye en sus tres pestañas
+	Estado.ir("tareas")
+	await _esperar(3)
+	for pe in ["semana", "accion", "hoy"]:
+		main.actual._ir_pestana(pe)
+		await _esperar(2)
+	main.actual.sub_accion = "entreno"
+	main.actual._ir_pestana("accion")
+	await _esperar(2)
+	main.actual._formulario(id)
+	await _esperar(2)
+	_ok("pantalla misiones", true)

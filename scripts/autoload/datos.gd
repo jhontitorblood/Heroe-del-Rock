@@ -9,6 +9,7 @@ var territorios: Dictionary = {}
 var reglas: Dictionary = {}
 var generos: Dictionary = {}
 var tareas: Dictionary = {}
+var misiones: Dictionary = {}
 var familias: Dictionary = {}
 
 
@@ -20,6 +21,7 @@ func _ready() -> void:
 	reglas = _cargar("res://data/reglas.json")
 	generos = _cargar("res://data/generos.json")
 	tareas = _cargar("res://data/tareas.json")
+	misiones = _cargar("res://data/misiones.json")
 	familias = _cargar("res://data/familias.json")
 
 

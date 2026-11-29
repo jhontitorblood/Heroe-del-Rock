@@ -14,7 +14,7 @@ var opciones := [
 	["ESCUADRÓN", 56, 1025, 206, "escuadron"],
 	["EQUIPO", 50, 1070, 272, "equipo"],
 	["ARCHIVO", 54, 1040, 336, "archivo"],
-	["TAREAS REALES", 48, 1058, 400, "tareas"],
+	["MISIONES", 48, 1058, 400, "tareas"],
 	["SALA DE ENSAYO", 52, 1035, 464, "ensayo"],
 	["SONIDO", 46, 1065, 530, "sonido"],
 	["SALIR", 46, 1010, 596, "titulo"],

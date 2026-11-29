@@ -638,13 +638,21 @@ func _ganar_xp_tarea(xp: int) -> Dictionary:
 
 ## Registra una tarea real completada. Devuelve una lista de mensajes.
 func registrar_tarea(id: String) -> Array:
-	revisar_dia()
-	var msgs := []
 	var t := tarea(id)
 	if t.is_empty() or tarea_hecha_hoy(id):
+		return []
+	return registrar_logro(id, t["nombre"], t["categoria"], int(Datos.reglas["tareas"]["xp_por_tarea"]))
+
+
+## Recompensa de cualquier logro real (misión, entrenamiento, enfoque...): bonus de su
+## categoría, acumulados, racha, XP (con tope diario) y cadenas. clave: única por día.
+func registrar_logro(clave: String, nombre: String, cat: String, xp: int) -> Array:
+	revisar_dia()
+	var msgs := []
+	if d["hoy"]["hechas"].has(clave) or not Datos.tareas["categorias"].has(cat):
 		return msgs
-	var cat: String = t["categoria"]
-	d["hoy"]["hechas"][id] = cat
+	var t := {"nombre": nombre}
+	d["hoy"]["hechas"][clave] = cat
 	d["totales"][cat] = int(d["totales"].get(cat, 0)) + 1
 	_actualizar_racha()
 	# Bonus según categoría
@@ -662,13 +670,14 @@ func registrar_tarea(id: String) -> Array:
 	if cat == "practica":
 		d["hoy"]["practicas"] = int(d["hoy"]["practicas"]) + 1
 	msgs.append("%s: %s" % [t["nombre"], Datos.tareas["categorias"][cat]["efecto"]])
-	var gx := _ganar_xp_tarea(int(Datos.reglas["tareas"]["xp_por_tarea"]))
-	if int(gx["xp"]) > 0:
-		msgs.append("+%d XP" % int(gx["xp"]))
-	else:
-		msgs.append("Tope diario de XP por tareas alcanzado (las demás recompensas sí cuentan).")
-	if int(gx["subidas"]) > 0:
-		msgs.append("¡Subes a nivel %d!" % int(d["nivel"]))
+	if xp > 0:
+		var gx := _ganar_xp_tarea(xp)
+		if int(gx["xp"]) > 0:
+			msgs.append("+%d XP" % int(gx["xp"]))
+		else:
+			msgs.append("Tope diario de XP por tareas alcanzado (las demás recompensas sí cuentan).")
+		if int(gx["subidas"]) > 0:
+			msgs.append("¡Subes a nivel %d!" % int(d["nivel"]))
 	# Cadenas
 	var rt: Dictionary = Datos.reglas["tareas"]
 	if not bool(d["hoy"]["cadena_corta"]) and d["hoy"]["hechas"].size() >= int(rt["cadena_corta"]):
@@ -680,6 +689,18 @@ func registrar_tarea(id: String) -> Array:
 		sumar_energia(int(rt["energia_cadena_completa"]))
 		d["pua"] = int(d["pua"]) + int(rt["pua_cadena_completa"])
 		msgs.append("¡Cadena completa! +%d energía y +1 Púa Espectral" % int(rt["energia_cadena_completa"]))
+	guardar()
+	return msgs
+
+
+## XP que no cuenta para el tope diario (retos semanales, enfoque, micro-órdenes).
+func dar_xp(xp: int) -> Array:
+	var msgs := []
+	if xp <= 0:
+		return msgs
+	msgs.append("+%d XP" % xp)
+	if ganar_xp_prota(xp) > 0:
+		msgs.append("¡Subes a nivel %d!" % int(d["nivel"]))
 	guardar()
 	return msgs
 
