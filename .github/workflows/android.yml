@@ -10,8 +10,28 @@ env:
   GODOT_VERSION: "4.6.1"
 
 jobs:
+  imagenes:
+    name: Imágenes derivadas (espectrales y de ataque)
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Generar desde el arte subido
+        run: |
+          pip3 install --quiet pillow
+          python3 tools/generar_placeholders.py
+
+      - name: Guardar imágenes de personajes
+        uses: actions/upload-artifact@v4
+        with:
+          name: personajes-generados
+          path: assets/personajes/*.png
+          retention-days: 1
+
   apk:
     name: APK Android (debug)
+    needs: imagenes
     runs-on: ubuntu-22.04
     container:
       image: barichello/godot-ci:4.6.1
@@ -26,12 +46,11 @@ jobs:
           cp -r /root/.config/godot ~/.config/ || true
           ls ~/.config/godot || true
 
-      - name: Generar imágenes derivadas (espectrales y de ataque desde el arte subido)
-        run: |
-          if ! python3 -c "import PIL" 2>/dev/null; then
-            (apt-get update -qq && apt-get install -y -qq python3 python3-pil) || pip3 install pillow || true
-          fi
-          python3 tools/generar_placeholders.py || echo "No se pudieron regenerar las imágenes; se usan las del repositorio"
+      - name: Usar las imágenes generadas
+        uses: actions/download-artifact@v4
+        with:
+          name: personajes-generados
+          path: assets/personajes
 
       - name: Importar recursos
         run: godot --headless --verbose --import || godot --headless --editor --quit || true
