@@ -20,6 +20,11 @@ var scroll: ScrollContainer
 var vivos: Array = []
 var anillo: Control
 var reloj := 0.0
+## Desplazamiento táctil propio: funciona aunque el dedo empiece sobre un botón o tarjeta
+var desplazables: Array = []
+var toque := {}
+var inercia := {}
+const UMBRAL_ARRASTRE := 12.0
 
 
 func _ready() -> void:
@@ -53,6 +58,7 @@ func _ready() -> void:
 	var sl := ScrollContainer.new()
 	sl.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	pl.add_child(sl)
+	_registrar_desplazable(sl)
 	lateral = VBoxContainer.new()
 	lateral.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lateral.add_theme_constant_override("separation", 10)
@@ -61,6 +67,7 @@ func _ready() -> void:
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	cuerpo.add_child(scroll)
+	_registrar_desplazable(scroll)
 	contenido = VBoxContainer.new()
 	contenido.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	contenido.add_theme_constant_override("separation", 12)
@@ -81,6 +88,7 @@ func _ir_pestana(p: String) -> void:
 
 
 func _process(delta: float) -> void:
+	_mover_inercia(delta)
 	reloj += delta
 	if reloj < 0.5:
 		return
@@ -90,6 +98,93 @@ func _process(delta: float) -> void:
 			par[0].text = par[1].call()
 	if anillo and is_instance_valid(anillo):
 		anillo.queue_redraw()
+
+
+# =====================================================================
+# Desplazamiento táctil
+# =====================================================================
+
+## El ScrollContainer de Godot solo se arrastra si el dedo empieza en una zona libre;
+## aquí casi todo son tarjetas y botones, así que el arrastre se maneja a mano.
+func _registrar_desplazable(sc: ScrollContainer) -> void:
+	sc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sc.scroll_deadzone = 1000
+	desplazables.append(sc)
+
+
+func _hay_modal() -> Control:
+	for c in get_children():
+		if c is Control and c.mouse_filter == Control.MOUSE_FILTER_STOP and c.visible and not c.is_queued_for_deletion():
+			return c
+	return null
+
+
+func _desplazable_en(pos: Vector2) -> ScrollContainer:
+	var modal := _hay_modal()
+	for i in range(desplazables.size() - 1, -1, -1):
+		var sc = desplazables[i]
+		if not is_instance_valid(sc) or not sc.is_visible_in_tree():
+			continue
+		if modal != null and not modal.is_ancestor_of(sc):
+			continue
+		if sc.get_global_rect().has_point(pos):
+			return sc
+	return null
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch and event.index == 0:
+		if event.pressed:
+			inercia = {}
+			var sc := _desplazable_en(event.position)
+			toque = {} if sc == null else {"sc": sc, "y0": event.position.y, "v0": sc.scroll_vertical, "mueve": false, "vel": 0.0}
+		else:
+			if not toque.is_empty() and toque["mueve"] and abs(float(toque["vel"])) > 120.0:
+				inercia = {"sc": toque["sc"], "vel": -float(toque["vel"])}
+			toque = {}
+	elif event is InputEventScreenDrag and event.index == 0 and not toque.is_empty():
+		var dy: float = event.position.y - float(toque["y0"])
+		if not toque["mueve"] and abs(dy) > UMBRAL_ARRASTRE:
+			toque["mueve"] = true
+			_cancelar_toque_de_boton()
+		if toque["mueve"]:
+			var sc: ScrollContainer = toque["sc"]
+			if is_instance_valid(sc):
+				sc.scroll_vertical = int(float(toque["v0"]) - dy)
+			toque["vel"] = event.velocity.y
+			get_viewport().set_input_as_handled()
+	elif event is InputEventMouseButton and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN] and event.pressed:
+		# Rueda del mouse (al probar en computadora)
+		var sc2 := _desplazable_en(event.position)
+		if sc2:
+			sc2.scroll_vertical += -60 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 60
+
+
+## Al empezar a arrastrar, el botón que estaba bajo el dedo no debe activarse:
+## se le envía una "suelta" fuera de pantalla para que la descarte.
+func _cancelar_toque_de_boton() -> void:
+	var ev := InputEventMouseButton.new()
+	ev.button_index = MOUSE_BUTTON_LEFT
+	ev.pressed = false
+	ev.position = Vector2(-5000, -5000)
+	ev.global_position = ev.position
+	get_viewport().push_input.call_deferred(ev)
+
+
+func _mover_inercia(delta: float) -> void:
+	if inercia.is_empty():
+		return
+	var sc = inercia["sc"]
+	if not is_instance_valid(sc):
+		inercia = {}
+		return
+	var v: float = inercia["vel"]
+	var antes: int = sc.scroll_vertical
+	sc.scroll_vertical = int(antes + v * delta)
+	v *= pow(0.04, delta)
+	inercia["vel"] = v
+	if abs(v) < 30.0 or sc.scroll_vertical == antes:
+		inercia = {}
 
 
 # =====================================================================
@@ -548,6 +643,7 @@ func _formulario(id: String) -> void:
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	pan.add_child(sc)
+	_registrar_desplazable(sc)
 	var raiz := VBoxContainer.new()
 	raiz.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	raiz.add_theme_constant_override("separation", 10)

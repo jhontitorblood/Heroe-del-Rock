@@ -297,3 +297,58 @@ func _prueba_misiones() -> void:
 	main.actual._formulario(id)
 	await _esperar(2)
 	_ok("pantalla misiones", true)
+	# Arrastre táctil empezando sobre el botón "Completar": desplaza y no completa
+	for k in 12:
+		Misiones.guardar_propia({"nombre": "Misión de relleno %d" % k, "categoria": "casa"})
+	Estado.ir("tareas")
+	await _esperar(6)
+	var pant = main.actual
+	var boton: Button = null
+	for b in pant.contenido.find_children("*", "Button", true, false):
+		if b.text == "Completar" and b.is_visible_in_tree():
+			boton = b
+			break
+	var pend_antes := Misiones.pendientes_hoy().size()
+	# Las posiciones de Input van en coordenadas de ventana (la escala cambia sin pantalla)
+	var a_ventana: Transform2D = get_viewport().get_final_transform()
+	var p0: Vector2 = a_ventana * boton.get_global_rect().get_center()
+	var paso: float = 25.0 * a_ventana.get_scale().y
+	var t := InputEventScreenTouch.new()
+	t.index = 0
+	t.pressed = true
+	t.position = p0
+	Input.parse_input_event(t)
+	await _esperar(2)
+	for k in 10:
+		var dr := InputEventScreenDrag.new()
+		dr.index = 0
+		dr.position = p0 - Vector2(0, paso * (k + 1))
+		dr.relative = Vector2(0, -paso)
+		dr.velocity = Vector2(0, -600)
+		Input.parse_input_event(dr)
+		await _esperar(1)
+	var t2 := InputEventScreenTouch.new()
+	t2.index = 0
+	t2.pressed = false
+	t2.position = p0 - Vector2(0, paso * 10)
+	Input.parse_input_event(t2)
+	await _esperar(4)
+	_ok("arrastre tactil sobre boton desplaza la lista", pant.scroll.scroll_vertical > 100)
+	_ok("arrastrar no completa la mision de abajo", Misiones.pendientes_hoy().size() == pend_antes)
+	# Un toque simple sí completa
+	pant.scroll.scroll_vertical = 0
+	pant.inercia = {}
+	await _esperar(3)
+	for b in pant.contenido.find_children("*", "Button", true, false):
+		if b.text == "Completar" and b.is_visible_in_tree():
+			boton = b
+			break
+	var c0: Vector2 = a_ventana * boton.get_global_rect().get_center()
+	for pr in [true, false]:
+		var tt := InputEventScreenTouch.new()
+		tt.index = 0
+		tt.pressed = pr
+		tt.position = c0
+		Input.parse_input_event(tt)
+		await _esperar(2)
+	_ok("un toque simple completa la mision", Misiones.pendientes_hoy().size() == pend_antes - 1)
