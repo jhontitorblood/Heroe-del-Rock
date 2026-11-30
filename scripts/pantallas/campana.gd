@@ -21,7 +21,7 @@ func _ready() -> void:
 
 
 func _estado_zona(z: Dictionary) -> String:
-	if not bool(z.get("disponible", false)):
+	if not Estado.zona_disponible(z):
 		return "bloqueado"
 	if z.has("jefe_nodo") and Estado.nodo_vencido(z["jefe_nodo"]):
 		return "vencido"
@@ -30,13 +30,13 @@ func _estado_zona(z: Dictionary) -> String:
 
 func _zona(z: Dictionary) -> void:
 	var estado := _estado_zona(z)
-	var linea2: String = z["banda"] if estado != "bloqueado" else "PRÓXIMAMENTE"
+	var linea2: String = z["banda"] if estado != "bloqueado" or z.has("nodos") else "PRÓXIMAMENTE"
 	var txt := "%s\n%s" % [String(z["nombre"]).to_upper(), linea2.to_upper()]
 	UI.marcador(lienzo, Vector2(z["pos"][0], z["pos"][1]), estado, txt, _tocar_zona.bind(z))
 
 
 func _tocar_zona(z: Dictionary) -> void:
-	if bool(z.get("disponible", false)):
+	if Estado.zona_disponible(z):
 		Estado.ir("mapa", {"zona": z["id"]})
 	else:
 		var txt := "Banda: %s\nEstilo: %s" % [z["banda"], z["estilo"]]
@@ -130,16 +130,19 @@ func _izq(l: Label) -> Label:
 	return l
 
 
-## Siguiente combate disponible en Cotoca, o el estado general.
+## Siguiente combate disponible en la zona actual, o el estado general.
 func _objetivo() -> String:
-	var z := Datos.zona("cotoca")
+	var z := Estado.zona_actual()
+	if z.is_empty():
+		return "Explora Santa Cruz."
+	var nom: String = z["nombre"]
 	if Estado.nodo_vencido(z["jefe_nodo"]):
-		return "Cotoca liberada. Espera el próximo territorio."
+		return "%s liberada. Espera el próximo territorio." % nom
 	for n in z["nodos"]:
 		if n["tipo"] == "secreto" or Estado.nodo_vencido(n["id"]):
 			continue
 		var b := Estado.bloqueo_nodo(n)
 		if b == "":
-			return "Cotoca · %s (nivel %d)." % [n["nombre"], int(n["nivel"])]
-		return "Cotoca · %s. %s." % [n["nombre"], b]
-	return "Explora Cotoca."
+			return "%s · %s (nivel %d)." % [nom, n["nombre"], int(n["nivel"])]
+		return "%s · %s. %s." % [nom, n["nombre"], b]
+	return "Explora %s." % nom

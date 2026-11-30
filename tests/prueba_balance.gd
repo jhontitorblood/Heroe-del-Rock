@@ -16,12 +16,24 @@ var casos := [
 	["c7", 7, [["e_darklordbeer", 6]]],
 	["c8", 7, [["l_olivier", 7], ["s_ivy", 6]]],
 	["cs", 6, [["s_ivy", 5]]],
+	# Warnes: equipo de 3 con seguidores despertados en Cotoca
+	["w1", 9, [["l_olivier", 8], ["s_ivy", 8]]],
+	["w2", 10, [["l_olivier", 9], ["s_ivy", 9]]],
+	["w3", 11, [["l_olivier", 10], ["s_jiujiu", 10]]],
+	["w4", 12, [["l_olivier", 11], ["s_jiujiu", 11]]],
+	["w5", 13, [["l_olivier", 12], ["s_ambar", 12]]],
+	["w6", 14, [["l_olivier", 13], ["s_ambar", 13]]],
+	["w7", 15, [["l_olivier", 14], ["s_mandibula", 14]]],
+	["w8", 14, [["l_kairon", 14], ["l_olivier", 14]]],
+	["ws", 14, [["l_kairon", 13], ["l_olivier", 13]]],
 ]
 
 func _ready() -> void:
-	var zona := Datos.zona("cotoca")
+	var solo: String = OS.get_environment("BALANCE_SOLO")
 	for c in casos:
-		var n := Datos.nodo("cotoca", c[0])
+		if solo != "" and not String(c[0]).begins_with(solo):
+			continue
+		var n := Datos.nodo("warnes" if String(c[0]).begins_with("w") else "cotoca", c[0])
 		var gan := 0
 		var rondas := 0
 		var hp_rest := 0.0

@@ -392,7 +392,7 @@
               ],
               [
                 "Silvano Roca",
-                "Pero esto no termina aquí: Los Jaguares del Metal de Warnes te esperan. (Disponible en la próxima versión)"
+                "Pero esto no termina aquí: Los Jaguares del Metal de Warnes te esperan."
               ]
             ],
             "segunda_fase": {
@@ -427,6 +427,7 @@
             "corto": "Secreto",
             "requiere": {
               "sublider_de": "warnes",
+              "sublider_nodo": "w6",
               "racha": 3
             },
             "dialogo_antes": [
@@ -472,109 +473,477 @@
         "nombre": "Warnes",
         "banda": "Los Jaguares del Metal",
         "estilo": "Heavy metal",
-        "disponible": false,
+        "disponible": true,
+        "requiere_nodo": "c8",
+        "bloqueo": "Vence a P. Dario en Cotoca para entrar a Warnes.",
         "pos": [
           847,
           340
         ],
         "mapa": "mapa_warnes",
-        "bloqueo": "Vence a P. Dario en Cotoca (próxima versión)",
         "lider": "Kairón",
         "jefe": "Yaguareté de Acero",
-        "nota_pendiente": "El diálogo final de su sublíder debe dar un indicio de la Laguna Escondida de Cotoca (vencerlo desbloquea ese secreto).",
-        "puntos_mapa": [
+        "jefe_nodo": "w8",
+        "comunes": [
+          "e_garra",
+          "e_remache",
+          "e_voltaje"
+        ],
+        "identidad": {
+          "dominante": "cordofono",
+          "secundario": "membranofono",
+          "unico": "electrofono",
+          "descripcion": "Guitarras y bajos eléctricos al frente, doble bombo detrás y teclados que apagan la fuerza del rival. En el monte suena un violín eléctrico."
+        },
+        "nodos": [
           {
             "id": "w1",
-            "numero": "01",
+            "nombre": "Entrada de Warnes",
             "tipo": "normal",
-            "nivel": 1,
+            "nivel": 9,
+            "fuerza": 1.5,
+            "enemigos": [
+              "e_garra",
+              "e_remache"
+            ],
+            "despertable": [
+              "e_garra",
+              "e_remache"
+            ],
+            "fondo": "esc_warnes_calles",
             "pos": [
               873,
               673
-            ]
+            ],
+            "corto": "Entrada",
+            "requiere": {
+              "nodo": "c8"
+            },
+            "dialogo_antes": [
+              [
+                "Garra",
+                "¿Tú eres el que liberó Cotoca? Aquí no tocamos música de pueblo."
+              ],
+              [
+                "Remache",
+                "En Warnes el ritmo se lleva a doble bombo. A ver si aguantas."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Garra",
+                "Ese sonido tuyo... no obliga a nadie. Hace mucho que no escuchaba algo así."
+              ],
+              [
+                "Remache",
+                "Kairón cambió. Desde que volvió del monte, toca como si algo le mandara."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.2
           },
           {
             "id": "w2",
-            "numero": "02",
+            "nombre": "Feria del pueblo",
             "tipo": "normal",
-            "nivel": 2,
+            "nivel": 10,
+            "fuerza": 1.9,
+            "enemigos": [
+              "e_voltaje",
+              "e_onix"
+            ],
+            "despertable": [
+              "e_voltaje",
+              "e_onix"
+            ],
+            "fondo": "esc_warnes_calles",
             "pos": [
               624,
               550
-            ]
+            ],
+            "corto": "Feria",
+            "requiere": {
+              "nodo": "w1"
+            },
+            "dialogo_antes": [
+              [
+                "Voltaje",
+                "Mi sintetizador se come la energía de toda la feria. ¡Y ahora la tuya!"
+              ],
+              [
+                "Ónix",
+                "..."
+              ],
+              [
+                "Voltaje",
+                "Ónix no habla. Su bajo habla por él."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Voltaje",
+                "Se cortó la corriente... o se cortó lo que me tenía enchufado a la pelea."
+              ],
+              [
+                "Ónix",
+                "Sigue. La banda te espera en el galpón."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.0
           },
           {
             "id": "w3",
-            "numero": "03",
+            "nombre": "Plaza de Warnes",
             "tipo": "normal",
-            "nivel": 3,
+            "nivel": 11,
+            "fuerza": 2.2,
+            "enemigos": [
+              "e_rugido",
+              "e_chispa"
+            ],
+            "despertable": "e_rugido",
+            "fondo": "esc_warnes_calles",
             "pos": [
               761,
               451
-            ]
+            ],
+            "corto": "Plaza",
+            "requiere": {
+              "nodo": "w2"
+            },
+            "dialogo_antes": [
+              [
+                "Rugido",
+                "¡GRRRAAH! En esta plaza se canta con el pecho, no con la garganta."
+              ],
+              [
+                "Chispa",
+                "Y si no aguantas el rugido, mis cables terminan el trabajo."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Rugido",
+                "Aprendí a cantar escuchando al Yaguareté en el monte. Hace meses que ya no ruge... ahora suena a metal."
+              ],
+              [
+                "Chispa",
+                "Ámbar te espera adelante. No dejes que sus teclados te bajen la guardia."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.2
           },
           {
             "id": "w4",
-            "numero": "04",
+            "nombre": "Sublíder: Ámbar",
             "tipo": "sublider",
-            "nivel": 4,
+            "nivel": 12,
+            "fuerza": 1.15,
+            "fuerza_hp": 1.4,
+            "enemigos": [
+              "s_ambar",
+              "e_trueno",
+              "e_colmillo"
+            ],
+            "despertable": "s_ambar",
+            "fondo": "esc_warnes_galpon",
             "pos": [
               1081,
               424
-            ]
+            ],
+            "corto": "Ámbar",
+            "requiere": {
+              "nodo": "w3"
+            },
+            "dialogo_antes": [
+              [
+                "Ámbar",
+                "Un despertador... Kairón dijo que vendrías. Mis teclados ya están afinados para apagarte."
+              ],
+              [
+                "Trueno",
+                "¡Yo marco el ritmo de tu derrota!"
+              ],
+              [
+                "Colmillo",
+                "Mi Flying V corta más que cualquier riff de pueblo."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Ámbar",
+                "Mis manos vuelven a ser mías... Kairón no es el mismo desde que fue al monte a buscar al Yaguareté."
+              ],
+              [
+                "Colmillo",
+                "Estas marcas en mi guitarra aparecieron esa misma noche. Ten cuidado."
+              ]
+            ],
+            "oscurecer_fondo": 0.12
           },
           {
             "id": "w5",
-            "numero": "05",
+            "nombre": "Galpón de ensayo",
             "tipo": "normal",
-            "nivel": 5,
+            "nivel": 13,
+            "fuerza": 1.1,
+            "enemigos": [
+              "e_estatica",
+              "e_tormenta",
+              "e_hierro"
+            ],
+            "despertable": [
+              "e_estatica",
+              "e_tormenta",
+              "e_hierro"
+            ],
+            "fondo": "esc_warnes_galpon",
             "pos": [
               1210,
               317
-            ]
+            ],
+            "corto": "Galpón",
+            "requiere": {
+              "nodo": "w4"
+            },
+            "dialogo_antes": [
+              [
+                "Estática",
+                "Este galpón es nuestro. Aquí ensayamos hasta que sangran los dedos."
+              ],
+              [
+                "Tormenta",
+                "¡Y aquí se apagan las luces cuando yo canto!"
+              ],
+              [
+                "Hierro",
+                "Nadie pasa. Así de simple."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Hierro",
+                "Pasaste... Nadie había pasado antes."
+              ],
+              [
+                "Tormenta",
+                "Mandíbula guarda el camino hacia Kairón. Dicen que conoce secretos de toda Santa Cruz."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.2
           },
           {
             "id": "w6",
-            "numero": "06",
+            "nombre": "Sublíder: Mandíbula",
             "tipo": "sublider",
-            "nivel": 6,
+            "nivel": 14,
+            "fuerza": 1.4,
+            "fuerza_hp": 1.5,
+            "enemigos": [
+              "s_mandibula",
+              "e_cromo",
+              "e_ceniza"
+            ],
+            "despertable": "s_mandibula",
+            "fondo": "esc_warnes_galpon",
             "pos": [
               989,
               287
-            ]
+            ],
+            "corto": "Mandíbula",
+            "requiere": {
+              "nodo": "w5"
+            },
+            "dialogo_antes": [
+              [
+                "Mandíbula",
+                "Mi doble bombo muerde. Y cuando muerde, no suelta."
+              ],
+              [
+                "Cromo",
+                "Yo me muevo, tú te cansas. ¡Así funciona!"
+              ],
+              [
+                "Ceniza",
+                "Mientras yo cante, mi banda no cae."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Mandíbula",
+                "Te diré algo que sé desde niño: en Cotoca, entre los juncos, hay una laguna que no aparece en ningún mapa."
+              ],
+              [
+                "Mandíbula",
+                "Solo la encuentra quien vuelve todos los días, sin faltar. Allí suena el último eco limpio del agua."
+              ],
+              [
+                "Ceniza",
+                "Kairón está en el escenario del parque. Ya no canta para nosotros... canta para el monte."
+              ]
+            ],
+            "oscurecer_fondo": 0.12
           },
           {
             "id": "w7",
-            "numero": "07",
+            "nombre": "Líder: Kairón",
             "tipo": "lider",
-            "nivel": 7,
+            "nivel": 15,
+            "fuerza": 0.93,
+            "fuerza_hp": 1.2,
+            "enemigos": [
+              "l_kairon",
+              "e_obsidiana",
+              "e_relampago"
+            ],
+            "despertable": "l_kairon",
+            "fondo": "esc_warnes_escenario",
             "pos": [
               893,
               141
-            ]
+            ],
+            "corto": "Kairón",
+            "requiere": {
+              "nodo": "w6"
+            },
+            "dialogo_antes": [
+              [
+                "Kairón",
+                "Llegaste lejos, despertador. Pero mi guitarra ya no toca para personas: toca para el Yaguareté."
+              ],
+              [
+                "Obsidiana",
+                "Kairón nos sacó de la nada. No lo vamos a dejar solo."
+              ],
+              [
+                "Relámpago",
+                "¡Más rápido que tú, más fuerte que tú!"
+              ],
+              [
+                "Kairón",
+                "Si quieres llegar al monte, primero vas a tener que callar siete cuerdas."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Kairón",
+                "Fui al monte a pedirle al Yaguareté su rugido... y alguien ya lo había encadenado con música."
+              ],
+              [
+                "Kairón",
+                "Un despertador como tú, pero su música obligaba. Convirtió al guardián en acero, y yo toqué para él sin darme cuenta."
+              ],
+              [
+                "Obsidiana",
+                "Libéralo. Si el Yaguareté sigue preso, Warnes nunca volverá a sonar como antes."
+              ]
+            ],
+            "oscurecer_fondo": 0.12
           },
           {
             "id": "w8",
-            "numero": "08",
+            "nombre": "Jefe: Yaguareté de Acero",
             "tipo": "jefe",
-            "nivel": 8,
+            "nivel": 16,
+            "fuerza": 1.36,
+            "fuerza_hp": 1.35,
+            "enemigos": [
+              "j_yaguarete"
+            ],
+            "despertable": "j_yaguarete",
+            "fondo": "esc_warnes_monte",
             "pos": [
               779,
               31
-            ]
+            ],
+            "corto": "Yaguareté",
+            "requiere": {
+              "nodo": "w7",
+              "nivel": 14,
+              "totales": {
+                "ejercicio": 10
+              }
+            },
+            "dialogo_antes": [
+              [
+                "Narrador",
+                "Del monte llega un rugido que suena a platillos y a fierro. Entre los árboles brillan dos ojos amarillos sobre una batería de acero."
+              ],
+              [
+                "Yaguareté de Acero",
+                "Otro despertador... El primero me encadenó a este metal. Tú no vas a ser el segundo."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Yaguareté de Acero",
+                "El acero se rompe... vuelvo a sentir el monte bajo mis patas."
+              ],
+              [
+                "Yaguareté de Acero",
+                "El que me encadenó siguió hacia el norte. Su música se escucha cada vez más fuerte en Montero."
+              ],
+              [
+                "Silvano Roca",
+                "Warnes vuelve a rugir. Pero Los Surazos del Thrash de Montero te esperan. (Disponible en la próxima versión)"
+              ]
+            ],
+            "oscurecer_fondo": 0.12
           },
           {
             "id": "ws",
-            "numero": "09",
+            "nombre": "Secreto: Monte Escondido",
             "tipo": "secreto",
-            "nivel": null,
+            "nivel": 14,
+            "fuerza": 2.15,
+            "fuerza_hp": 1.6,
+            "enemigos": [
+              "e_aullido",
+              "e_eclipse"
+            ],
+            "despertable": "e_aullido",
+            "fondo": "esc_warnes_monte",
             "pos": [
               1231,
               42
-            ]
+            ],
+            "corto": "Secreto",
+            "requiere": {
+              "sublider_de": "montero",
+              "racha": 5
+            },
+            "dialogo_antes": [
+              [
+                "Narrador",
+                "Tu constancia abrió un sendero entre los árboles. Al fondo suena un violín que no es de este mundo."
+              ],
+              [
+                "Aullido",
+                "Pocos llegan hasta aquí. Mi violín solo toca para quien no se rinde."
+              ],
+              [
+                "Eclipse",
+                "Y mi flauta se encarga de los que sí se rinden."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Aullido",
+                "Tu música no ata, libera. Llévate mi violín: el monte lo recordará."
+              ],
+              [
+                "Eclipse",
+                "Cuando llegues al último despertador, que este eco te acompañe."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "musica_batalla": ""
           }
         ],
-        "nota_puntos": "Provisional: posiciones de los puntos 01-09 del mapa de Warnes, mismo orden que Cotoca (01-08 progresión, 04 y 06 sublíder, 07 líder, 08 jefe, 09 secreto). Faltan enemigos y diálogos."
+        "nota": "Provisional: personajes, diálogos, leyenda del Yaguareté y fondos esc_warnes_* (faltan las imágenes)."
       },
       {
         "id": "montero",
@@ -586,7 +955,7 @@
           715,
           42
         ],
-        "bloqueo": "Vence al jefe de Warnes (próxima versión)",
+        "bloqueo": "Vence al Yaguareté de Acero en Warnes (próxima versión)",
         "lider": "Dante Vértigo",
         "jefe": "Surazo Negro"
       },

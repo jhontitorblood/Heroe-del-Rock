@@ -199,7 +199,7 @@ func _opcion(texto: String, tam: int, centro: Vector2, destino: String) -> void:
 		tw.tween_property(b, "scale", Vector2.ONE, 0.08)
 		tw.tween_callback(func():
 			if destino == "mapa":
-				Estado.ir("mapa", {"zona": "cotoca"})
+				Estado.ir("mapa", {"zona": Estado.zona_actual().get("id", "cotoca")})
 			else:
 				Estado.ir(destino)))
 

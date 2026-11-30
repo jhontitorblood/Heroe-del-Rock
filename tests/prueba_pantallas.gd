@@ -134,6 +134,26 @@ func _ready() -> void:
 	Estado.ir("mapa", {"zona": "cotoca"})
 	await get_tree().create_timer(0.3).timeout
 	_ok("secreto pide sublider de Warnes", Estado.bloqueo_nodo(Datos.nodo("cotoca", "cs")).contains("sublíder de Warnes"))
+	Estado.estado_nodo("w4")["vencido"] = true
+	var ambar_no_basta: bool = Estado.bloqueo_nodo(Datos.nodo("cotoca", "cs")).contains("sublíder de Warnes")
+	Estado.estado_nodo("w6")["vencido"] = true
+	var mandibula_abre: bool = not Estado.bloqueo_nodo(Datos.nodo("cotoca", "cs")).contains("sublíder")
+	Estado.estado_nodo("w4")["vencido"] = false
+	Estado.estado_nodo("w6")["vencido"] = false
+	_ok("solo Mandibula abre el secreto de Cotoca", ambar_no_basta and mandibula_abre)
+	var c8_antes: bool = Estado.nodo_vencido("c8")
+	Estado.estado_nodo("c8")["vencido"] = false
+	var cerrada: bool = not Estado.zona_disponible(Datos.zona("warnes"))
+	Estado.estado_nodo("c8")["vencido"] = true
+	var abierta: bool = Estado.zona_disponible(Datos.zona("warnes")) and Estado.zona_actual()["id"] == "warnes"
+	Estado.estado_nodo("c8")["vencido"] = c8_antes
+	_ok("Warnes se abre al vencer a Dario", cerrada and abierta)
+	var faltan := []
+	for n in Datos.zona("warnes")["nodos"]:
+		for e in n["enemigos"]:
+			if Datos.personaje(e).is_empty() or Datos.clase_de(e).is_empty():
+				faltan.append(e)
+	_ok("personajes de Warnes completos", faltan.is_empty())
 	Estado.ir("centro")
 	await _esperar(4)
 	main.actual._ventana_sonido()

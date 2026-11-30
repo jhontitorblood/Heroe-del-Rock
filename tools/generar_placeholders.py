@@ -478,6 +478,10 @@ def main():
         "esc_cotoca_laguna": ((120, 180, 210), (30, 70, 90), "laguna"),
         "esc_cotoca_curiche": ((20, 40, 35), (5, 15, 10), "curiche"),
         "esc_cotoca_jichi": ((15, 20, 50), (5, 10, 25), "jichi"),
+        "esc_warnes_calles": ((90, 40, 30), (25, 10, 15), "pueblo"),
+        "esc_warnes_galpon": ((45, 30, 25), (12, 8, 8), "sala"),
+        "esc_warnes_escenario": ((80, 20, 10), (15, 5, 5), "escenario"),
+        "esc_warnes_monte": ((30, 60, 25), (8, 20, 8), "curiche"),
     }
     for n, (a, b, t) in esc.items():
         guardar(escenario(n, a, b, t), "escenarios", n)

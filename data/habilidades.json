@@ -758,5 +758,73 @@
         "turnos": 2
       }
     ]
+  },
+  "yag_zarpazo": {
+    "nombre": "Zarpazo de Acero",
+    "desc": "Golpe a un enemigo.",
+    "objetivo": "enemigo",
+    "poder": 1.1,
+    "enfriamiento": 0
+  },
+  "yag_rugido": {
+    "nombre": "Rugido del Monte",
+    "desc": "Golpe a todos con 30% de aturdir.",
+    "objetivo": "enemigos",
+    "poder": 0.7,
+    "enfriamiento": 3,
+    "efectos": [
+      {
+        "tipo": "aturdir",
+        "prob": 0.3,
+        "turnos": 1
+      }
+    ]
+  },
+  "yag_acecho": {
+    "nombre": "Acecho",
+    "desc": "Golpe fuerte que baja la defensa 25% por 2 turnos.",
+    "objetivo": "enemigo",
+    "poder": 1.3,
+    "enfriamiento": 2,
+    "efectos": [
+      {
+        "tipo": "debil_def",
+        "valor": 0.25,
+        "turnos": 2
+      }
+    ]
+  },
+  "yag_coraza": {
+    "nombre": "Coraza de Acero",
+    "desc": "Gana escudo y sube su ataque 2 turnos.",
+    "objetivo": "propio",
+    "poder": 0,
+    "enfriamiento": 3,
+    "efectos": [
+      {
+        "tipo": "escudo",
+        "valor": 0.15,
+        "turnos": 2
+      },
+      {
+        "tipo": "mejora_atk",
+        "valor": 0.15,
+        "turnos": 2
+      }
+    ]
+  },
+  "yag_def": {
+    "nombre": "Estampida de Acero",
+    "desc": "DEFINITIVA. Golpe a todos con 40% de aturdir.",
+    "objetivo": "enemigos",
+    "poder": 1.3,
+    "definitiva": true,
+    "efectos": [
+      {
+        "tipo": "aturdir",
+        "prob": 0.4,
+        "turnos": 1
+      }
+    ]
   }
 }

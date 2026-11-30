@@ -411,13 +411,34 @@ func nodo_vencido(nodo_id: String) -> bool:
 	return d["nodos"].has(nodo_id) and bool(d["nodos"][nodo_id]["vencido"])
 
 
+## Zona abierta en el mapa de campaña: disponible en los datos y, si pide un nodo previo
+## (el jefe de la zona anterior), ese nodo ya vencido.
+func zona_disponible(z: Dictionary) -> bool:
+	if not bool(z.get("disponible", false)):
+		return false
+	return not z.has("requiere_nodo") or nodo_vencido(z["requiere_nodo"])
+
+
+## Zona donde sigue la aventura: la primera abierta cuyo jefe aún no fue vencido
+## (o la última abierta, si ya se liberaron todas).
+func zona_actual() -> Dictionary:
+	var ultima := {}
+	for dep in Datos.territorios.values():
+		for z in dep["zonas"]:
+			if z.has("nodos") and zona_disponible(z):
+				ultima = z
+				if not nodo_vencido(z.get("jefe_nodo", "")):
+					return z
+	return ultima
+
+
 ## Devuelve "" si se puede entrar, o el motivo del bloqueo.
 func bloqueo_nodo(n: Dictionary) -> String:
 	var req: Dictionary = n.get("requiere", {})
 	var faltan := []
 	if req.has("nodo") and not nodo_vencido(req["nodo"]):
 		faltan.append("vencer el combate anterior")
-	if req.has("sublider_de") and not sublider_vencido(req["sublider_de"]):
+	if req.has("sublider_de") and not sublider_vencido(req["sublider_de"], String(req.get("sublider_nodo", ""))):
 		faltan.append("vencer al sublíder de %s" % Datos.zona(req["sublider_de"]).get("nombre", req["sublider_de"]))
 	if req.has("nivel") and int(d["nivel"]) < int(req["nivel"]):
 		faltan.append("nivel %d (tienes %d)" % [int(req["nivel"]), int(d["nivel"])])
@@ -433,8 +454,10 @@ func bloqueo_nodo(n: Dictionary) -> String:
 	return "Requiere: " + ", ".join(faltan)
 
 
-## ¿Ya venciste a algún sublíder de esa zona?
-func sublider_vencido(zona_id: String) -> bool:
+## ¿Ya venciste a algún sublíder de esa zona? (o a uno en particular, si se indica)
+func sublider_vencido(zona_id: String, nodo_id := "") -> bool:
+	if nodo_id != "":
+		return nodo_vencido(nodo_id)
 	for n in Datos.zona(zona_id).get("nodos", []):
 		if n.get("tipo", "") == "sublider" and nodo_vencido(n["id"]):
 			return true
