@@ -2,6 +2,7 @@ extends Control
 ## Base de todas las pantallas.
 
 const UI = preload("res://scripts/ui/ui.gd")
+const DesplazamientoTactil = preload("res://scripts/ui/desplazamiento_tactil.gd")
 
 var params: Dictionary = {}
 

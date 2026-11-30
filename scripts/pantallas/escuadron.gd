@@ -2,6 +2,7 @@ extends "res://scripts/pantallas/pantalla.gd"
 ## Escuadrón: elige qué seguidores combaten junto al protagonista.
 
 var cuerpo: VBoxContainer
+var scroll: ScrollContainer
 
 
 func _ready() -> void:
@@ -12,9 +13,12 @@ func _ready() -> void:
 	m.add_child(v)
 	v.add_child(UI.encabezado("Escuadrón", volver_centro))
 	var sc := ScrollContainer.new()
+	scroll = sc
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(sc)
+	# Se puede deslizar aunque el dedo empiece sobre un personaje
+	DesplazamientoTactil.agregar(self).registrar(sc)
 	cuerpo = VBoxContainer.new()
 	cuerpo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cuerpo.add_theme_constant_override("separation", 8)
@@ -30,7 +34,7 @@ func _refrescar() -> void:
 	if tam == 1:
 		txt += "\nDespierta a tu primer seguidor para tener un compañero."
 	elif tam == 2:
-		txt += "\nVence a la líder Aruma para ampliar el equipo a 3."
+		txt += "\nVence al líder P. Olivier en Cotoca para ampliar el equipo a 3."
 	cuerpo.add_child(UI.etiqueta(txt, 20, UI.ORO, true))
 	if Estado.d["seguidores"].is_empty():
 		cuerpo.add_child(UI.etiqueta("Aún no tienes seguidores espectrales. Vence enemigos y despiértalos.", 20, UI.TENUE, true))

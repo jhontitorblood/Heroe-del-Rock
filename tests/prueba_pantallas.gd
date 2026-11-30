@@ -239,6 +239,33 @@ func _toque() -> InputEventScreenTouch:
 	return t
 
 
+## Simula un dedo que empieza en "desde" (coordenadas de pantalla) y sube 250 px.
+func _arrastrar_desde(desde: Vector2) -> void:
+	var a_ventana: Transform2D = get_viewport().get_final_transform()
+	var p0: Vector2 = a_ventana * desde
+	var paso: float = 25.0 * a_ventana.get_scale().y
+	var t := InputEventScreenTouch.new()
+	t.index = 0
+	t.pressed = true
+	t.position = p0
+	Input.parse_input_event(t)
+	await _esperar(2)
+	for k in 10:
+		var dr := InputEventScreenDrag.new()
+		dr.index = 0
+		dr.position = p0 - Vector2(0, paso * (k + 1))
+		dr.relative = Vector2(0, -paso)
+		dr.velocity = Vector2(0, -600)
+		Input.parse_input_event(dr)
+		await _esperar(1)
+	var t2 := InputEventScreenTouch.new()
+	t2.index = 0
+	t2.pressed = false
+	t2.position = p0 - Vector2(0, paso * 10)
+	Input.parse_input_event(t2)
+	await _esperar(4)
+
+
 func _esperar(frames: int) -> void:
 	for i in frames:
 		await get_tree().process_frame
@@ -361,7 +388,7 @@ func _prueba_misiones() -> void:
 	_ok("arrastrar no completa la mision de abajo", Misiones.pendientes_hoy().size() == pend_antes)
 	# Un toque simple sí completa
 	pant.scroll.scroll_vertical = 0
-	pant.inercia = {}
+	pant.desliza.inercia = {}
 	await _esperar(3)
 	for b in pant.contenido.find_children("*", "Button", true, false):
 		if b.tooltip_text == "Completar" and b.is_visible_in_tree():
@@ -376,3 +403,36 @@ func _prueba_misiones() -> void:
 		Input.parse_input_event(tt)
 		await _esperar(2)
 	_ok("un toque simple completa la mision", Misiones.pendientes_hoy().size() == pend_antes - 1)
+	# Escuadrón y Archivo: arrastrar desde encima de un personaje desplaza y no lo activa
+	var seg_antes: Array = Estado.d["seguidores"].duplicate(true)
+	var eq_antes: Array = Estado.d["equipo"].duplicate()
+	for id_seg in ["e_hawkins", "e_umbra", "e_rosie", "e_miguel", "e_sam", "e_peluca", "e_wendys", "e_tulio", "e_garra", "e_remache", "e_voltaje", "e_onix", "e_rugido", "e_chispa", "e_trueno", "e_colmillo", "e_hierro", "e_tormenta", "e_cromo", "e_ceniza", "e_estatica", "e_obsidiana"]:
+		Estado.agregar_seguidor(id_seg, 5)
+	for pantalla in ["escuadron", "archivo"]:
+		Estado.ir(pantalla)
+		await _esperar(4)
+		var ps = main.actual
+		var tarjeta: Button = null
+		for b in ps.scroll.find_children("*", "Button", true, false):
+			if b.is_visible_in_tree() and b.get_global_rect().size.y > 80:
+				tarjeta = b
+				break
+		var eq0: Array = Estado.d["equipo"].duplicate()
+		var hijos0: int = ps.get_child_count()
+		await _arrastrar_desde(tarjeta.get_global_rect().get_center())
+		_ok("%s: arrastre sobre personaje desplaza" % pantalla, ps.scroll.scroll_vertical > 100)
+		_ok("%s: arrastrar no activa el personaje" % pantalla, Estado.d["equipo"] == eq0 and ps.get_child_count() == hijos0)
+		if pantalla == "escuadron":
+			ps.scroll.scroll_vertical = 0
+			await _esperar(3)
+			var centro_t: Vector2 = get_viewport().get_final_transform() * tarjeta.get_global_rect().get_center()
+			for pr in [true, false]:
+				var tt := InputEventScreenTouch.new()
+				tt.index = 0
+				tt.pressed = pr
+				tt.position = centro_t
+				Input.parse_input_event(tt)
+				await _esperar(2)
+			_ok("escuadron: un toque simple cambia el equipo", Estado.d["equipo"] != eq0 or ps.get_child_count() != hijos0)
+	Estado.d["seguidores"] = seg_antes
+	Estado.d["equipo"] = eq_antes

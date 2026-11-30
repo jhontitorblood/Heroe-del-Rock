@@ -5,6 +5,7 @@ const ANCHO_MIN := 220
 const SEP := 12
 var alto_ficha := 290
 var recortes := {}
+var scroll: ScrollContainer
 
 
 func _ready() -> void:
@@ -15,9 +16,12 @@ func _ready() -> void:
 	m.add_child(v)
 	v.add_child(UI.encabezado("Archivo · Legión espectral (%d)" % Estado.d["seguidores"].size(), volver_centro))
 	var sc := ScrollContainer.new()
+	scroll = sc
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(sc)
+	# Se puede deslizar aunque el dedo empiece sobre un personaje
+	DesplazamientoTactil.agregar(self).registrar(sc)
 	var cuerpo := VBoxContainer.new()
 	cuerpo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.add_child(cuerpo)
