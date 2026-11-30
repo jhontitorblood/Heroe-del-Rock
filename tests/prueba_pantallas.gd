@@ -118,7 +118,11 @@ func _ready() -> void:
 	await get_tree().create_timer(1.2).timeout
 	_ok("musica sigue en campaña", Sonido.sonando())
 	Estado.ir("combate", {"zona": "cotoca", "nodo": "c1"})
-	await get_tree().create_timer(1.2).timeout
+	# El desvanecido dura 0,8 s; se espera hasta 3 s por si la carga del combate es lenta
+	for k in 30:
+		await get_tree().create_timer(0.1).timeout
+		if not Sonido.sonando():
+			break
 	_ok("musica se apaga en combate", not Sonido.sonando())
 	_ok("musica de batalla en Cotoca desde el segundo 10", Sonido.sonando_batalla() and Sonido.reproductor_batalla.get_playback_position() >= 10.0)
 	Estado.ir("mapa", {"zona": "cotoca"})
