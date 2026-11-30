@@ -26,13 +26,17 @@ func _ready() -> void:
 	info.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	v.add_child(info)
 	var restantes := Estado.enemigos_restantes_antes_del_jefe(zona)
-	var txt := "Enemigos por vencer antes del jefe: %d" % restantes
-	if Estado.nodo_vencido(zona["jefe_nodo"]):
-		txt = "¡Zona liberada! Puedes volver a combatir para entrenar y despertar seguidores."
 	var iv := VBoxContainer.new()
 	info.add_child(iv)
 	iv.add_child(UI.etiqueta("Banda: %s" % zona["banda"], 22, UI.ORO))
-	iv.add_child(UI.etiqueta(txt, 20))
+	if Estado.nodo_vencido(zona["jefe_nodo"]):
+		# Texto corto y en líneas: el cuadro no debe crecer hasta tapar puntos del mapa
+		iv.add_child(UI.etiqueta("¡ZONA LIBERADA!", 22, Color("#3ae889")))
+		var sub := UI.etiqueta("Vuelve a combatir para entrenar y despertar.", 18, UI.TENUE, true)
+		sub.custom_minimum_size = Vector2(420, 0)
+		iv.add_child(sub)
+	else:
+		iv.add_child(UI.etiqueta("Enemigos por vencer antes del jefe: %d" % restantes, 20))
 	lbl_energia = UI.etiqueta("", 20)
 	iv.add_child(lbl_energia)
 	_refrescar_energia()
