@@ -477,10 +477,104 @@
           847,
           340
         ],
+        "mapa": "mapa_warnes",
         "bloqueo": "Vence a P. Dario en Cotoca (próxima versión)",
         "lider": "Kairón",
         "jefe": "Yaguareté de Acero",
-        "nota_pendiente": "El diálogo final de su sublíder debe dar un indicio de la Laguna Escondida de Cotoca (vencerlo desbloquea ese secreto)."
+        "nota_pendiente": "El diálogo final de su sublíder debe dar un indicio de la Laguna Escondida de Cotoca (vencerlo desbloquea ese secreto).",
+        "puntos_mapa": [
+          {
+            "id": "w1",
+            "numero": "01",
+            "tipo": "normal",
+            "nivel": 1,
+            "pos": [
+              873,
+              673
+            ]
+          },
+          {
+            "id": "w2",
+            "numero": "02",
+            "tipo": "normal",
+            "nivel": 2,
+            "pos": [
+              624,
+              550
+            ]
+          },
+          {
+            "id": "w3",
+            "numero": "03",
+            "tipo": "normal",
+            "nivel": 3,
+            "pos": [
+              761,
+              451
+            ]
+          },
+          {
+            "id": "w4",
+            "numero": "04",
+            "tipo": "sublider",
+            "nivel": 4,
+            "pos": [
+              1081,
+              424
+            ]
+          },
+          {
+            "id": "w5",
+            "numero": "05",
+            "tipo": "normal",
+            "nivel": 5,
+            "pos": [
+              1210,
+              317
+            ]
+          },
+          {
+            "id": "w6",
+            "numero": "06",
+            "tipo": "sublider",
+            "nivel": 6,
+            "pos": [
+              989,
+              287
+            ]
+          },
+          {
+            "id": "w7",
+            "numero": "07",
+            "tipo": "lider",
+            "nivel": 7,
+            "pos": [
+              893,
+              141
+            ]
+          },
+          {
+            "id": "w8",
+            "numero": "08",
+            "tipo": "jefe",
+            "nivel": 8,
+            "pos": [
+              779,
+              31
+            ]
+          },
+          {
+            "id": "ws",
+            "numero": "09",
+            "tipo": "secreto",
+            "nivel": null,
+            "pos": [
+              1231,
+              42
+            ]
+          }
+        ],
+        "nota_puntos": "Provisional: posiciones de los puntos 01-09 del mapa de Warnes, mismo orden que Cotoca (01-08 progresión, 04 y 06 sublíder, 07 líder, 08 jefe, 09 secreto). Faltan enemigos y diálogos."
       },
       {
         "id": "montero",
