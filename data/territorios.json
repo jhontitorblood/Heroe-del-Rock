@@ -194,7 +194,7 @@
             "nombre": "Centrada de Curichi",
             "tipo": "normal",
             "nivel": 5,
-            "fuerza": 1.2,
+            "fuerza": 1.35,
             "enemigos": [
               "e_darklordbeer",
               "e_tulio"

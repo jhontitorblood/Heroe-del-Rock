@@ -262,8 +262,8 @@
   },
   "marimbista": {
     "nombre": "Marimbista",
-    "funcion": "Protección",
-    "color": "#3a7be8",
+    "funcion": "Resonancia: protección y control",
+    "color": "#c05cff",
     "base": {
       "hp": 150,
       "atk": 13,
@@ -272,16 +272,15 @@
     },
     "habilidades": [
       "ma_tablas",
-      "b_muralla",
-      "b_linea",
-      "b_retumbe"
+      "ma_resonancia",
+      "ma_eco",
+      "ma_vibracion"
     ],
-    "definitiva": "b_def",
+    "definitiva": "ma_def",
     "instrumento": "Marimba",
     "oficial": false,
     "familia": "idiofono",
-    "nota": "Clase de la familia idiofono; variante de Bajista con ataque propio (Golpe de Tablas)",
-    "variante_de": "bajista"
+    "nota": "Clase base de la familia De cuerpo (idiófonos), con habilidades propias"
   },
   "orador": {
     "nombre": "Orador",
@@ -308,8 +307,8 @@
   },
   "maraquero": {
     "nombre": "Maraquero",
-    "funcion": "Aturdimiento y control",
-    "color": "#e8b23a",
+    "funcion": "Resonancia: protección y control",
+    "color": "#c05cff",
     "base": {
       "hp": 120,
       "atk": 16,
@@ -318,15 +317,15 @@
     },
     "habilidades": [
       "mq_semillas",
-      "d_redoble",
-      "d_platillos",
-      "d_bombo"
+      "ma_resonancia",
+      "ma_eco",
+      "ma_vibracion"
     ],
-    "definitiva": "d_def",
+    "definitiva": "ma_def",
     "instrumento": "Maracas",
     "oficial": false,
     "familia": "idiofono",
-    "nota": "Clase de la familia idiofono; variante de Baterista con ataque propio (Lluvia de Semillas)",
-    "variante_de": "baterista"
+    "nota": "Clase de la familia De cuerpo; variante de Marimbista con ataque propio (Lluvia de Semillas)",
+    "variante_de": "marimbista"
   }
 }

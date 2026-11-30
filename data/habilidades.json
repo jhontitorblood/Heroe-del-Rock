@@ -671,9 +671,9 @@
   },
   "ma_tablas": {
     "nombre": "Golpe de Tablas",
-    "desc": "Golpe más suave y te da un escudo leve.",
+    "desc": "Golpe a un enemigo y te da un escudo leve.",
     "objetivo": "enemigo",
-    "poder": 0.75,
+    "poder": 0.85,
     "enfriamiento": 0,
     "efectos": [
       {
@@ -695,6 +695,67 @@
         "tipo": "curar",
         "a": "aliados",
         "valor": 0.04
+      }
+    ]
+  },
+  "ma_resonancia": {
+    "nombre": "Resonancia",
+    "desc": "Escudo y cura 5% a todo el equipo.",
+    "objetivo": "aliados",
+    "poder": 0,
+    "enfriamiento": 3,
+    "efectos": [
+      {
+        "tipo": "escudo",
+        "valor": 0.15,
+        "turnos": 2
+      },
+      {
+        "tipo": "curar",
+        "valor": 0.05
+      }
+    ]
+  },
+  "ma_eco": {
+    "nombre": "Eco de Madera",
+    "desc": "Golpe a todos con 20% de aturdir.",
+    "objetivo": "enemigos",
+    "poder": 0.45,
+    "enfriamiento": 3,
+    "efectos": [
+      {
+        "tipo": "aturdir",
+        "prob": 0.2,
+        "turnos": 1
+      }
+    ]
+  },
+  "ma_vibracion": {
+    "nombre": "Vibración",
+    "desc": "Golpe que baja la defensa enemiga 20% por 2 turnos.",
+    "objetivo": "enemigo",
+    "poder": 1.05,
+    "enfriamiento": 2,
+    "efectos": [
+      {
+        "tipo": "debil_def",
+        "valor": 0.2,
+        "turnos": 2
+      }
+    ]
+  },
+  "ma_def": {
+    "nombre": "Gran Resonancia",
+    "desc": "DEFINITIVA. Golpe a todos y gran escudo al equipo.",
+    "objetivo": "enemigos",
+    "poder": 0.7,
+    "definitiva": true,
+    "efectos": [
+      {
+        "tipo": "escudo",
+        "a": "aliados",
+        "valor": 0.35,
+        "turnos": 2
       }
     ]
   }
