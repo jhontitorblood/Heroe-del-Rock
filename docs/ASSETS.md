@@ -80,7 +80,7 @@ En combate se muestran sin recuadro, con la sombra bajo los pies: deja los pies 
 | Archivo | Uso |
 | --- | --- |
 | `esc_centro_mando.png` | Fondo de Escuadrón, Equipo, Archivo y Tareas reales |
-| `esc_sala_ensayo.png` | Sala de Ensayo |
+| `esc_centro_mando.png` | Misiones, Escuadrón, Equipo, Archivo y Sala de Ensayo (guitarra) |
 | `esc_cotoca_pueblo.png` | Combates en el pueblo |
 | `esc_cotoca_laguna.png` | Combates en la laguna |
 | `esc_cotoca_curiche.png` | Combates en el curiche |

@@ -5,7 +5,7 @@ var cuerpo: VBoxContainer
 
 
 func _ready() -> void:
-	UI.fondo(self, Datos.textura("escenarios", "esc_sala_ensayo"), 0.55)
+	UI.fondo(self, Datos.textura("escenarios", "esc_centro_mando"), 0.4)
 	var m := UI.margen(self, 20)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)

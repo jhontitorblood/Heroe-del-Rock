@@ -476,7 +476,6 @@ def main():
         guardar(espectral(pose), "personajes", "pj_%s_espectral_ataque" % img_id)
     esc = {
         "esc_centro_mando": ((30, 15, 50), (10, 5, 15), "sala"),
-        "esc_sala_ensayo": ((50, 25, 20), (15, 10, 10), "sala"),
         "esc_cotoca_pueblo": ((250, 150, 80), (80, 40, 60), "pueblo"),
         "esc_cotoca_laguna": ((120, 180, 210), (30, 70, 90), "laguna"),
         "esc_cotoca_curiche": ((20, 40, 35), (5, 15, 10), "curiche"),
