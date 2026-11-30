@@ -73,7 +73,7 @@ En combate se muestran sin recuadro, con la sombra bajo los pies: deja los pies 
 | `e_cantor` | Cantor del Taquirari (vocalista, sin uso en el mapa) |
 | `l_olivier` | 07 · P. Olivier (líder, vocalista) |
 | `j_dario` | 08 · P. Dario (jefe, marimbista) |
-| `j_dario_forjador` | 08 · Dario el Forjador, segunda fase del jefe (provisional: se genera tiñendo el dibujo de P. Dario) |
+| `j_dario_forjador` | 08 · Dario el Forjador, segunda fase del jefe (solo normal y ataque: no tiene versión espectral porque no se despierta) |
 
 ## Escenarios — `assets/escenarios/` — 1280 × 720 px
 

@@ -465,7 +465,9 @@ def main():
         else:
             # Arte final del usuario: las variantes provisionales salen de su dibujo
             normal = Image.open(ruta_normal).convert("RGBA").resize((256, 256), Image.LANCZOS)
-        guardar(espectral(normal), "personajes", "pj_%s_espectral" % img_id)
+        con_espectral = not p.get("solo_batalla", False)  # p. ej. Dario el Forjador: nunca se despierta
+        if con_espectral:
+            guardar(espectral(normal), "personajes", "pj_%s_espectral" % img_id)
         ruta_ataque = os.path.join(ASSETS, "personajes", "pj_%s_normal_ataque.png" % img_id)
         if es_provisional(ruta_ataque):
             pose = ataque(normal)
@@ -473,7 +475,8 @@ def main():
         else:
             # Pose de ataque dibujada por el usuario
             pose = Image.open(ruta_ataque).convert("RGBA").resize((256, 256), Image.LANCZOS)
-        guardar(espectral(pose), "personajes", "pj_%s_espectral_ataque" % img_id)
+        if con_espectral:
+            guardar(espectral(pose), "personajes", "pj_%s_espectral_ataque" % img_id)
     esc = {
         "esc_centro_mando": ((30, 15, 50), (10, 5, 15), "sala"),
         "esc_cotoca_pueblo": ((250, 150, 80), (80, 40, 60), "pueblo"),
