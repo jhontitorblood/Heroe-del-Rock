@@ -31,7 +31,7 @@ const UMBRAL_ARRASTRE := 12.0
 func _ready() -> void:
 	Estado.revisar_dia()
 	pestana = String(params.get("pestana", "hoy"))
-	UI.fondo(self, Datos.textura("escenarios", "esc_centro_mando"), 0.9)
+	UI.fondo(self, Datos.textura("escenarios", "esc_centro_mando"), 0.55)
 	var mc := UI.margen(self, 16)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)

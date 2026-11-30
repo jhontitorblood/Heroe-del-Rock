@@ -17,6 +17,9 @@ jobs:
       - name: Descargar código
         uses: actions/checkout@v4
 
+      - name: Corregir nombres con extensión repetida (archivo.png.png → archivo.png)
+        run: find assets -type f \( -name "*.png.png" -o -name "*.mp3.mp3" -o -name "*.ogg.ogg" \) -exec sh -c 'mv -f "$1" "${1%.*}"' _ {} \;
+
       - name: Generar desde el arte subido
         run: |
           pip3 install --quiet pillow
@@ -45,6 +48,9 @@ jobs:
           cp -r /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/ || true
           cp -r /root/.config/godot ~/.config/ || true
           ls ~/.config/godot || true
+
+      - name: Corregir nombres con extensión repetida (archivo.png.png → archivo.png)
+        run: find assets -type f \( -name "*.png.png" -o -name "*.mp3.mp3" -o -name "*.ogg.ogg" \) -exec sh -c 'mv -f "$1" "${1%.*}"' _ {} \;
 
       - name: Usar las imágenes generadas
         uses: actions/download-artifact@v4
