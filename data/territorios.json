@@ -56,7 +56,8 @@
                 "J. Hawkins",
                 "Si de verdad quieres ayudar, sigue hasta el monumento. Lokillo y Umbra no te la harán fácil."
               ]
-            ]
+            ],
+            "oscurecer_fondo": 0.12
           },
           {
             "id": "c2",
@@ -100,7 +101,8 @@
                 "P. Lokillo",
                 "Entonces es cierto lo que dicen: algo bajo la laguna nos está desafinando a todos."
               ]
-            ]
+            ],
+            "oscurecer_fondo": 0.12
           },
           {
             "id": "c3",
@@ -113,7 +115,7 @@
               "e_idarkness"
             ],
             "despertable": "e_rosie",
-            "fondo": "esc_cotoca_laguna",
+            "fondo": "esc_cotoca_pueblo",
             "pos": [
               667,
               562
@@ -141,7 +143,8 @@
                 "R. Rosie",
                 "Ivy debe saber más. Desde la plaza principal se escucha todo el pueblo."
               ]
-            ]
+            ],
+            "oscurecer_fondo": 0.12
           },
           {
             "id": "c4",
@@ -183,7 +186,8 @@
                 "R. Miguel",
                 "Cuidado en el curichi. DarkLordBeer se fue hacia allá y no ha vuelto a ser el mismo."
               ]
-            ]
+            ],
+            "oscurecer_fondo": 0.12
           },
           {
             "id": "c5",

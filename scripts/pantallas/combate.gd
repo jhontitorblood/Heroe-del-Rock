@@ -186,7 +186,7 @@ func _ready() -> void:
 # ---------------------------------------------------------------------
 
 func _construir() -> void:
-	UI.fondo(self, Datos.textura("escenarios", nodo.get("fondo", "")), 0.3)
+	UI.fondo(self, Datos.textura("escenarios", nodo.get("fondo", "")), float(nodo.get("oscurecer_fondo", 0.3)))
 	var m := UI.margen(self, 16)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
