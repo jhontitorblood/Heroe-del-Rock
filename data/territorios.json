@@ -236,7 +236,8 @@
                 "P. DarkLordBeer",
                 "El lamento se detuvo... gracias. Pero JiuJiu sigue allá, tocando para el agua."
               ]
-            ]
+            ],
+            "oscurecer_fondo": 0.12
           },
           {
             "id": "c6",
@@ -283,7 +284,8 @@
                 "P. Herlanx",
                 "La frecuencia viene del fondo de la laguna. Olivier fue el primero en escucharla."
               ]
-            ]
+            ],
+            "oscurecer_fondo": 0.12
           },
           {
             "id": "c7",
@@ -338,7 +340,8 @@
                 "P. Wendys",
                 "Gracias por devolvernos la voz. Pero Dario... por favor, sálvalo a él también."
               ]
-            ]
+            ],
+            "oscurecer_fondo": 0.12
           },
           {
             "id": "c8",
@@ -402,7 +405,8 @@
               "fuerza": 1.27,
               "fuerza_hp": 1.27,
               "fuerza_copias": 0.85
-            }
+            },
+            "oscurecer_fondo": 0.12
           },
           {
             "id": "cs",
@@ -450,7 +454,8 @@
                 "Cuando enfrentes al Jichi, recuerda este eco. El agua también recuerda cómo sonaba antes."
               ]
             ],
-            "musica_batalla": ""
+            "musica_batalla": "",
+            "oscurecer_fondo": 0.12
           }
         ],
         "identidad": {
