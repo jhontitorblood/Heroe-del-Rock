@@ -120,11 +120,6 @@ def silueta(color, instrumento, semilla, femenino=False, monstruo=False, tam=256
             d.rectangle([100, 330, 412, 390], fill=(30, 30, 40, 255), outline=o, width=6)
             for i in range(12):
                 d.rectangle([110 + i * 25, 340, 128 + i * 25, 385], fill=(245, 245, 245, 255))
-        elif instrumento == "ingeniero":
-            d.arc([180, 60, 332, 200], 180, 360, fill=o, width=14)
-            d.ellipse([168, 120, 204, 170], fill=o)
-            d.ellipse([308, 120, 344, 170], fill=o)
-            d.rectangle([110, 360, 220, 420], fill=(60, 60, 70, 255), outline=o, width=5)
         elif instrumento == "violinista":
             d.ellipse([300, 190, 380, 250], fill=(150, 80, 30, 255), outline=o, width=5)
             d.ellipse([310, 235, 400, 305], fill=(150, 80, 30, 255), outline=o, width=5)

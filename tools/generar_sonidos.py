@@ -307,17 +307,6 @@ def tamborilero():
     return normal(mezclar(*capas))
 
 
-def consola():
-    # Acople (feedback) que sube y se corta con un fallo digital
-    dur = 0.55
-    t = t_(dur)
-    f = 1800 + 1400 * t / dur
-    x = sen(f, t) * np.minimum(1, t / 0.2) * 0.8
-    x += 0.3 * sq(f / 4, t, 0.3)
-    x *= np.where((t > 0.42) & ((t * 60) % 1 < 0.5), 0.0, 1.0)
-    return normal(filtro(x, 6000) * env(dur, 0.01, 0.3, 0.3))
-
-
 def maracas():
     # Sacudidas de maracas: ráfagas de semillas (ruido agudo) con ritmo de fiesta
     def sacudida(fuerza, dur=0.09):
@@ -370,7 +359,6 @@ SONIDOS = {
     "ataque_laudista": laud,
     "ataque_baterista": bateria,
     "ataque_tamborilero": tamborilero,
-    "ataque_ingeniero": consola,
     "ataque_marimbista": marimba,
     "ataque_maraquero": maracas,
     "ataque_orador": orador,

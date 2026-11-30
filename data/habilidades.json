@@ -421,146 +421,15 @@
   },
   "k_voz": {
     "nombre": "Voz Aguda",
-    "desc": "Golpe a un enemigo.",
+    "desc": "Golpe más suave que te cura 8%.",
     "objetivo": "enemigo",
     "poder": 0.7,
-    "enfriamiento": 0
-  },
-  "k_escudo": {
-    "nombre": "Escudo Armónico",
-    "desc": "Escudo a un aliado por 2 turnos.",
-    "objetivo": "aliado",
-    "poder": 0,
-    "enfriamiento": 2,
-    "efectos": [
-      {
-        "tipo": "escudo",
-        "valor": 0.35,
-        "turnos": 2
-      }
-    ]
-  },
-  "k_segunda": {
-    "nombre": "Segunda Voz",
-    "desc": "Revive a un aliado caído con 40% de vida.",
-    "objetivo": "aliado_caido",
-    "poder": 0,
-    "enfriamiento": 4,
-    "efectos": [
-      {
-        "tipo": "revivir",
-        "valor": 0.4
-      }
-    ]
-  },
-  "k_armonia": {
-    "nombre": "Armonía",
-    "desc": "Cura 10% y da escudo al equipo.",
-    "objetivo": "aliados",
-    "poder": 0,
-    "enfriamiento": 3,
+    "enfriamiento": 0,
     "efectos": [
       {
         "tipo": "curar",
-        "valor": 0.1
-      },
-      {
-        "tipo": "escudo",
-        "valor": 0.1,
-        "turnos": 2
-      }
-    ]
-  },
-  "k_def": {
-    "nombre": "Coro Celestial",
-    "desc": "DEFINITIVA. Revive a los caídos con 30% y cura al equipo.",
-    "objetivo": "aliados",
-    "poder": 0,
-    "definitiva": true,
-    "efectos": [
-      {
-        "tipo": "revivir_todos",
-        "valor": 0.3
-      },
-      {
-        "tipo": "curar",
-        "valor": 0.2
-      }
-    ]
-  },
-  "i_feedback": {
-    "nombre": "Feedback",
-    "desc": "Golpe a un enemigo.",
-    "objetivo": "enemigo",
-    "poder": 0.9,
-    "enfriamiento": 0
-  },
-  "i_ecualizar": {
-    "nombre": "Ecualizar",
-    "desc": "Un aliado actúa de inmediato y gana velocidad.",
-    "objetivo": "aliado",
-    "poder": 0,
-    "enfriamiento": 2,
-    "efectos": [
-      {
-        "tipo": "adelantar"
-      },
-      {
-        "tipo": "mejora_spd",
-        "valor": 0.2,
-        "turnos": 2
-      }
-    ]
-  },
-  "i_corte": {
-    "nombre": "Corte de Señal",
-    "desc": "Golpe con 35% de aturdir.",
-    "objetivo": "enemigo",
-    "poder": 0.7,
-    "enfriamiento": 2,
-    "efectos": [
-      {
-        "tipo": "aturdir",
-        "prob": 0.35,
-        "turnos": 1
-      }
-    ]
-  },
-  "i_volumen": {
-    "nombre": "Subir Volumen",
-    "desc": "Sube velocidad 15% y ataque 10% del equipo.",
-    "objetivo": "aliados",
-    "poder": 0,
-    "enfriamiento": 3,
-    "efectos": [
-      {
-        "tipo": "mejora_spd",
-        "valor": 0.15,
-        "turnos": 2
-      },
-      {
-        "tipo": "mejora_atk",
-        "valor": 0.1,
-        "turnos": 2
-      }
-    ]
-  },
-  "i_def": {
-    "nombre": "Mezcla Maestra",
-    "desc": "DEFINITIVA. Sube ataque y velocidad del equipo 30%.",
-    "objetivo": "aliados",
-    "poder": 0,
-    "definitiva": true,
-    "efectos": [
-      {
-        "tipo": "mejora_atk",
-        "valor": 0.3,
-        "turnos": 2
-      },
-      {
-        "tipo": "mejora_spd",
-        "valor": 0.3,
-        "turnos": 2
+        "a": "propio",
+        "valor": 0.08
       }
     ]
   },
@@ -755,6 +624,77 @@
       {
         "tipo": "curar",
         "valor": 0.2
+      }
+    ]
+  },
+  "tb_repique": {
+    "nombre": "Repique de Tamborita",
+    "desc": "Golpe un poco más suave con 15% de aturdir.",
+    "objetivo": "enemigo",
+    "poder": 0.85,
+    "enfriamiento": 0,
+    "efectos": [
+      {
+        "tipo": "aturdir",
+        "prob": 0.15,
+        "turnos": 1
+      }
+    ]
+  },
+  "mq_semillas": {
+    "nombre": "Lluvia de Semillas",
+    "desc": "Golpe leve a todos los enemigos.",
+    "objetivo": "enemigos",
+    "poder": 0.35,
+    "enfriamiento": 0
+  },
+  "la_punteo": {
+    "nombre": "Punteo de Laúd",
+    "desc": "Golpe más fuerte, sin mejora de velocidad.",
+    "objetivo": "enemigo",
+    "poder": 1.15,
+    "enfriamiento": 0
+  },
+  "cl_sostenida": {
+    "nombre": "Nota Sostenida",
+    "desc": "Golpe más suave que quema 3 turnos.",
+    "objetivo": "enemigo",
+    "poder": 0.6,
+    "enfriamiento": 0,
+    "efectos": [
+      {
+        "tipo": "dot",
+        "valor": 0.04,
+        "turnos": 3
+      }
+    ]
+  },
+  "ma_tablas": {
+    "nombre": "Golpe de Tablas",
+    "desc": "Golpe más suave y te da un escudo leve.",
+    "objetivo": "enemigo",
+    "poder": 0.75,
+    "enfriamiento": 0,
+    "efectos": [
+      {
+        "tipo": "escudo",
+        "a": "propio",
+        "valor": 0.1,
+        "turnos": 1
+      }
+    ]
+  },
+  "or_palabra": {
+    "nombre": "Palabra Firme",
+    "desc": "Golpe más suave que cura 4% al equipo.",
+    "objetivo": "enemigo",
+    "poder": 0.6,
+    "enfriamiento": 0,
+    "efectos": [
+      {
+        "tipo": "curar",
+        "a": "aliados",
+        "valor": 0.04
       }
     ]
   }

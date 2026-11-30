@@ -100,15 +100,6 @@ class EfectoGolpe extends Control:
 					var lado := 6.0 + rng.randf() * 12.0
 					if rng.randf() < 0.75:
 						draw_rect(Rect2(c + q, Vector2(lado, lado)), Color(Color("#c05cff") if i % 3 else Color("#5ef2ff"), a))
-			"ingeniero":
-				# Ondas de feedback en zigzag
-				for k in 3:
-					var y0 := c.y - r * 0.3 + k * r * 0.3
-					var pts2 := PackedVector2Array()
-					for i in 13:
-						var x2 := c.x - r * 0.6 + i * r * 0.1
-						pts2.append(Vector2(x2, y0 + (12.0 if (i + k) % 2 == 0 else -12.0) * (1.0 - p * 0.5)))
-					draw_polyline(pts2, Color(Color("#3ae8e0"), a), 3.0, true)
 			"vientista", "clarinetista":
 				# Ráfagas de viento en espiral
 				for k in 3:

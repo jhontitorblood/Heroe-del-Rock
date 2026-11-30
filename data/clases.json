@@ -123,52 +123,31 @@
     "definitiva": "c_def",
     "instrumento": "Charango",
     "oficial": false,
-    "nota": "Fuera de las 7 clases oficiales; se mantiene mientras haya personajes que la usan",
+    "nota": "Clase de la familia cordofono con habilidades propias (variante natural del Guitarrista)",
     "familia": "cordofono"
   },
   "corista": {
     "nombre": "Corista",
-    "funcion": "Resurrección y escudos",
-    "color": "#f0f0f0",
+    "funcion": "Curación",
+    "color": "#3ae889",
     "base": {
       "hp": 100,
-      "atk": 12,
-      "def": 9,
+      "atk": 13,
+      "def": 8,
       "spd": 10
     },
     "habilidades": [
       "k_voz",
-      "k_escudo",
-      "k_segunda",
-      "k_armonia"
+      "v_coro",
+      "v_balada",
+      "v_himno"
     ],
-    "definitiva": "k_def",
+    "definitiva": "v_def",
     "instrumento": "Voz (coros)",
     "oficial": false,
-    "nota": "Fuera de las 7 clases oficiales; se mantiene mientras haya personajes que la usan",
-    "familia": "aerofono"
-  },
-  "ingeniero": {
-    "nombre": "Ingeniero de sonido",
-    "funcion": "Turnos y velocidad",
-    "color": "#3ae8e0",
-    "base": {
-      "hp": 105,
-      "atk": 14,
-      "def": 9,
-      "spd": 14
-    },
-    "habilidades": [
-      "i_feedback",
-      "i_ecualizar",
-      "i_corte",
-      "i_volumen"
-    ],
-    "definitiva": "i_def",
-    "instrumento": "Consola de sonido",
-    "oficial": false,
-    "nota": "Fuera de las 7 clases oficiales; se mantiene mientras haya personajes que la usan",
-    "familia": "electrofono"
+    "nota": "Clase de la familia aerofono; variante de Vocalista con ataque propio (Voz Aguda)",
+    "familia": "aerofono",
+    "variante_de": "vocalista"
   },
   "vientista": {
     "nombre": "Flautista",
@@ -223,7 +202,7 @@
       "spd": 11
     },
     "habilidades": [
-      "d_golpe",
+      "tb_repique",
       "d_redoble",
       "d_platillos",
       "d_bombo"
@@ -232,7 +211,8 @@
     "instrumento": "Tambor",
     "oficial": false,
     "familia": "membranofono",
-    "nota": "Clase provisional fuera de las 7 oficiales; usa las habilidades de Baterista mientras no tenga propias"
+    "nota": "Clase de la familia membranofono; variante de Baterista con ataque propio (Repique de Tamborita)",
+    "variante_de": "baterista"
   },
   "laudista": {
     "nombre": "Laudista",
@@ -245,7 +225,7 @@
       "spd": 13
     },
     "habilidades": [
-      "c_rasgueo",
+      "la_punteo",
       "c_taquirari",
       "c_punteo",
       "c_cueca"
@@ -253,8 +233,9 @@
     "definitiva": "c_def",
     "instrumento": "Laúd",
     "oficial": false,
-    "nota": "Clase provisional fuera de las 7 oficiales; usa las habilidades de Charanguista mientras no tenga propias",
-    "familia": "cordofono"
+    "nota": "Clase de la familia cordofono; variante de Charanguista con ataque propio (Punteo de Laúd)",
+    "familia": "cordofono",
+    "variante_de": "charanguista"
   },
   "clarinetista": {
     "nombre": "Clarinetista",
@@ -267,7 +248,7 @@
       "spd": 12
     },
     "habilidades": [
-      "w_soplo",
+      "cl_sostenida",
       "w_sikus",
       "w_quena",
       "w_erke"
@@ -276,7 +257,8 @@
     "instrumento": "Clarinete",
     "oficial": false,
     "familia": "aerofono",
-    "nota": "Clase provisional fuera de las 7 oficiales; usa las habilidades de Flautista mientras no tenga propias"
+    "nota": "Clase de la familia aerofono; variante de Flautista con ataque propio (Nota Sostenida)",
+    "variante_de": "vientista"
   },
   "marimbista": {
     "nombre": "Marimbista",
@@ -289,7 +271,7 @@
       "spd": 8
     },
     "habilidades": [
-      "b_golpe",
+      "ma_tablas",
       "b_muralla",
       "b_linea",
       "b_retumbe"
@@ -298,7 +280,8 @@
     "instrumento": "Marimba",
     "oficial": false,
     "familia": "idiofono",
-    "nota": "Clase provisional fuera de las 7 oficiales; usa las habilidades de Bajista mientras no tenga propias"
+    "nota": "Clase de la familia idiofono; variante de Bajista con ataque propio (Golpe de Tablas)",
+    "variante_de": "bajista"
   },
   "orador": {
     "nombre": "Orador",
@@ -311,7 +294,7 @@
       "spd": 10
     },
     "habilidades": [
-      "v_grito",
+      "or_palabra",
       "v_coro",
       "v_balada",
       "v_himno"
@@ -320,7 +303,8 @@
     "instrumento": "Voz",
     "oficial": false,
     "familia": "aerofono",
-    "nota": "Clase provisional fuera de las 7 oficiales; usa las habilidades de Vocalista mientras no tenga propias"
+    "nota": "Clase de la familia aerofono; variante de Vocalista con ataque propio (Palabra Firme)",
+    "variante_de": "vocalista"
   },
   "maraquero": {
     "nombre": "Maraquero",
@@ -333,7 +317,7 @@
       "spd": 11
     },
     "habilidades": [
-      "d_golpe",
+      "mq_semillas",
       "d_redoble",
       "d_platillos",
       "d_bombo"
@@ -342,6 +326,7 @@
     "instrumento": "Maracas",
     "oficial": false,
     "familia": "idiofono",
-    "nota": "Clase provisional fuera de las 7 oficiales; usa las habilidades de Baterista mientras no tenga propias"
+    "nota": "Clase de la familia idiofono; variante de Baterista con ataque propio (Lluvia de Semillas)",
+    "variante_de": "baterista"
   }
 }

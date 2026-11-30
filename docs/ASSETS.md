@@ -141,7 +141,6 @@ Los sonidos actuales son **provisionales**, creados por código con `tools/gener
 | `ataque_laudista` | Laúd |
 | `ataque_baterista` | Redoble de batería |
 | `ataque_tamborilero` | Redoble de tambor |
-| `ataque_ingeniero` | Acople de consola |
 | `ataque_marimbista` | Marimba |
 | `ataque_maraquero` | Maracas |
 | `ataque_orador` | Voz grave que proclama |
