@@ -34,6 +34,14 @@ class Unidad:
 	var medidor: float = 0.0
 	var revivido: bool = false
 	var madera: bool = false  # copia de madera creada por un jefe
+	# Segunda fase "stand" (Eliud): cada turno usa la música de un integrante de su banda al azar
+	var stand: Array = []  # base_id posibles
+	var prestado: String = ""  # nombre del integrante que suena este turno
+	# Segunda fase "viudita" (Sibtick): cada N turnos propios la Viudita lo potencia
+	var potencia: Dictionary = {}  # {cada, defensa, vida, crece}
+	var turnos_propios: int = 0
+	var escala: float = 1.0
+	var apoyo: String = ""  # imagen del ser que lo acompaña (stand o Viudita); no es combatiente
 
 	func vivo() -> bool:
 		return hp > 0
@@ -122,9 +130,13 @@ func agregar(datos: Dictionary, lado: int) -> Unidad:
 	return u
 
 
-## Segunda fase de un jefe: reemplaza a los enemigos por su nueva forma y agrega copias
-## de madera de los compañeros del jugador (si faltan, se copia al protagonista).
-## conf: {id, copias, fuerza, fuerza_hp, fuerza_copias}. Devuelve [jefe, copia1, copia2...].
+## Segunda fase de un jefe: reemplaza a los enemigos por su nueva forma. Según conf["tipo"]:
+## - "madera" (Dario, por defecto): agrega copias de madera de los compañeros del jugador.
+## - "stand" (Eliud): un stand detrás de él hace que cada turno ataque con la música de un
+##   integrante de su banda (sin los que están en tu equipo).
+## - "viudita" (Sibtick): la Viudita se queda a su lado y cada N turnos lo potencia.
+## conf: {tipo, id, apoyo, fuerza, fuerza_hp, copias, fuerza_copias, banda_de, cada, defensa, vida, crece}.
+## Devuelve [jefe, copia1, copia2...].
 func segunda_fase(conf: Dictionary, nivel: int) -> Array:
 	var aliados := lado(ALIADO, false)
 	for u in lado(ENEMIGO, false):
@@ -132,6 +144,23 @@ func segunda_fase(conf: Dictionary, nivel: int) -> Array:
 	var jefe := agregar({"uid": "f0", "base_id": conf["id"], "nivel": nivel,
 		"fuerza": float(conf.get("fuerza", 1.0)), "fuerza_hp": float(conf.get("fuerza_hp", 1.0))}, ENEMIGO)
 	var nuevos := [jefe]
+	var tipo := String(conf.get("tipo", "madera"))
+	jefe.apoyo = String(conf.get("apoyo", ""))
+	if tipo == "stand":
+		var en_equipo := []
+		for a in aliados:
+			en_equipo.append(a.base_id)
+		for n in Datos.zona(String(conf.get("banda_de", ""))).get("nodos", []):
+			if n["tipo"] in ["jefe", "secreto"]:
+				continue
+			for e in n["enemigos"]:
+				if not e in en_equipo and not e in jefe.stand:
+					jefe.stand.append(e)
+		return nuevos
+	if tipo == "viudita":
+		jefe.potencia = {"cada": int(conf.get("cada", 2)), "defensa": float(conf.get("defensa", 0.1)),
+			"vida": float(conf.get("vida", 0.05)), "crece": float(conf.get("crece", 0.07))}
+		return nuevos
 	var modelos := []
 	for a in aliados:
 		if not String(a.base_id).begins_with("protagonista"):
@@ -285,6 +314,24 @@ func siguiente_turno() -> Array:
 		return eventos
 	if aturdido:
 		eventos.append({"t": "aturdido", "obj": u.uid})
+		return eventos
+	# La Viudita potencia a su jefe cada N turnos propios
+	if not u.potencia.is_empty():
+		u.turnos_propios += 1
+		if u.turnos_propios % int(u.potencia["cada"]) == 0:
+			u.def *= 1.0 + float(u.potencia["defensa"])
+			var extra := int(max(1.0, u.hp * float(u.potencia["vida"])))
+			u.hp_max += extra
+			u.hp += extra
+			u.escala = min(1.45, u.escala + float(u.potencia["crece"]))
+			eventos.append({"t": "potencia", "obj": u.uid, "valor": extra, "escala": u.escala})
+	# El stand elige qué integrante de la banda suena este turno
+	if not u.stand.is_empty():
+		var base: String = u.stand[randi() % u.stand.size()]
+		u.prestado = Datos.personaje(base).get("nombre", base)
+		u.habilidades = Datos.habilidades_de(base)
+		u.definitiva = Datos.definitiva_de(base)
+		eventos.append({"t": "stand", "obj": u.uid, "base": base, "nombre": u.prestado})
 	return eventos
 
 
@@ -424,7 +471,10 @@ func ejecutar(u: Unidad, id: String, objetivo: Unidad = null) -> Array:
 	var eventos := []
 	var h := hab(id)
 	var es_banda := bool(h.get("banda", false))
-	eventos.append({"t": "accion", "obj": u.uid, "nombre": h.get("nombre", id), "id": id})
+	var nombre_hab: String = h.get("nombre", id)
+	if u.prestado != "":
+		nombre_hab += " (como %s)" % u.prestado
+	eventos.append({"t": "accion", "obj": u.uid, "nombre": nombre_hab, "id": id})
 	# Costos
 	if es_banda:
 		medidor_banda = 0.0

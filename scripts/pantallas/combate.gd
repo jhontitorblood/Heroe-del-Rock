@@ -75,7 +75,7 @@ class EfectoGolpe extends Control:
 					var pr := clampf(p * 1.4 - i * 0.2, 0.0, 1.0)
 					if pr > 0:
 						draw_arc(c, r * 0.15 + r * 0.6 * pr, 0, TAU, 40, Color(Color("#4a8bff"), (1.0 - pr) * a), 6.0, true)
-			"baterista", "tamborilero", "marimbista", "maraquero":
+			"baterista", "tamborilero", "timbalero", "marimbista", "maraquero", "platillero":
 				# Golpe seco: estrella de impacto y aro
 				var pts := PackedVector2Array()
 				for i in 16:
@@ -93,7 +93,7 @@ class EfectoGolpe extends Control:
 					draw_circle(Vector2(x, y), 7.0, col2)
 					draw_line(Vector2(x + 6, y), Vector2(x + 6, y - 24), col2, 3.0)
 					draw_line(Vector2(x + 6, y - 24), Vector2(x + 16, y - 18), col2, 3.0)
-			"tecladista":
+			"tecladista", "thereminista":
 				# Fallas digitales: cuadros que parpadean
 				for i in 14:
 					var q := Vector2((rng.randf() - 0.5) * r * 1.3, (rng.randf() - 0.5) * r * 1.3) * (0.5 + p)
@@ -269,6 +269,28 @@ func _unidad(u, fx: float, fy: float, s: int) -> Control:
 	sombra.size = Vector2(s * 0.72, s * 0.2)
 	sombra.color_objetivo = Color("#ff4a4a") if u.lado == Batalla.ENEMIGO else UI.ESPECTRAL
 	n.add_child(sombra)
+	# Ser que acompaña al jefe en su segunda fase (stand detrás, Viudita a su lado): no es combatiente
+	var apoyo: TextureRect = null
+	if u.apoyo != "":
+		apoyo = TextureRect.new()
+		apoyo.texture = Datos.sprite(u.apoyo, false)
+		apoyo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		apoyo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		apoyo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		apoyo.flip_h = u.voltear()
+		if u.stand.is_empty():
+			# Viudita: a un costado, un poco más chica y translúcida
+			apoyo.size = Vector2(s * 0.8, s * 0.8)
+			apoyo.position = Vector2(s * 0.62, s * 0.18)
+			apoyo.modulate = Color(0.85, 0.85, 1.0, 0.85)
+		else:
+			# Stand: detrás del jefe, más grande y fantasmal
+			apoyo.size = Vector2(s * 1.35, s * 1.35)
+			apoyo.position = Vector2(s * 0.05, -s * 0.5)
+			apoyo.modulate = Color(0.85, 0.6, 1.3, 0.75)
+		n.add_child(apoyo)
+	n.pivot_offset = Vector2(s / 2.0, s)
+	n.scale = Vector2(u.escala, u.escala)
 	var spr := TextureRect.new()
 	spr.texture = Datos.sprite(u.imagen, u.espectral)
 	if u.madera:
@@ -323,7 +345,7 @@ func _unidad(u, fx: float, fy: float, s: int) -> Control:
 	bob.tween_interval(randf() * 0.8)
 	bob.tween_property(spr, "position:y", -4.0, 0.9).set_trans(Tween.TRANS_SINE)
 	bob.tween_property(spr, "position:y", 0.0, 0.9).set_trans(Tween.TRANS_SINE)
-	tarjetas[u.uid] = {"nodo": n, "spr": spr, "sombra": sombra, "hp": hp, "hp_txt": hp_txt, "med": med, "lado": u.lado,
+	tarjetas[u.uid] = {"nodo": n, "spr": spr, "sombra": sombra, "hp": hp, "hp_txt": hp_txt, "med": med, "lado": u.lado, "apoyo": apoyo,
 		"tex_normal": spr.texture, "tex_ataque": Datos.sprite_ataque(u.imagen, u.espectral)}
 	return n
 
@@ -616,10 +638,28 @@ func _mostrar(eventos: Array) -> void:
 			"cae":
 				UI.flotante(self, "¡Cae!", Color("#aaaaaa"), pos + Vector2(0, 30))
 				_anim_cae(uid, true)
+				if t.get("apoyo") != null:
+					await _desenlace(uid)
 			"revive":
 				UI.flotante(self, "¡Revive!", UI.ORO, pos)
 				_anim_cae(uid, false)
 				_anim_brillo(uid, Color(1.8, 1.6, 0.8))
+			"stand":
+				lbl_info.text = "El stand de %s toca como %s..." % [b.por_uid(uid).nombre, e["nombre"]]
+				UI.flotante(self, e["nombre"], Color("#c07aff"), pos + Vector2(0, -30))
+				if t.get("apoyo") != null:
+					_anim_apoyo(t["apoyo"], Color(1.4, 0.9, 1.8, 0.9))
+				await get_tree().create_timer(0.45).timeout
+			"potencia":
+				lbl_info.text = "¡La Viudita potencia a %s!" % b.por_uid(uid).nombre
+				if t.get("apoyo") != null:
+					_anim_apoyo(t["apoyo"], Color(1.6, 1.6, 2.0, 1.0))
+				var nd2: Control = t["nodo"]
+				var tg := create_tween()
+				tg.tween_property(nd2, "scale", Vector2.ONE * float(e["escala"]), 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+				_anim_brillo(uid, Color(1.5, 1.2, 1.6))
+				UI.flotante(self, "+Def  +%d vida" % int(e["valor"]), Color("#c0c8ff"), pos)
+				await get_tree().create_timer(0.6).timeout
 			"aturdido":
 				var u2 = b.por_uid(e["obj"])
 				lbl_info.text = "%s está aturdido y pierde su turno." % u2.nombre
@@ -759,8 +799,21 @@ func _segunda_fase() -> void:
 	tw2.tween_property(negro, "modulate:a", 0.0, 0.8)
 	await tw2.finished
 	negro.queue_free()
-	# Golpea la nada dos veces: con cada golpe se forja una copia de madera
 	var jefe = nuevos[0]
+	# Stand o Viudita: aparece junto al jefe
+	var ta0: Dictionary = tarjetas[jefe.uid]
+	if ta0.get("apoyo") != null:
+		var ap: TextureRect = ta0["apoyo"]
+		var final: Color = ap.modulate
+		ap.modulate.a = 0.0
+		await get_tree().create_timer(0.4).timeout
+		var tf := create_tween()
+		tf.tween_property(ap, "modulate", final, 1.0)
+		lbl_info.text = ("¡Detrás de %s despierta su stand!" if not jefe.stand.is_empty() else "La Viudita se queda junto a %s...") % jefe.nombre
+		_sonar(Datos.sonido_ataque(jefe.base_id))
+		await tf.finished
+		await get_tree().create_timer(0.6).timeout
+	# Golpea la nada dos veces: con cada golpe se forja una copia de madera
 	for k in range(1, nuevos.size()):
 		await get_tree().create_timer(0.5).timeout
 		_golpe_al_vacio(jefe.uid)
@@ -790,6 +843,48 @@ func _segunda_fase() -> void:
 	_refrescar()
 	lbl_info.text = "¡Todos recuperan su vida! Comienza una nueva batalla contra %s." % jefe.nombre
 	await get_tree().create_timer(2.0).timeout
+
+
+## Destello del stand o de la Viudita.
+func _anim_apoyo(ap: TextureRect, brillo: Color) -> void:
+	var normal: Color = ap.modulate
+	var tw := ap.create_tween()
+	tw.tween_property(ap, "modulate", brillo, 0.15)
+	tw.tween_property(ap, "modulate", normal, 0.4)
+
+
+## Cae un jefe que tenía stand o Viudita: el stand se desvanece; la Viudita grita, desaparece
+## y el jefe vuelve a su forma normal.
+func _desenlace(uid: String) -> void:
+	var t: Dictionary = tarjetas[uid]
+	var ap: TextureRect = t["apoyo"]
+	t["apoyo"] = null
+	var u = b.por_uid(uid)
+	var pos: Vector2 = ap.global_position - global_position + Vector2(ap.size.x * 0.2, 0)
+	if u.stand.is_empty():
+		lbl_info.text = "La Viudita grita y desaparece..."
+		UI.flotante(self, "¡AAAAAAH!", Color("#c0c8ff"), pos)
+		_sonar(Datos.sonido("golpe_fuerte"), -6.0)
+		var tg := create_tween()
+		tg.tween_property(ap, "scale", Vector2(1.15, 1.15), 0.2)
+		await tg.finished
+	else:
+		lbl_info.text = "El stand de %s se desvanece." % u.nombre
+	var tw := create_tween()
+	tw.tween_property(ap, "modulate:a", 0.0, 0.9)
+	await tw.finished
+	ap.queue_free()
+	var conf: Dictionary = nodo.get("segunda_fase", {})
+	if conf.has("original"):
+		# Vuelve a la normalidad
+		var spr: TextureRect = t["spr"]
+		spr.texture = Datos.sprite(Datos.personaje(conf["original"]).get("imagen", conf["original"]), false)
+		t["tex_normal"] = spr.texture
+		t["tex_ataque"] = null
+		var tn := create_tween()
+		tn.tween_property(t["nodo"], "scale", Vector2.ONE, 0.6)
+		lbl_info.text = "%s vuelve a la normalidad." % Datos.personaje(conf["original"]).get("nombre", "")
+	await get_tree().create_timer(0.8).timeout
 
 
 ## El jefe ataca hacia el vacío (sin objetivo).

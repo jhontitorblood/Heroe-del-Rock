@@ -103,6 +103,7 @@ const IDS_RENOMBRADOS := {
 	"e_huracanes_max": "e_darklordbeer", "s_lazaro": "s_jiujiu", "e_bajista": "e_sam",
 	"e_tecladista": "e_herlanx", "l_aruma": "l_olivier", "e_tamborero": "e_peluca",
 	"e_corista": "e_wendys", "j_jichi": "j_dario", "e_vientista": "e_tayuya",
+	"j_yaguarete": "j_eliud",
 }
 
 

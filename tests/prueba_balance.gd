@@ -26,6 +26,17 @@ var casos := [
 	["w7", 15, [["l_olivier", 14], ["s_mandibula", 14]]],
 	["w8", 14, [["l_kairon", 14], ["l_olivier", 14]]],
 	["ws", 14, [["l_kairon", 13], ["l_olivier", 13]]],
+	# Montero: los de teclado de Warnes rinden contra la membrana
+	["m1", 17, [["l_kairon", 16], ["s_ambar", 16]]],
+	["m2", 18, [["l_kairon", 17], ["s_ambar", 17]]],
+	["m3", 19, [["l_kairon", 18], ["s_ambar", 18]]],
+	["m4", 20, [["l_kairon", 19], ["s_ambar", 19]]],
+	["m5", 21, [["l_kairon", 20], ["s_ambar", 20]]],
+	["m6", 22, [["l_olivier", 21], ["s_ambar", 21]]],
+	["m7", 23, [["l_olivier", 22], ["s_ambar", 22]]],
+	["m8", 24, [["l_olivier", 23], ["s_granizo", 23]]],
+	["m9", 22, [["l_dante", 22], ["l_olivier", 22]]],
+	["ms", 22, [["l_dante", 21], ["l_olivier", 21]]],
 ]
 
 func _ready() -> void:
@@ -33,7 +44,8 @@ func _ready() -> void:
 	for c in casos:
 		if solo != "" and not String(c[0]).begins_with(solo):
 			continue
-		var n := Datos.nodo("warnes" if String(c[0]).begins_with("w") else "cotoca", c[0])
+		var zid: String = {"w": "warnes", "m": "montero"}.get(String(c[0]).left(1), "cotoca")
+		var n := Datos.nodo(zid, c[0])
 		var gan := 0
 		var rondas := 0
 		var hp_rest := 0.0

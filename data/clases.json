@@ -327,5 +327,74 @@
     "familia": "idiofono",
     "nota": "Clase de la familia De cuerpo; variante de Marimbista con ataque propio (Lluvia de Semillas)",
     "variante_de": "marimbista"
+  },
+  "timbalero": {
+    "nombre": "Timbalero",
+    "funcion": "Aturdimiento y control",
+    "color": "#e8b23a",
+    "base": {
+      "hp": 120,
+      "atk": 16,
+      "def": 10,
+      "spd": 11
+    },
+    "habilidades": [
+      "ti_doble",
+      "d_redoble",
+      "d_platillos",
+      "d_bombo"
+    ],
+    "definitiva": "d_def",
+    "instrumento": "Timbales",
+    "oficial": false,
+    "familia": "membranofono",
+    "nota": "Clase de la familia membranofono; variante de Baterista con ataque propio (Doble Timbal)",
+    "variante_de": "baterista"
+  },
+  "thereminista": {
+    "nombre": "Thereminista",
+    "funcion": "Debilitación",
+    "color": "#b03ae8",
+    "base": {
+      "hp": 100,
+      "atk": 15,
+      "def": 8,
+      "spd": 11
+    },
+    "habilidades": [
+      "th_onda",
+      "t_disonancia",
+      "t_arpegio",
+      "t_acido"
+    ],
+    "definitiva": "t_def",
+    "instrumento": "Theremin",
+    "oficial": false,
+    "familia": "electrofono",
+    "nota": "Clase de la familia electrofono; variante de Tecladista con ataque propio (Onda en el Aire)",
+    "variante_de": "tecladista"
+  },
+  "platillero": {
+    "nombre": "Platillero",
+    "funcion": "Resonancia: protección y control",
+    "color": "#c05cff",
+    "base": {
+      "hp": 150,
+      "atk": 13,
+      "def": 14,
+      "spd": 8
+    },
+    "habilidades": [
+      "pl_choque",
+      "ma_resonancia",
+      "ma_eco",
+      "ma_vibracion"
+    ],
+    "definitiva": "ma_def",
+    "instrumento": "Platillos",
+    "oficial": false,
+    "familia": "idiofono",
+    "nota": "Clase de la familia idiofono; variante de Marimbista con ataque propio (Choque de Platillos)",
+    "variante_de": "marimbista"
   }
 }

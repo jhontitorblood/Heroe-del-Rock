@@ -455,7 +455,7 @@ def main():
             if es_provisional(os.path.join(ASSETS, "personajes", "pj_%s_normal_ataque.png" % img_id)) and os.path.exists(ruta_bat):
                 guardar(forja(Image.open(ruta_bat).convert("RGBA").resize((256, 256), Image.LANCZOS)), "personajes", "pj_%s_normal_ataque" % img_id)
         elif es_provisional(ruta_normal):
-            normal = silueta(color, p["clase"], img_id, femenino=img_id.endswith("_f") or img_id in ("s_ivy", "e_wendys", "e_tayuya"))
+            normal = silueta(color, p["clase"], img_id, femenino=img_id.endswith("_f") or img_id in ("s_ivy", "e_wendys", "e_tayuya", "x_viudita", "e_nicol", "e_nara", "s_bruma", "s_ambar"))
             guardar(normal, "personajes", "pj_%s_normal" % img_id)
         else:
             # Arte final del usuario: las variantes provisionales salen de su dibujo
@@ -482,6 +482,10 @@ def main():
         "esc_warnes_galpon": ((45, 30, 25), (12, 8, 8), "sala"),
         "esc_warnes_escenario": ((80, 20, 10), (15, 5, 5), "escenario"),
         "esc_warnes_monte": ((30, 60, 25), (8, 20, 8), "curiche"),
+        "esc_montero_calles": ((70, 70, 90), (15, 15, 25), "pueblo"),
+        "esc_montero_ingenio": ((60, 45, 35), (15, 10, 8), "sala"),
+        "esc_montero_escenario": ((40, 50, 90), (8, 10, 25), "escenario"),
+        "esc_montero_canaveral": ((50, 70, 60), (10, 15, 20), "curiche"),
     }
     for n, (a, b, t) in esc.items():
         guardar(escenario(n, a, b, t), "escenarios", n)

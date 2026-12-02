@@ -482,7 +482,7 @@
         ],
         "mapa": "mapa_warnes",
         "lider": "Kairón",
-        "jefe": "Yaguareté de Acero",
+        "jefe": "Eliud",
         "jefe_nodo": "w8",
         "comunes": [
           "e_garra",
@@ -492,8 +492,8 @@
         "identidad": {
           "dominante": "cordofono",
           "secundario": "membranofono",
-          "unico": "electrofono",
-          "descripcion": "Guitarras y bajos eléctricos al frente, doble bombo detrás y teclados que apagan la fuerza del rival. En el monte suena un violín eléctrico."
+          "unico": "idiofono",
+          "descripcion": "Guitarras y bajos eléctricos al frente, doble bombo detrás y teclados que apagan la fuerza del rival. Eliud, poseído por el Guajojó, traquetea su vibraslap en el monte."
         },
         "nodos": [
           {
@@ -536,7 +536,7 @@
               ],
               [
                 "Remache",
-                "Kairón cambió. Desde que volvió del monte, toca como si algo le mandara."
+                "Kairón cambió. Desde que Eliud volvió del monte, todos tocamos como si algo nos mandara."
               ]
             ],
             "oscurecer_fondo": 0.12,
@@ -625,7 +625,7 @@
             "dialogo_despues": [
               [
                 "Rugido",
-                "Aprendí a cantar escuchando al Yaguareté en el monte. Hace meses que ya no ruge... ahora suena a metal."
+                "Aprendí a cantar escuchando al Guajojó en el monte. Ahora su canto sale del vibraslap de Eliud... y me da miedo."
               ],
               [
                 "Chispa",
@@ -674,7 +674,7 @@
             "dialogo_despues": [
               [
                 "Ámbar",
-                "Mis manos vuelven a ser mías... Kairón no es el mismo desde que fue al monte a buscar al Yaguareté."
+                "Mis manos vuelven a ser mías... Desde que Eliud volvió del monte, Kairón toca para él."
               ],
               [
                 "Colmillo",
@@ -782,7 +782,7 @@
               ],
               [
                 "Ceniza",
-                "Kairón está en el escenario del parque. Ya no canta para nosotros... canta para el monte."
+                "Kairón está en el escenario del parque. Ya no canta para nosotros... canta para Eliud."
               ]
             ],
             "oscurecer_fondo": 0.12
@@ -812,7 +812,7 @@
             "dialogo_antes": [
               [
                 "Kairón",
-                "Llegaste lejos, despertador. Pero mi guitarra ya no toca para personas: toca para el Yaguareté."
+                "Llegaste lejos, despertador. Pero mi guitarra ya no toca para personas: toca para Eliud."
               ],
               [
                 "Obsidiana",
@@ -824,42 +824,42 @@
               ],
               [
                 "Kairón",
-                "Si quieres llegar al monte, primero vas a tener que callar siete cuerdas."
+                "Si quieres llegar hasta Eliud, primero vas a tener que callar siete cuerdas."
               ]
             ],
             "dialogo_despues": [
               [
                 "Kairón",
-                "Fui al monte a pedirle al Yaguareté su rugido... y alguien ya lo había encadenado con música."
+                "Eliud fue al monte una noche y volvió con el canto del Guajojó dentro de su vibraslap."
               ],
               [
                 "Kairón",
-                "Un despertador como tú, pero su música obligaba. Convirtió al guardián en acero, y yo toqué para él sin darme cuenta."
+                "Dicen que un despertador como tú lo mandó allí. Su música obliga, y el Guajojó la escuchó."
               ],
               [
                 "Obsidiana",
-                "Libéralo. Si el Yaguareté sigue preso, Warnes nunca volverá a sonar como antes."
+                "Libéralo. Si el Guajojó sigue dentro de Eliud, Warnes nunca volverá a sonar como antes."
               ]
             ],
             "oscurecer_fondo": 0.12
           },
           {
             "id": "w8",
-            "nombre": "Jefe: Yaguareté de Acero",
+            "nombre": "Jefe: Eliud",
             "tipo": "jefe",
             "nivel": 16,
             "fuerza": 1.36,
             "fuerza_hp": 1.35,
             "enemigos": [
-              "j_yaguarete"
+              "j_eliud"
             ],
-            "despertable": "j_yaguarete",
+            "despertable": "j_eliud",
             "fondo": "esc_warnes_monte",
             "pos": [
               779,
               31
             ],
-            "corto": "Yaguareté",
+            "corto": "Eliud",
             "requiere": {
               "nodo": "w7",
               "nivel": 14,
@@ -870,28 +870,40 @@
             "dialogo_antes": [
               [
                 "Narrador",
-                "Del monte llega un rugido que suena a platillos y a fierro. Entre los árboles brillan dos ojos amarillos sobre una batería de acero."
+                "Del monte llega un canto triste, como de pájaro, y un traqueteo seco de vibraslap."
               ],
               [
-                "Yaguareté de Acero",
-                "Otro despertador... El primero me encadenó a este metal. Tú no vas a ser el segundo."
+                "Eliud",
+                "Gua-jo-jó... ¿Escuchas? Es mi canto ahora. Y nadie va a callarlo."
               ]
             ],
             "dialogo_despues": [
               [
-                "Yaguareté de Acero",
-                "El acero se rompe... vuelvo a sentir el monte bajo mis patas."
+                "Eliud",
+                "El canto se apaga... vuelvo a escuchar mi propio vibraslap."
               ],
               [
-                "Yaguareté de Acero",
-                "El que me encadenó siguió hacia el norte. Su música se escucha cada vez más fuerte en Montero."
+                "Eliud",
+                "El que me mandó al monte siguió hacia el norte. En Montero hace un frío que no es de este mundo."
               ],
               [
                 "Silvano Roca",
-                "Warnes vuelve a rugir. Pero Los Surazos del Thrash de Montero te esperan. (Disponible en la próxima versión)"
+                "Warnes vuelve a sonar. Los Surazos del Thrash de Montero te esperan."
               ]
             ],
-            "oscurecer_fondo": 0.12
+            "oscurecer_fondo": 0.12,
+            "segunda_fase": {
+              "tipo": "stand",
+              "texto": [
+                "El canto del Guajojó retumba en todo el monte...",
+                "Eliud: «¿Lo ves ahora? Detrás de mí suena toda mi banda.»"
+              ],
+              "id": "j_eliud_stand",
+              "apoyo": "x_eliud_stand",
+              "banda_de": "warnes",
+              "fuerza": 1.65,
+              "fuerza_hp": 1.35
+            }
           },
           {
             "id": "ws",
@@ -913,6 +925,7 @@
             "corto": "Secreto",
             "requiere": {
               "sublider_de": "montero",
+              "sublider_nodo": "m7",
               "racha": 5
             },
             "dialogo_antes": [
@@ -943,21 +956,558 @@
             "musica_batalla": ""
           }
         ],
-        "nota": "Provisional: personajes, diálogos, leyenda del Yaguareté y fondos esc_warnes_* (faltan las imágenes)."
+        "nota": "Provisional: personajes, diálogos, leyenda del Guajojó y fondos esc_warnes_* (faltan las imágenes)."
       },
       {
         "id": "montero",
         "nombre": "Montero",
         "banda": "Los Surazos del Thrash",
         "estilo": "Thrash metal",
-        "disponible": false,
+        "disponible": true,
+        "requiere_nodo": "w8",
+        "bloqueo": "Vence a Eliud en Warnes para entrar a Montero.",
         "pos": [
           715,
           42
         ],
-        "bloqueo": "Vence al Yaguareté de Acero en Warnes (próxima versión)",
         "lider": "Dante Vértigo",
-        "jefe": "Surazo Negro"
+        "jefe": "Sibtick",
+        "mapa": "mapa_montero",
+        "jefe_nodo": "m9",
+        "comunes": [
+          "e_ventarron",
+          "e_polvareda",
+          "e_zafra"
+        ],
+        "identidad": {
+          "dominante": "membranofono",
+          "secundario": "electrofono",
+          "unico": "idiofono",
+          "descripcion": "Baterías y timbales a toda velocidad, theremines que enfrían el aire y un cencerro que manda. En el cañaveral, la Viudita encanta a Sibtick."
+        },
+        "leyenda": "Viudita",
+        "nodos": [
+          {
+            "id": "m1",
+            "nombre": "Entrada de Montero",
+            "tipo": "normal",
+            "nivel": 17,
+            "fuerza": 1.7,
+            "enemigos": [
+              "e_ventarron",
+              "e_polvareda"
+            ],
+            "despertable": [
+              "e_ventarron",
+              "e_polvareda"
+            ],
+            "fondo": "esc_montero_calles",
+            "pos": [
+              787,
+              547
+            ],
+            "corto": "Entrada",
+            "requiere": {
+              "nodo": "w8"
+            },
+            "dialogo_antes": [
+              [
+                "Ventarrón",
+                "¿Vienes de Warnes? Aquí el metal va el doble de rápido."
+              ],
+              [
+                "Polvareda",
+                "Y el frío te va a llegar a los huesos antes que nuestros riffs."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Ventarrón",
+                "Hace semanas que sopla un surazo que no se va... y Sibtick ya no sale del cañaveral."
+              ],
+              [
+                "Polvareda",
+                "Dicen que lo vieron de noche hablando con una mujer de negro."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.2
+          },
+          {
+            "id": "m2",
+            "nombre": "Calle del ingenio",
+            "tipo": "normal",
+            "nivel": 18,
+            "fuerza": 1.9,
+            "enemigos": [
+              "e_zafra",
+              "e_neblina"
+            ],
+            "despertable": [
+              "e_zafra",
+              "e_neblina"
+            ],
+            "fondo": "esc_montero_calles",
+            "pos": [
+              1053,
+              450
+            ],
+            "corto": "Ingenio",
+            "requiere": {
+              "nodo": "m1"
+            },
+            "dialogo_antes": [
+              [
+                "Zafra",
+                "En la zafra se trabaja al ritmo del tambor. ¡Y tú vas a bailar al mío!"
+              ],
+              [
+                "Neblina",
+                "Mi sintetizador te va a nublar la vista."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Neblina",
+                "La niebla se levanta... Hace mucho que no veía la calle tan clara."
+              ],
+              [
+                "Zafra",
+                "Sigue. Torbellino y los suyos cuidan el paso al ingenio."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.2
+          },
+          {
+            "id": "m3",
+            "nombre": "Plaza de Montero",
+            "tipo": "normal",
+            "nivel": 19,
+            "fuerza": 1.3,
+            "enemigos": [
+              "e_torbellino",
+              "e_bagazo",
+              "e_trapiche"
+            ],
+            "despertable": [
+              "e_torbellino",
+              "e_bagazo",
+              "e_trapiche"
+            ],
+            "fondo": "esc_montero_calles",
+            "pos": [
+              1071,
+              271
+            ],
+            "corto": "Plaza",
+            "requiere": {
+              "nodo": "m2"
+            },
+            "dialogo_antes": [
+              [
+                "Torbellino",
+                "¡AAAAH! En Montero se canta gritando, contra el viento."
+              ],
+              [
+                "Bagazo",
+                "Y el bajo se toca duro."
+              ],
+              [
+                "Trapiche",
+                "¡Mis timbales te van a moler!"
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Torbellino",
+                "Perdí la voz... y por primera vez en semanas no tengo frío."
+              ],
+              [
+                "Trapiche",
+                "Granizo te espera en el ingenio. No te confíes con su doble bombo."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.2
+          },
+          {
+            "id": "m4",
+            "nombre": "Sublíder: Granizo",
+            "tipo": "sublider",
+            "nivel": 20,
+            "fuerza": 1.25,
+            "fuerza_hp": 1.5,
+            "enemigos": [
+              "s_granizo",
+              "e_corriente",
+              "e_machete"
+            ],
+            "despertable": "s_granizo",
+            "fondo": "esc_montero_ingenio",
+            "pos": [
+              787,
+              350
+            ],
+            "corto": "Granizo",
+            "requiere": {
+              "nodo": "m3"
+            },
+            "dialogo_antes": [
+              [
+                "Granizo",
+                "¿Sientes eso? Es el frío del surazo. Y mi doble bombo cae como granizo."
+              ],
+              [
+                "Corriente",
+                "Lo que tú toques, yo lo repito más fuerte."
+              ],
+              [
+                "Machete",
+                "Mis riffs cortan como en la zafra."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Granizo",
+                "El frío se va de mis manos... Sibtick nos pidió que tocáramos así. Nunca lo habíamos visto tan triste."
+              ],
+              [
+                "Machete",
+                "Desde que volvió Nicol, Sibtick no es el mismo. Pero Nicol... dicen que nunca se fue de su casa."
+              ]
+            ],
+            "oscurecer_fondo": 0.12
+          },
+          {
+            "id": "m5",
+            "nombre": "Chimeneas del ingenio",
+            "tipo": "normal",
+            "nivel": 21,
+            "fuerza": 1.45,
+            "enemigos": [
+              "e_escarcha",
+              "e_remolino",
+              "e_ventisca"
+            ],
+            "despertable": [
+              "e_escarcha",
+              "e_remolino",
+              "e_ventisca"
+            ],
+            "fondo": "esc_montero_ingenio",
+            "pos": [
+              747,
+              158
+            ],
+            "corto": "Chimeneas",
+            "requiere": {
+              "nodo": "m4"
+            },
+            "dialogo_antes": [
+              [
+                "Escarcha",
+                "Yo toco sin tocar. Y tú vas a caer sin que te toque."
+              ],
+              [
+                "Remolino",
+                "¡El tambor de guerra no se detiene!"
+              ],
+              [
+                "Ventisca",
+                "Mientras yo cante, ninguno de nosotros cae."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Escarcha",
+                "Mis manos ya no congelan el aire... gracias."
+              ],
+              [
+                "Ventisca",
+                "Ten cuidado con la mujer de negro. Aparece cuando más frío hace."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.35
+          },
+          {
+            "id": "m6",
+            "nombre": "Galpón de la zafra",
+            "tipo": "normal",
+            "nivel": 22,
+            "fuerza": 1.35,
+            "enemigos": [
+              "e_estampido",
+              "e_hollin",
+              "e_turbina"
+            ],
+            "despertable": [
+              "e_estampido",
+              "e_hollin",
+              "e_turbina"
+            ],
+            "fondo": "esc_montero_ingenio",
+            "pos": [
+              652,
+              318
+            ],
+            "corto": "Galpón",
+            "requiere": {
+              "nodo": "m5"
+            },
+            "dialogo_antes": [
+              [
+                "Estampido",
+                "¡Mis timbales se escuchan hasta el otro lado del cañaveral!"
+              ],
+              [
+                "Hollín",
+                "El humo de mis teclados no te va a dejar respirar."
+              ],
+              [
+                "Turbina",
+                "No me canso. Nunca."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Turbina",
+                "Me cansé... por fin. Ya no siento que algo me empuje a tocar."
+              ],
+              [
+                "Hollín",
+                "Bruma conoce las leyendas de toda Santa Cruz. Ella sabe quién es la mujer de negro."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.3
+          },
+          {
+            "id": "m7",
+            "nombre": "Sublíder: Bruma",
+            "tipo": "sublider",
+            "nivel": 23,
+            "fuerza": 1.25,
+            "fuerza_hp": 1.5,
+            "enemigos": [
+              "s_bruma",
+              "e_cencerro",
+              "e_zumbido"
+            ],
+            "despertable": "s_bruma",
+            "fondo": "esc_montero_ingenio",
+            "pos": [
+              566,
+              616
+            ],
+            "corto": "Bruma",
+            "requiere": {
+              "nodo": "m6"
+            },
+            "dialogo_antes": [
+              [
+                "Bruma",
+                "Mi theremin dibuja figuras en la niebla. ¿Quieres ver la tuya desaparecer?"
+              ],
+              [
+                "Cencerro",
+                "¡Clan, clan! ¡Mi cencerro manda aquí!"
+              ],
+              [
+                "Zumbido",
+                "Bzzz... doble bombo, doble problema."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Bruma",
+                "La mujer de negro es la Viudita. Toma la forma de quien más extrañas... y a Sibtick le mostró la cara de Nicol."
+              ],
+              [
+                "Bruma",
+                "Y escucha esto: en Warnes, el monte esconde un sendero. Solo se abre para quien vuelve todos los días sin falta. Allí suena un violín que no es de metal."
+              ],
+              [
+                "Zumbido",
+                "Dante está en el escenario de la plaza. Si lo vences, el camino al cañaveral queda libre."
+              ]
+            ],
+            "oscurecer_fondo": 0.12
+          },
+          {
+            "id": "m8",
+            "nombre": "Líder: Dante Vértigo",
+            "tipo": "lider",
+            "nivel": 24,
+            "fuerza": 1.16,
+            "fuerza_hp": 1.3,
+            "enemigos": [
+              "l_dante",
+              "e_huracan",
+              "e_vendaval"
+            ],
+            "despertable": "l_dante",
+            "fondo": "esc_montero_escenario",
+            "pos": [
+              525,
+              337
+            ],
+            "corto": "Dante",
+            "requiere": {
+              "nodo": "m7"
+            },
+            "dialogo_antes": [
+              [
+                "Dante Vértigo",
+                "Bienvenido al vértigo, despertador. A esta velocidad, ni el surazo me alcanza."
+              ],
+              [
+                "Huracán",
+                "¡Donde yo toco no queda nada en pie!"
+              ],
+              [
+                "Vendaval",
+                "Y donde no llega Huracán, llego yo."
+              ],
+              [
+                "Dante Vértigo",
+                "Sibtick es mi hermano de escenario. Si quieres llegar a él, pasa por mi doble mástil."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Dante Vértigo",
+                "Todo da vueltas... pero por fin pienso claro."
+              ],
+              [
+                "Dante Vértigo",
+                "Sibtick está en el cañaveral, junto a la mujer de negro. Toca su theremin y el frío sale de sus manos."
+              ],
+              [
+                "Huracán",
+                "Sálvalo. Montero no aguanta otro invierno así."
+              ]
+            ],
+            "oscurecer_fondo": 0.12
+          },
+          {
+            "id": "m9",
+            "nombre": "Jefe: Sibtick",
+            "tipo": "jefe",
+            "nivel": 25,
+            "fuerza": 1.6,
+            "fuerza_hp": 1.5,
+            "enemigos": [
+              "j_sibtick"
+            ],
+            "despertable": "j_sibtick",
+            "fondo": "esc_montero_canaveral",
+            "pos": [
+              630,
+              37
+            ],
+            "corto": "Sibtick",
+            "requiere": {
+              "nodo": "m8",
+              "nivel": 22,
+              "totales": {
+                "ejercicio": 15
+              }
+            },
+            "dialogo_antes": [
+              [
+                "Narrador",
+                "El cañaveral cruje con un viento helado. Entre la caña, un theremin suena solo, y una mujer de negro mira desde lejos."
+              ],
+              [
+                "Sibtick",
+                "Nicol me pidió que tocara hasta que el sur se congele. No voy a fallarle."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Sibtick",
+                "¿Nicol...? No... esa no era ella. Nicol nunca me pediría algo así."
+              ],
+              [
+                "Sibtick",
+                "El que la llamó tenía una música que obliga. Siguió hacia Portachuelo."
+              ],
+              [
+                "Silvano Roca",
+                "Montero vuelve a calentarse. La Legión del Tajibo de Portachuelo te espera. (Disponible en la próxima versión)"
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "segunda_fase": {
+              "tipo": "viudita",
+              "texto": [
+                "Una voz de mujer susurra entre la caña...",
+                "La Viudita: «¿Me vas a dejar sola otra vez, Sibtick? Levántate... hazlo por mí.»"
+              ],
+              "id": "j_sibtick_viudita",
+              "apoyo": "x_viudita",
+              "original": "j_sibtick",
+              "cada": 2,
+              "defensa": 0.12,
+              "vida": 0.05,
+              "crece": 0.07,
+              "fuerza": 1.7,
+              "fuerza_hp": 1.53
+            }
+          },
+          {
+            "id": "ms",
+            "nombre": "Secreto: Cañaveral Escondido",
+            "tipo": "secreto",
+            "nivel": 22,
+            "fuerza": 2.15,
+            "fuerza_hp": 1.68,
+            "enemigos": [
+              "e_nicol",
+              "e_nara"
+            ],
+            "despertable": "e_nicol",
+            "fondo": "esc_montero_canaveral",
+            "pos": [
+              222,
+              585
+            ],
+            "corto": "Secreto",
+            "requiere": {
+              "sublider_de": "portachuelo",
+              "racha": 7
+            },
+            "dialogo_antes": [
+              [
+                "Narrador",
+                "Tu constancia abrió un claro en medio del cañaveral. Allí suenan un violín y una flauta."
+              ],
+              [
+                "Nicol",
+                "Así que tú liberaste a Sibtick... Antes de agradecerte, quiero escuchar tu música de verdad."
+              ],
+              [
+                "Nara",
+                "¡Y yo quiero ganarte! Así de simple."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Nicol",
+                "Tu música no obliga, acompaña. Llévate mi violín."
+              ],
+              [
+                "Nara",
+                "Hmph... la próxima te gano yo. Cuida a Nicol de cualquier Viudita, ¿sí?"
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "musica_batalla": ""
+          }
+        ],
+        "nota": "Provisional: personajes, diálogos, historia de Sibtick y la Viudita, y fondos esc_montero_* (faltan las imágenes)."
       },
       {
         "id": "portachuelo",
@@ -969,7 +1519,7 @@
           431,
           42
         ],
-        "bloqueo": "Vence al jefe de Montero (próxima versión)",
+        "bloqueo": "Vence a Sibtick en Montero (próxima versión)",
         "lider": "Elarion",
         "jefe": "Juez de las Puertas del Cielo"
       },

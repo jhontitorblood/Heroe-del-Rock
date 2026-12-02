@@ -459,29 +459,6 @@
     "imagen": "e_relampago",
     "bio": "Baterista de Kairón. Nadie en Warnes toca más rápido que él."
   },
-  "j_yaguarete": {
-    "nombre": "Yaguareté de Acero",
-    "clase": "baterista",
-    "instrumento": "Batería de acero",
-    "genero": "metal",
-    "rareza": "mitico",
-    "banda": "Los Jaguares del Metal",
-    "imagen": "j_yaguarete",
-    "mult": {
-      "hp": 1.4,
-      "atk": 2.2,
-      "def": 0.7,
-      "spd": 1.2
-    },
-    "bio": "Espíritu del Yaguareté, guardián del monte de Warnes, atrapado en una batería de acero por una música que obliga en vez de liberar. (Leyenda provisional)",
-    "habilidades": [
-      "yag_zarpazo",
-      "yag_rugido",
-      "yag_acecho",
-      "yag_coraza"
-    ],
-    "definitiva": "yag_def"
-  },
   "e_aullido": {
     "nombre": "Aullido",
     "clase": "violinista",
@@ -501,5 +478,381 @@
     "banda": "Los Jaguares del Metal",
     "imagen": "e_eclipse",
     "bio": "Flautista de Aullido. Su flauta pasa por pedales de efectos y suena como viento entre fierros."
+  },
+  "j_eliud": {
+    "nombre": "Eliud",
+    "clase": "maraquero",
+    "instrumento": "Vibraslap",
+    "genero": "metal",
+    "rareza": "mitico",
+    "banda": "Poseído por el Guajojó",
+    "imagen": "j_eliud",
+    "mult": {
+      "hp": 1.4,
+      "atk": 2.2,
+      "def": 0.7,
+      "spd": 1.2
+    },
+    "bio": "Percusionista de Warnes poseído por el Guajojó, el ave nocturna de canto triste. Su vibraslap traquetea como el llamado del ave en el monte. (Provisional)",
+    "habilidades": [
+      "eli_golpe",
+      "eli_canto",
+      "eli_traqueteo",
+      "eli_plumaje"
+    ],
+    "definitiva": "eli_def",
+    "familia": "idiofono"
+  },
+  "j_eliud_stand": {
+    "nombre": "Eliud",
+    "clase": "maraquero",
+    "instrumento": "Vibraslap",
+    "genero": "metal",
+    "rareza": "mitico",
+    "banda": "Poseído por el Guajojó",
+    "imagen": "j_eliud_stand",
+    "mult": {
+      "hp": 1.4,
+      "atk": 2.2,
+      "def": 0.7,
+      "spd": 1.2
+    },
+    "bio": "Eliud con su stand despierto: el Guajojó toca a través de él las canciones de toda su banda.",
+    "habilidades": [
+      "eli_golpe",
+      "eli_canto",
+      "eli_traqueteo",
+      "eli_plumaje"
+    ],
+    "definitiva": "eli_def",
+    "familia": "idiofono",
+    "derivado_de": "j_eliud",
+    "solo_batalla": true
+  },
+  "x_eliud_stand": {
+    "nombre": "Stand del Guajojó",
+    "clase": "maraquero",
+    "instrumento": "—",
+    "genero": "metal",
+    "rareza": "mitico",
+    "banda": "Poseído por el Guajojó",
+    "imagen": "x_eliud_stand",
+    "bio": "El stand de Eliud: aparece detrás de él y toca con la música de cualquier integrante de su banda. No tiene vida.",
+    "familia": "idiofono",
+    "solo_batalla": true,
+    "solo_imagen": true
+  },
+  "e_ventarron": {
+    "nombre": "Ventarrón",
+    "clase": "baterista",
+    "instrumento": "Batería thrash",
+    "genero": "metal",
+    "rareza": "comun",
+    "banda": "Los Surazos del Thrash",
+    "imagen": "e_ventarron",
+    "bio": "Baterista de Los Surazos del Thrash. Toca tan rápido que levanta el polvo de la calle."
+  },
+  "e_polvareda": {
+    "nombre": "Polvareda",
+    "clase": "guitarrista",
+    "instrumento": "Guitarra eléctrica",
+    "genero": "metal",
+    "rareza": "comun",
+    "banda": "Los Surazos del Thrash",
+    "imagen": "e_polvareda",
+    "bio": "Guitarrista de calle en Montero. Sus riffs suenan como camiones de caña a toda velocidad."
+  },
+  "e_zafra": {
+    "nombre": "Zafra",
+    "clase": "tamborilero",
+    "instrumento": "Redoblante",
+    "genero": "metal",
+    "rareza": "comun",
+    "banda": "Los Surazos del Thrash",
+    "imagen": "e_zafra",
+    "bio": "Tamborilero que aprendió el ritmo en las fiestas de la zafra."
+  },
+  "e_neblina": {
+    "nombre": "Neblina",
+    "clase": "tecladista",
+    "instrumento": "Sintetizador industrial",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Surazos del Thrash",
+    "imagen": "e_neblina",
+    "bio": "Tecladista que llena el escenario de un sonido espeso como la niebla del ingenio."
+  },
+  "e_torbellino": {
+    "nombre": "Torbellino",
+    "clase": "vocalista",
+    "instrumento": "Grito thrash",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Surazos del Thrash",
+    "imagen": "e_torbellino",
+    "bio": "Vocalista de gritos que giran en el aire. Nadie le entiende la letra, pero todos la sienten."
+  },
+  "e_bagazo": {
+    "nombre": "Bagazo",
+    "clase": "bajista",
+    "instrumento": "Bajo con púa",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Surazos del Thrash",
+    "imagen": "e_bagazo",
+    "bio": "Bajista del ingenio. Dice que su bajo es duro como el bagazo seco."
+  },
+  "e_trapiche": {
+    "nombre": "Trapiche",
+    "clase": "timbalero",
+    "instrumento": "Timbales",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Surazos del Thrash",
+    "imagen": "e_trapiche",
+    "bio": "Timbalero que golpea con la fuerza de un trapiche moliendo caña."
+  },
+  "s_granizo": {
+    "nombre": "Granizo",
+    "clase": "baterista",
+    "instrumento": "Doble bombo",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "Los Surazos del Thrash",
+    "imagen": "s_granizo",
+    "mult": {
+      "hp": 1.15,
+      "atk": 1.05
+    },
+    "bio": "Sublíder de Los Surazos del Thrash. Su doble bombo cae como granizo sobre el escenario."
+  },
+  "e_corriente": {
+    "nombre": "Corriente",
+    "clase": "tecladista",
+    "instrumento": "Sampler",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Surazos del Thrash",
+    "imagen": "e_corriente",
+    "bio": "Tecladista de Granizo. Repite con su sampler cualquier sonido que escucha."
+  },
+  "e_machete": {
+    "nombre": "Machete",
+    "clase": "guitarrista",
+    "instrumento": "Guitarra thrash",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Surazos del Thrash",
+    "imagen": "e_machete",
+    "bio": "Guitarrista de Granizo. Corta los riffs como quien corta caña."
+  },
+  "e_escarcha": {
+    "nombre": "Escarcha",
+    "clase": "thereminista",
+    "instrumento": "Theremin",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Surazos del Thrash",
+    "imagen": "e_escarcha",
+    "bio": "Thereminista que toca sin tocar: mueve las manos en el aire y el aire se enfría."
+  },
+  "e_remolino": {
+    "nombre": "Remolino",
+    "clase": "tamborilero",
+    "instrumento": "Tambor de guerra",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Surazos del Thrash",
+    "imagen": "e_remolino",
+    "bio": "Tamborilero que marca el paso de la banda como un remolino de polvo."
+  },
+  "e_ventisca": {
+    "nombre": "Ventisca",
+    "clase": "corista",
+    "instrumento": "Voz",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Surazos del Thrash",
+    "imagen": "e_ventisca",
+    "bio": "Corista de voz helada. Cura a su banda con un canto que sopla como el sur."
+  },
+  "e_estampido": {
+    "nombre": "Estampido",
+    "clase": "timbalero",
+    "instrumento": "Timbales",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "Los Surazos del Thrash",
+    "imagen": "e_estampido",
+    "bio": "Timbalero cuyo golpe se escucha desde el otro lado del cañaveral."
+  },
+  "e_hollin": {
+    "nombre": "Hollín",
+    "clase": "tecladista",
+    "instrumento": "Sintetizador",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Surazos del Thrash",
+    "imagen": "e_hollin",
+    "bio": "Tecladista oscuro como el humo de las chimeneas del ingenio."
+  },
+  "e_turbina": {
+    "nombre": "Turbina",
+    "clase": "bajista",
+    "instrumento": "Bajo eléctrico",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Surazos del Thrash",
+    "imagen": "e_turbina",
+    "bio": "Bajista que nunca se cansa: su bajo zumba como una turbina."
+  },
+  "s_bruma": {
+    "nombre": "Bruma",
+    "clase": "thereminista",
+    "instrumento": "Theremin",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "Los Surazos del Thrash",
+    "imagen": "s_bruma",
+    "mult": {
+      "hp": 1.15,
+      "atk": 1.05
+    },
+    "bio": "Sublíder de Los Surazos del Thrash. Su theremin dibuja figuras de niebla en el aire."
+  },
+  "e_cencerro": {
+    "nombre": "Cencerro",
+    "clase": "platillero",
+    "instrumento": "Platillos y cencerro",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Surazos del Thrash",
+    "imagen": "e_cencerro",
+    "bio": "Platillero de Bruma. Lleva un cencerro de vaca que suena más fuerte que cualquier guitarra."
+  },
+  "e_zumbido": {
+    "nombre": "Zumbido",
+    "clase": "baterista",
+    "instrumento": "Doble bombo",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Surazos del Thrash",
+    "imagen": "e_zumbido",
+    "bio": "Baterista de Bruma. Su doble bombo zumba como un enjambre."
+  },
+  "l_dante": {
+    "nombre": "Dante Vértigo",
+    "clase": "guitarrista",
+    "instrumento": "Guitarra de doble mástil",
+    "genero": "metal",
+    "rareza": "legendario",
+    "banda": "Los Surazos del Thrash",
+    "imagen": "l_dante",
+    "mult": {
+      "hp": 1.3,
+      "atk": 1.2,
+      "def": 1.1
+    },
+    "bio": "Líder de Los Surazos del Thrash. Toca tan rápido con su guitarra de doble mástil que marea a quien lo mira."
+  },
+  "e_huracan": {
+    "nombre": "Huracán",
+    "clase": "baterista",
+    "instrumento": "Doble bombo",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "Los Surazos del Thrash",
+    "imagen": "e_huracan",
+    "bio": "Baterista de Dante. Donde él toca, no queda nada en pie."
+  },
+  "e_vendaval": {
+    "nombre": "Vendaval",
+    "clase": "tecladista",
+    "instrumento": "Sintetizador",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "Los Surazos del Thrash",
+    "imagen": "e_vendaval",
+    "bio": "Tecladista de Dante. Sus teclados soplan como el viento antes del surazo."
+  },
+  "j_sibtick": {
+    "nombre": "Sibtick",
+    "clase": "thereminista",
+    "instrumento": "Theremin de hielo",
+    "genero": "metal",
+    "rareza": "mitico",
+    "banda": "Encantado por la Viudita",
+    "imagen": "j_sibtick",
+    "mult": {
+      "hp": 1.4,
+      "atk": 2.2,
+      "def": 0.7,
+      "spd": 1.2
+    },
+    "bio": "Thereminista de Montero. La Viudita lo encantó tomando la apariencia de Nicol, su amada, y lo convirtió en el Surazo Negro, el viento helado que barre los cañaverales. (Provisional)",
+    "habilidades": [
+      "sib_onda",
+      "sib_surazo",
+      "sib_escarcha",
+      "sib_niebla"
+    ],
+    "definitiva": "sib_def"
+  },
+  "j_sibtick_viudita": {
+    "nombre": "Sibtick, Surazo Negro",
+    "clase": "thereminista",
+    "instrumento": "Theremin de hielo",
+    "genero": "metal",
+    "rareza": "mitico",
+    "banda": "Encantado por la Viudita",
+    "imagen": "j_sibtick_viudita",
+    "mult": {
+      "hp": 1.4,
+      "atk": 2.2,
+      "def": 0.7,
+      "spd": 1.2
+    },
+    "bio": "Sibtick despertado por la Viudita: enorme, musculoso y más fuerte cada vez que ella lo potencia.",
+    "habilidades": [
+      "sib_onda",
+      "sib_surazo",
+      "sib_escarcha",
+      "sib_niebla"
+    ],
+    "definitiva": "sib_def",
+    "derivado_de": "j_sibtick",
+    "solo_batalla": true
+  },
+  "x_viudita": {
+    "nombre": "La Viudita",
+    "clase": "vocalista",
+    "instrumento": "—",
+    "genero": "metal",
+    "rareza": "mitico",
+    "banda": "Leyenda",
+    "imagen": "x_viudita",
+    "bio": "Leyenda cruceña: una mujer de luto que aparece de noche. En Montero se queda junto a Sibtick para potenciarlo. No tiene vida.",
+    "solo_batalla": true,
+    "solo_imagen": true
+  },
+  "e_nicol": {
+    "nombre": "Nicol",
+    "clase": "violinista",
+    "instrumento": "Violín",
+    "genero": "metal",
+    "rareza": "legendario",
+    "banda": "Cañaveral Escondido",
+    "imagen": "e_nicol",
+    "bio": "Violinista serena de Montero y la verdadera amada de Sibtick. La Viudita tomó su apariencia para encantarlo."
+  },
+  "e_nara": {
+    "nombre": "Nara",
+    "clase": "vientista",
+    "instrumento": "Flauta",
+    "genero": "metal",
+    "rareza": "legendario",
+    "banda": "Cañaveral Escondido",
+    "imagen": "e_nara",
+    "bio": "Flautista inquieta y amiga inseparable de Nicol. Dice que puede oler el surazo antes de que llegue."
   }
 }

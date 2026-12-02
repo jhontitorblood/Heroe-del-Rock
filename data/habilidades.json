@@ -759,15 +759,50 @@
       }
     ]
   },
-  "yag_zarpazo": {
-    "nombre": "Zarpazo de Acero",
+  "ti_doble": {
+    "nombre": "Doble Timbal",
+    "desc": "Golpe más fuerte, pero sin aturdir.",
+    "objetivo": "enemigo",
+    "poder": 1.15,
+    "enfriamiento": 0
+  },
+  "th_onda": {
+    "nombre": "Onda en el Aire",
+    "desc": "Golpe suave que baja el ataque enemigo 10% por 2 turnos.",
+    "objetivo": "enemigo",
+    "poder": 0.8,
+    "enfriamiento": 0,
+    "efectos": [
+      {
+        "tipo": "debil_atk",
+        "valor": 0.1,
+        "turnos": 2
+      }
+    ]
+  },
+  "pl_choque": {
+    "nombre": "Choque de Platillos",
+    "desc": "Golpe leve a todos que baja su defensa 10% por 1 turno.",
+    "objetivo": "enemigos",
+    "poder": 0.4,
+    "enfriamiento": 0,
+    "efectos": [
+      {
+        "tipo": "debil_def",
+        "valor": 0.1,
+        "turnos": 1
+      }
+    ]
+  },
+  "eli_golpe": {
+    "nombre": "Golpe de Vibraslap",
     "desc": "Golpe a un enemigo.",
     "objetivo": "enemigo",
     "poder": 1.1,
     "enfriamiento": 0
   },
-  "yag_rugido": {
-    "nombre": "Rugido del Monte",
+  "eli_canto": {
+    "nombre": "Canto del Guajojó",
     "desc": "Golpe a todos con 30% de aturdir.",
     "objetivo": "enemigos",
     "poder": 0.7,
@@ -780,8 +815,8 @@
       }
     ]
   },
-  "yag_acecho": {
-    "nombre": "Acecho",
+  "eli_traqueteo": {
+    "nombre": "Traqueteo",
     "desc": "Golpe fuerte que baja la defensa 25% por 2 turnos.",
     "objetivo": "enemigo",
     "poder": 1.3,
@@ -794,8 +829,8 @@
       }
     ]
   },
-  "yag_coraza": {
-    "nombre": "Coraza de Acero",
+  "eli_plumaje": {
+    "nombre": "Plumaje Nocturno",
     "desc": "Gana escudo y sube su ataque 2 turnos.",
     "objetivo": "propio",
     "poder": 0,
@@ -813,8 +848,8 @@
       }
     ]
   },
-  "yag_def": {
-    "nombre": "Estampida de Acero",
+  "eli_def": {
+    "nombre": "Lamento del Guajojó",
     "desc": "DEFINITIVA. Golpe a todos con 40% de aturdir.",
     "objetivo": "enemigos",
     "poder": 1.3,
@@ -824,6 +859,74 @@
         "tipo": "aturdir",
         "prob": 0.4,
         "turnos": 1
+      }
+    ]
+  },
+  "sib_onda": {
+    "nombre": "Onda Helada",
+    "desc": "Golpe a un enemigo.",
+    "objetivo": "enemigo",
+    "poder": 1.1,
+    "enfriamiento": 0
+  },
+  "sib_surazo": {
+    "nombre": "Surazo",
+    "desc": "Golpe a todos que baja su ataque 15% por 2 turnos.",
+    "objetivo": "enemigos",
+    "poder": 0.7,
+    "enfriamiento": 3,
+    "efectos": [
+      {
+        "tipo": "debil_atk",
+        "valor": 0.15,
+        "turnos": 2
+      }
+    ]
+  },
+  "sib_escarcha": {
+    "nombre": "Escarcha Negra",
+    "desc": "Golpe fuerte con 30% de aturdir.",
+    "objetivo": "enemigo",
+    "poder": 1.3,
+    "enfriamiento": 2,
+    "efectos": [
+      {
+        "tipo": "aturdir",
+        "prob": 0.3,
+        "turnos": 1
+      }
+    ]
+  },
+  "sib_niebla": {
+    "nombre": "Niebla del Sur",
+    "desc": "Gana escudo y sube su ataque 2 turnos.",
+    "objetivo": "propio",
+    "poder": 0,
+    "enfriamiento": 3,
+    "efectos": [
+      {
+        "tipo": "escudo",
+        "valor": 0.15,
+        "turnos": 2
+      },
+      {
+        "tipo": "mejora_atk",
+        "valor": 0.15,
+        "turnos": 2
+      }
+    ]
+  },
+  "sib_def": {
+    "nombre": "Tormenta Negra",
+    "desc": "DEFINITIVA. Golpe a todos que baja su defensa 20% por 2 turnos.",
+    "objetivo": "enemigos",
+    "poder": 1.3,
+    "definitiva": true,
+    "efectos": [
+      {
+        "tipo": "debil_def",
+        "valor": 0.2,
+        "turnos": 2
       }
     ]
   }

@@ -2,6 +2,8 @@ extends Node
 ## Prueba de humo: recorre todas las pantallas y juega combates en automático.
 ## Uso: godot --headless --path . res://tests/prueba_pantallas.tscn
 
+const Batalla = preload("res://scripts/core/batalla.gd")
+
 var main: Control
 
 
@@ -154,6 +156,45 @@ func _ready() -> void:
 			if Datos.personaje(e).is_empty() or Datos.clase_de(e).is_empty():
 				faltan.append(e)
 	_ok("personajes de Warnes completos", faltan.is_empty())
+	var faltan_m := []
+	for n in Datos.zona("montero")["nodos"]:
+		for e in n["enemigos"]:
+			if Datos.personaje(e).is_empty() or Datos.clase_de(e).is_empty():
+				faltan_m.append(e)
+	_ok("personajes de Montero completos", faltan_m.is_empty())
+	var w8_antes: bool = Estado.nodo_vencido("w8")
+	Estado.estado_nodo("w8")["vencido"] = false
+	var m_cerrada: bool = not Estado.zona_disponible(Datos.zona("montero"))
+	Estado.estado_nodo("w8")["vencido"] = true
+	var m_abierta: bool = Estado.zona_disponible(Datos.zona("montero"))
+	Estado.estado_nodo("w8")["vencido"] = w8_antes
+	_ok("Montero se abre al vencer a Eliud", m_cerrada and m_abierta)
+	# Stand de Eliud: ataca con su banda de Warnes, sin los de tu equipo
+	var bs := Batalla.new()
+	bs.agregar({"uid": "prota", "base_id": "protagonista_m", "nivel": 14}, 0)
+	bs.agregar({"uid": "a0", "base_id": "s_ambar", "nivel": 14}, 0)
+	var nuevos_s := bs.segunda_fase(Datos.nodo("warnes", "w8")["segunda_fase"], 16)
+	var eliud = nuevos_s[0]
+	var stand_ok: bool = not eliud.stand.is_empty() and not "s_ambar" in eliud.stand and "e_garra" in eliud.stand and not "j_eliud" in eliud.stand
+	var presto := false
+	for k in 12:
+		bs.siguiente_turno()
+		if bs.actual == eliud and eliud.prestado != "":
+			presto = true
+			break
+	_ok("stand de Eliud usa a su banda y no a tu equipo", stand_ok and presto)
+	# Viudita: cada 2 turnos de Sibtick sube su defensa y su vida, y lo agranda
+	var bv := Batalla.new()
+	bv.agregar({"uid": "prota", "base_id": "protagonista_m", "nivel": 22}, 0)
+	var sib = bv.segunda_fase(Datos.nodo("montero", "m9")["segunda_fase"], 25)[0]
+	var def0: float = sib.def
+	var hp0: int = sib.hp_max
+	var turnos_sib := 0
+	while turnos_sib < 2:
+		bv.siguiente_turno()
+		if bv.actual == sib:
+			turnos_sib += 1
+	_ok("la Viudita potencia a Sibtick", sib.def > def0 and sib.hp_max > hp0 and sib.escala > 1.0)
 	Estado.ir("centro")
 	await _esperar(4)
 	main.actual._ventana_sonido()
