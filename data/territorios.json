@@ -888,7 +888,7 @@
               ],
               [
                 "Silvano Roca",
-                "Warnes vuelve a sonar. Los Surazos del Thrash de Montero te esperan."
+                "Warnes vuelve a sonar. Los Patos Rocosos de Montero te esperan."
               ]
             ],
             "oscurecer_fondo": 0.12,
@@ -961,7 +961,7 @@
       {
         "id": "montero",
         "nombre": "Montero",
-        "banda": "Los Surazos del Thrash",
+        "banda": "Los Patos Rocosos",
         "estilo": "Thrash metal",
         "disponible": true,
         "requiere_nodo": "w8",
@@ -1436,7 +1436,7 @@
               ],
               [
                 "Silvano Roca",
-                "Montero vuelve a calentarse. La Legión del Tajibo de Portachuelo te espera. (Disponible en la próxima versión)"
+                "Montero vuelve a calentarse. La Legión del Chorizo Portachueleño de Portachuelo te espera."
               ]
             ],
             "oscurecer_fondo": 0.12,
@@ -1477,6 +1477,7 @@
             "corto": "Secreto",
             "requiere": {
               "sublider_de": "portachuelo",
+              "sublider_nodo": "p8",
               "racha": 7
             },
             "dialogo_antes": [
@@ -1512,16 +1513,662 @@
       {
         "id": "portachuelo",
         "nombre": "Portachuelo",
-        "banda": "La Legión del Tajibo",
+        "banda": "La Legión del Chorizo Portachueleño",
         "estilo": "Metal épico",
-        "disponible": false,
+        "disponible": true,
+        "requiere_nodo": "m9",
+        "bloqueo": "Vence a Sibtick en Montero para entrar a Portachuelo.",
         "pos": [
           431,
           42
         ],
-        "bloqueo": "Vence a Sibtick en Montero (próxima versión)",
-        "lider": "Elarion",
-        "jefe": "Juez de las Puertas del Cielo"
+        "lider": "JuanMa K.",
+        "jefe": "Raven A., Juez de las Puertas del Cielo",
+        "mapa": "mapa_portachuelo",
+        "jefe_nodo": "p11",
+        "comunes": [
+          "e_centinela",
+          "e_lapacho",
+          "e_estandarte"
+        ],
+        "identidad": {
+          "dominante": "electrofono",
+          "secundario": "aerofono",
+          "unico": "idiofono",
+          "descripcion": "Órganos y teclados orquestales, coros y cornos épicos, y las campanas de la catedral. Raven A., poseída por el Duende, juzga a los músicos desde las puertas del cielo."
+        },
+        "leyenda": "Duende",
+        "info_esquina": "abajo_derecha",
+        "nodos": [
+          {
+            "id": "p1",
+            "nombre": "Entrada de Portachuelo",
+            "tipo": "normal",
+            "nivel": 26,
+            "fuerza": 2.0,
+            "enemigos": [
+              "e_centinela",
+              "e_lapacho"
+            ],
+            "despertable": [
+              "e_centinela",
+              "e_lapacho"
+            ],
+            "fondo": "esc_portachuelo_calles",
+            "pos": [
+              1138,
+              37
+            ],
+            "corto": "Entrada",
+            "requiere": {
+              "nodo": "m9"
+            },
+            "dialogo_antes": [
+              [
+                "Centinela",
+                "¡Alto! Nadie entra a Portachuelo sin pasar el juicio de la Legión."
+              ],
+              [
+                "Lapacho",
+                "Y sin probar el chorizo... pero primero, la música."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Centinela",
+                "Pasaste el primer juicio. Hace tiempo que nadie lo pasaba."
+              ],
+              [
+                "Lapacho",
+                "Desde que Raven se volvió la Juez de las Puertas del Cielo, todos tocamos con miedo de desaparecer."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.2
+          },
+          {
+            "id": "p2",
+            "nombre": "Camino del río",
+            "tipo": "normal",
+            "nivel": 27,
+            "fuerza": 2.097,
+            "enemigos": [
+              "e_estandarte",
+              "e_aurora"
+            ],
+            "despertable": [
+              "e_estandarte",
+              "e_aurora"
+            ],
+            "fondo": "esc_portachuelo_calles",
+            "pos": [
+              1096,
+              202
+            ],
+            "corto": "Río",
+            "requiere": {
+              "nodo": "p1"
+            },
+            "dialogo_antes": [
+              [
+                "Estandarte",
+                "¡La Legión marcha al ritmo de mi batería!"
+              ],
+              [
+                "Aurora",
+                "Y mientras yo cante, nadie de mi banda cae."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Aurora",
+                "Mi voz vuelve a ser mía... Hace semanas que un amigo nuestro desapareció en pleno ensayo."
+              ],
+              [
+                "Estandarte",
+                "Dicen que fue el juicio de Raven. Otros dicen que se escuchó una risa de niño."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.2
+          },
+          {
+            "id": "p3",
+            "nombre": "Mercado del chorizo",
+            "tipo": "normal",
+            "nivel": 28,
+            "fuerza": 1.394,
+            "enemigos": [
+              "e_yelmo",
+              "e_vitral",
+              "e_alabarda"
+            ],
+            "despertable": [
+              "e_yelmo",
+              "e_vitral",
+              "e_alabarda"
+            ],
+            "fondo": "esc_portachuelo_calles",
+            "pos": [
+              844,
+              572
+            ],
+            "corto": "Mercado",
+            "requiere": {
+              "nodo": "p2"
+            },
+            "dialogo_antes": [
+              [
+                "Yelmo",
+                "En el mercado se pelea por el último chorizo... y por el mejor riff."
+              ],
+              [
+                "Vitral",
+                "Mi órgano te va a llenar de colores."
+              ],
+              [
+                "Alabarda",
+                "¡Que suene el corno!"
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Alabarda",
+                "Mi corno vuelve a sonar alegre, como en las fiestas del pueblo."
+              ],
+              [
+                "Yelmo",
+                "Cenit cuida la plaza. Sus teclados suben hasta el cielo, ten cuidado."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.3
+          },
+          {
+            "id": "p4",
+            "nombre": "Sublíder: Cenit",
+            "tipo": "sublider",
+            "nivel": 29,
+            "fuerza": 1.391,
+            "fuerza_hp": 1.6,
+            "enemigos": [
+              "s_cenit",
+              "e_ocaso",
+              "e_coraza"
+            ],
+            "despertable": "s_cenit",
+            "fondo": "esc_portachuelo_plaza",
+            "pos": [
+              101,
+              664
+            ],
+            "corto": "Cenit",
+            "requiere": {
+              "nodo": "p3"
+            },
+            "dialogo_antes": [
+              [
+                "Cenit",
+                "La Juez dice que solo los dignos pueden seguir tocando. ¿Eres digno?"
+              ],
+              [
+                "Ocaso",
+                "Mi violín solo suena al caer la tarde... y para ti ya es tarde."
+              ],
+              [
+                "Coraza",
+                "¡Mi tambor no para!"
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Cenit",
+                "Mis teclados... ya no suenan a miedo. Gracias."
+              ],
+              [
+                "Ocaso",
+                "Raven era la mejor violinista del pueblo. Algo la cambió una noche cerca de la catedral."
+              ]
+            ],
+            "oscurecer_fondo": 0.12
+          },
+          {
+            "id": "p5",
+            "nombre": "Plaza principal",
+            "tipo": "normal",
+            "nivel": 30,
+            "fuerza": 1.447,
+            "enemigos": [
+              "e_gargola",
+              "e_lanza",
+              "e_himno"
+            ],
+            "despertable": [
+              "e_gargola",
+              "e_lanza",
+              "e_himno"
+            ],
+            "fondo": "esc_portachuelo_plaza",
+            "pos": [
+              149,
+              492
+            ],
+            "corto": "Plaza",
+            "requiere": {
+              "nodo": "p4"
+            },
+            "dialogo_antes": [
+              [
+                "Gárgola",
+                "..."
+              ],
+              [
+                "Lanza",
+                "Gárgola no habla. Su órgano habla por él."
+              ],
+              [
+                "Himno",
+                "¡Y yo canto por todos!"
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Himno",
+                "Canté como si fuera la última vez... y no lo fue. Qué alivio."
+              ],
+              [
+                "Lanza",
+                "En el galpón ensaya el resto de la Legión. Ahí se esconden los que le temen a la Juez."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.4
+          },
+          {
+            "id": "p6",
+            "nombre": "Galpón de ensayo",
+            "tipo": "normal",
+            "nivel": 31,
+            "fuerza": 1.467,
+            "enemigos": [
+              "e_caliz",
+              "e_bastion",
+              "e_plegaria"
+            ],
+            "despertable": [
+              "e_caliz",
+              "e_bastion",
+              "e_plegaria"
+            ],
+            "fondo": "esc_portachuelo_plaza",
+            "pos": [
+              278,
+              425
+            ],
+            "corto": "Galpón",
+            "requiere": {
+              "nodo": "p5"
+            },
+            "dialogo_antes": [
+              [
+                "Cáliz",
+                "Silencio. Aquí ensayamos escondidos de la Juez."
+              ],
+              [
+                "Bastión",
+                "Y no vamos a dejar que nos encuentren por tu culpa."
+              ],
+              [
+                "Plegaria",
+                "Perdónanos... pero tenemos que pelear."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Plegaria",
+                "Peleas para liberar, no para castigar. Raven antes era así."
+              ],
+              [
+                "Bastión",
+                "Pasa por el puente. Los de la catedral te esperan."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.4
+          },
+          {
+            "id": "p7",
+            "nombre": "Puente viejo",
+            "tipo": "normal",
+            "nivel": 32,
+            "fuerza": 1.375,
+            "enemigos": [
+              "e_escudero",
+              "e_corona",
+              "e_relicario"
+            ],
+            "despertable": [
+              "e_escudero",
+              "e_corona",
+              "e_relicario"
+            ],
+            "fondo": "esc_portachuelo_catedral",
+            "pos": [
+              298,
+              184
+            ],
+            "corto": "Puente",
+            "requiere": {
+              "nodo": "p6"
+            },
+            "dialogo_antes": [
+              [
+                "Escudero",
+                "Este puente lo cuido yo. Nadie pasa."
+              ],
+              [
+                "Corona",
+                "¡Mi corno de guerra se escucha hasta el río!"
+              ],
+              [
+                "Relicario",
+                "Y mi órgano guarda melodías más viejas que el pueblo."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Relicario",
+                "Estas partituras... hablan de un niño de sombrero grande que esconde a la gente. El Duende."
+              ],
+              [
+                "Escudero",
+                "Campanario sabe más. Él toca las campanas y escucha todo lo que pasa en Santa Cruz."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.5
+          },
+          {
+            "id": "p8",
+            "nombre": "Sublíder: Campanario",
+            "tipo": "sublider",
+            "nivel": 33,
+            "fuerza": 1.453,
+            "fuerza_hp": 1.6,
+            "enemigos": [
+              "s_campanario",
+              "e_estela",
+              "e_vigia"
+            ],
+            "despertable": "s_campanario",
+            "fondo": "esc_portachuelo_catedral",
+            "pos": [
+              470,
+              116
+            ],
+            "corto": "Campanario",
+            "requiere": {
+              "nodo": "p7"
+            },
+            "dialogo_antes": [
+              [
+                "Campanario",
+                "Mis campanas anuncian cada juicio. Hoy anuncian el tuyo."
+              ],
+              [
+                "Estela",
+                "Deja que mis teclados te iluminen... antes de caer."
+              ],
+              [
+                "Vigía",
+                "Desde la torre lo vi todo. No vas a pasar."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Campanario",
+                "Mis campanas suenan limpias otra vez. Te voy a contar algo que escuché desde la torre."
+              ],
+              [
+                "Campanario",
+                "En Montero, en medio del cañaveral, hay un claro escondido. Solo lo encuentra quien vuelve todos los días sin falta. Allí suenan un violín y una flauta."
+              ],
+              [
+                "Vigía",
+                "Y Raven... la vi hablar con un niño de sombrero enorme. Desde esa noche se hace llamar Juez de las Puertas del Cielo."
+              ]
+            ],
+            "oscurecer_fondo": 0.12
+          },
+          {
+            "id": "p9",
+            "nombre": "Atrio de la catedral",
+            "tipo": "normal",
+            "nivel": 34,
+            "fuerza": 1.619,
+            "enemigos": [
+              "e_cruzada",
+              "e_fanfarria",
+              "e_catedral"
+            ],
+            "despertable": [
+              "e_cruzada",
+              "e_fanfarria",
+              "e_catedral"
+            ],
+            "fondo": "esc_portachuelo_catedral",
+            "pos": [
+              610,
+              296
+            ],
+            "corto": "Atrio",
+            "requiere": {
+              "nodo": "p8"
+            },
+            "dialogo_antes": [
+              [
+                "Cruzada",
+                "Llevo años en esta cruzada musical. No me vas a detener ahora."
+              ],
+              [
+                "Fanfarria",
+                "¡Ta-ta-ta-táaa! ¡Llegó la fanfarria!"
+              ],
+              [
+                "Catedral",
+                "Mi órgano hace temblar la catedral."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Catedral",
+                "El órgano se calma... y yo también."
+              ],
+              [
+                "Fanfarria",
+                "JuanMa te espera en el escenario. No te rías de su otamatone, en serio."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.5
+          },
+          {
+            "id": "p10",
+            "nombre": "Líder: JuanMa K.",
+            "tipo": "lider",
+            "nivel": 35,
+            "fuerza": 1.5,
+            "fuerza_hp": 1.5,
+            "enemigos": [
+              "l_juanma",
+              "e_tajibo",
+              "e_paladin"
+            ],
+            "despertable": "l_juanma",
+            "fondo": "esc_portachuelo_escenario",
+            "pos": [
+              632,
+              211
+            ],
+            "corto": "JuanMa",
+            "requiere": {
+              "nodo": "p9"
+            },
+            "dialogo_antes": [
+              [
+                "JuanMa K.",
+                "¿Te estás riendo de mi otamatone? Todos se ríen... hasta que suena."
+              ],
+              [
+                "Tajibo",
+                "Firme como el árbol de la plaza."
+              ],
+              [
+                "Paladín",
+                "Defenderé a mi líder con mi violín."
+              ],
+              [
+                "JuanMa K.",
+                "Raven nos pidió que no dejáramos pasar a nadie. Era nuestra amiga... ya no sé qué es."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "JuanMa K.",
+                "Esa sí fue una batalla épica. Tienes derecho a reírte de mi otamatone ahora."
+              ],
+              [
+                "JuanMa K.",
+                "Raven está en las puertas de la catedral. El Duende la convenció de que es la Juez del cielo, y esconde a quien no le gusta."
+              ],
+              [
+                "Paladín",
+                "Tráela de vuelta. Portachuelo no suena igual sin su violín."
+              ]
+            ],
+            "oscurecer_fondo": 0.12
+          },
+          {
+            "id": "p11",
+            "nombre": "Jefe: Raven A.",
+            "tipo": "jefe",
+            "nivel": 36,
+            "fuerza": 1.45,
+            "fuerza_hp": 1.5,
+            "enemigos": [
+              "j_raven"
+            ],
+            "despertable": "j_raven",
+            "fondo": "esc_portachuelo_cielo",
+            "pos": [
+              702,
+              342
+            ],
+            "corto": "Raven",
+            "requiere": {
+              "nodo": "p10",
+              "nivel": 33,
+              "totales": {
+                "ejercicio": 20
+              }
+            },
+            "dialogo_antes": [
+              [
+                "Narrador",
+                "Las puertas de la catedral están abiertas. Adentro suena un violín tan alto que parece venir del cielo."
+              ],
+              [
+                "Raven A.",
+                "Soy la Juez de las Puertas del Cielo. Veamos si tu música merece seguir sonando."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Raven A.",
+                "¿Juez...? No... yo solo quería tocar el violín. El niño de sombrero me dijo que el cielo me había elegido."
+              ],
+              [
+                "Raven A.",
+                "El que llamó al Duende tocaba una música que obliga. Se fue hacia Yapacaní."
+              ],
+              [
+                "Silvano Roca",
+                "Portachuelo vuelve a sonar. Los Cambas Punk de Yapacaní te esperan. (Disponible en la próxima versión)"
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "segunda_fase": {
+              "tipo": "duende",
+              "texto": [
+                "Una risa de niño resuena entre las campanas...",
+                "El Duende: «¡Jijiji! ¿Jugamos a las escondidas? Tus amigos se esconden... ¡y yo los busco!»"
+              ],
+              "id": "j_raven_duende",
+              "apoyo": "x_duende",
+              "original": "j_raven",
+              "cada": 3,
+              "turnos": 2,
+              "aparece": "El Duende aparece junto a %s...",
+              "grito": "¡Jijiji... me encontraron!",
+              "texto_fin": "El Duende se ríe y desaparece. Tus compañeros escondidos vuelven.",
+              "fuerza": 1.45,
+              "fuerza_hp": 1.4
+            }
+          },
+          {
+            "id": "ps",
+            "nombre": "Secreto: Capilla Escondida",
+            "tipo": "secreto",
+            "nivel": 33,
+            "fuerza": 1.562,
+            "fuerza_hp": 1.7,
+            "enemigos": [
+              "e_hugo",
+              "e_luly"
+            ],
+            "despertable": [
+              "e_hugo",
+              "e_luly"
+            ],
+            "fondo": "esc_portachuelo_cielo",
+            "pos": [
+              1068,
+              596
+            ],
+            "corto": "Secreto",
+            "requiere": {
+              "sublider_de": "yapacani",
+              "racha": 9
+            },
+            "dialogo_antes": [
+              [
+                "Narrador",
+                "Tu constancia te llevó a una capilla escondida detrás del río. Adentro suenan un cuerno antiguo y una kalimba."
+              ],
+              [
+                "Hugo K.",
+                "Mi carnyx ruge como en las batallas de hace dos mil años. ¿Estás listo?"
+              ],
+              [
+                "Luly R.",
+                "Tranquilo... mi kalimba suena dulce, pero no te confíes."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Hugo K.",
+                "Buen combate. Pocas veces mi carnyx se queda callado."
+              ],
+              [
+                "Luly R.",
+                "Tu música cuida a los demás. Llévanos contigo."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "musica_batalla": ""
+          }
+        ],
+        "nota": "Provisional: personajes, diálogos, historia de Raven y el Duende, y fondos esc_portachuelo_* (faltan las imágenes)."
       },
       {
         "id": "yapacani",
@@ -1533,7 +2180,7 @@
           64,
           84
         ],
-        "bloqueo": "Vence al jefe de Portachuelo (próxima versión)",
+        "bloqueo": "Vence a Raven A. en Portachuelo (próxima versión)",
         "lider": "Damián Ráfaga",
         "jefe": "Capitán Pogo, el Caos Callejero"
       }

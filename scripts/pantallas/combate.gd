@@ -370,7 +370,9 @@ func _refrescar() -> void:
 			txt += " · " + est
 		t["hp_txt"].text = txt
 		t["med"].value = u.medidor
-		t["nodo"].modulate = Color(1, 1, 1) if u.vivo() else Color(1, 1, 1, 0.35)
+		t["nodo"].modulate = Color(1, 1, 1, 0.15) if u.vivo() and u.escondido > 0 else (Color(1, 1, 1) if u.vivo() else Color(1, 1, 1, 0.35))
+		if u.vivo() and u.escondido > 0:
+			t["hp_txt"].text = "Escondido por el Duende"
 	barra_banda.value = b.medidor_banda
 	_dibujar_orden()
 	if b.actual:
@@ -650,6 +652,21 @@ func _mostrar(eventos: Array) -> void:
 				if t.get("apoyo") != null:
 					_anim_apoyo(t["apoyo"], Color(1.4, 0.9, 1.8, 0.9))
 				await get_tree().create_timer(0.45).timeout
+			"esconde":
+				var por = b.por_uid(e.get("por", ""))
+				lbl_info.text = "¡El Duende esconde a %s!" % b.por_uid(uid).nombre
+				if por != null and tarjetas.get(por.uid, {}).get("apoyo") != null:
+					_anim_apoyo(tarjetas[por.uid]["apoyo"], Color(1.5, 1.4, 1.0, 1.0))
+				UI.flotante(self, "¡Escondido!", Color("#ffd23a"), pos)
+				var te := create_tween()
+				te.tween_property(t["nodo"], "modulate:a", 0.15, 0.5)
+				await te.finished
+			"vuelve":
+				lbl_info.text = "%s vuelve a la batalla." % b.por_uid(uid).nombre
+				UI.flotante(self, "¡Volví!", Color("#3ae889"), pos)
+				var tv := create_tween()
+				tv.tween_property(t["nodo"], "modulate:a", 1.0, 0.4)
+				await tv.finished
 			"potencia":
 				lbl_info.text = "¡La Viudita potencia a %s!" % b.por_uid(uid).nombre
 				if t.get("apoyo") != null:
@@ -809,7 +826,8 @@ func _segunda_fase() -> void:
 		await get_tree().create_timer(0.4).timeout
 		var tf := create_tween()
 		tf.tween_property(ap, "modulate", final, 1.0)
-		lbl_info.text = ("¡Detrás de %s despierta su stand!" if not jefe.stand.is_empty() else "La Viudita se queda junto a %s...") % jefe.nombre
+		var conf_ap: Dictionary = nodo.get("segunda_fase", {})
+		lbl_info.text = String(conf_ap.get("aparece", "¡Detrás de %s despierta su stand!" if not jefe.stand.is_empty() else "La Viudita se queda junto a %s...")) % jefe.nombre
 		_sonar(Datos.sonido_ataque(jefe.base_id))
 		await tf.finished
 		await get_tree().create_timer(0.6).timeout
@@ -861,9 +879,15 @@ func _desenlace(uid: String) -> void:
 	t["apoyo"] = null
 	var u = b.por_uid(uid)
 	var pos: Vector2 = ap.global_position - global_position + Vector2(ap.size.x * 0.2, 0)
+	var conf_fin: Dictionary = nodo.get("segunda_fase", {})
 	if u.stand.is_empty():
-		lbl_info.text = "La Viudita grita y desaparece..."
-		UI.flotante(self, "¡AAAAAAH!", Color("#c0c8ff"), pos)
+		lbl_info.text = String(conf_fin.get("texto_fin", "La Viudita grita y desaparece..."))
+		UI.flotante(self, String(conf_fin.get("grito", "¡AAAAAAH!")), Color("#c0c8ff"), pos)
+		# Si el Duende tenía escondidos a tus compañeros, vuelven
+		for a in b.lado(Batalla.ALIADO, false):
+			if a.escondido > 0 or tarjetas[a.uid]["nodo"].modulate.a < 0.9:
+				a.escondido = 0
+				create_tween().tween_property(tarjetas[a.uid]["nodo"], "modulate:a", 1.0, 0.5)
 		_sonar(Datos.sonido("golpe_fuerte"), -6.0)
 		var tg := create_tween()
 		tg.tween_property(ap, "scale", Vector2(1.15, 1.15), 0.2)

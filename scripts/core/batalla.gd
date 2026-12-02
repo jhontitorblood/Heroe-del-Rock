@@ -41,7 +41,11 @@ class Unidad:
 	var potencia: Dictionary = {}  # {cada, defensa, vida, crece}
 	var turnos_propios: int = 0
 	var escala: float = 1.0
-	var apoyo: String = ""  # imagen del ser que lo acompaña (stand o Viudita); no es combatiente
+	var apoyo: String = ""  # imagen del ser que lo acompaña (stand, Viudita, Duende); no es combatiente
+	# Segunda fase "duende" (Raven): cada N turnos propios el Duende esconde a un compañero tuyo
+	var duende: Dictionary = {}  # {cada, turnos}
+	# Rondas que le quedan escondido (no actúa ni puede ser elegido como objetivo)
+	var escondido: int = 0
 
 	func vivo() -> bool:
 		return hp > 0
@@ -157,6 +161,9 @@ func segunda_fase(conf: Dictionary, nivel: int) -> Array:
 				if not e in en_equipo and not e in jefe.stand:
 					jefe.stand.append(e)
 		return nuevos
+	if tipo == "duende":
+		jefe.duende = {"cada": int(conf.get("cada", 3)), "turnos": int(conf.get("turnos", 2))}
+		return nuevos
 	if tipo == "viudita":
 		jefe.potencia = {"cada": int(conf.get("cada", 2)), "defensa": float(conf.get("defensa", 0.1)),
 			"vida": float(conf.get("vida", 0.05)), "crece": float(conf.get("crece", 0.07))}
@@ -215,12 +222,24 @@ func reiniciar() -> void:
 	medidor_banda = 0.0
 
 
+## Combatientes de un lado. Con solo_vivos, también deja fuera a los escondidos por el Duende.
 func lado(l: int, solo_vivos := true) -> Array:
 	var r := []
 	for u in unidades:
-		if u.lado == l and (u.vivo() or not solo_vivos):
+		if u.lado == l and (not solo_vivos or (u.vivo() and u.escondido == 0)):
 			r.append(u)
 	return r
+
+
+func escondidos(l: int) -> Array:
+	return unidades.filter(func(x): return x.lado == l and x.vivo() and x.escondido > 0)
+
+
+## Saca a los escondidos (cuando cae el jefe o ya no queda nadie más a la vista).
+func revelar(l: int, eventos: Array) -> void:
+	for u in escondidos(l):
+		u.escondido = 0
+		eventos.append({"t": "vuelve", "obj": u.uid})
 
 
 func caidos(l: int) -> Array:
@@ -253,11 +272,15 @@ func preparar_bonus_banda() -> Dictionary:
 	return bonus_banda
 
 
-func _nueva_ronda() -> void:
+func _nueva_ronda(eventos: Array = []) -> void:
 	ronda += 1
 	golpes_ronda.clear()
 	cola = []
 	for u in unidades:
+		if u.escondido > 0:
+			u.escondido -= 1
+			if u.escondido == 0 and u.vivo():
+				eventos.append({"t": "vuelve", "obj": u.uid})
 		if u.vivo():
 			cola.append(u)
 	cola.sort_custom(func(a, b): return a.vel() > b.vel())
@@ -269,17 +292,24 @@ func siguiente_turno() -> Array:
 	var eventos := []
 	if resultado() != "":
 		return eventos
+	# Si el Duende escondió a todos los que quedaban a la vista, vuelven
+	if lado(ALIADO).is_empty() and not escondidos(ALIADO).is_empty():
+		revelar(ALIADO, eventos)
+	if lado(ENEMIGO).is_empty() or lado(ALIADO).is_empty():
+		return eventos
 	var u: Unidad = null
 	if not adelantados.is_empty():
 		u = adelantados.pop_front()
 		cola.erase(u)
-	else:
+	if u != null and u.escondido > 0:
+		u = null
+	if u == null:
 		while u == null:
 			if cola.is_empty():
-				_nueva_ronda()
-				eventos.append({"t": "ronda", "valor": ronda})
+				eventos.append({"t": "ronda", "valor": ronda + 1})
+				_nueva_ronda(eventos)
 			var c: Unidad = cola.pop_front()
-			if c != null and c.vivo():
+			if c != null and c.vivo() and c.escondido == 0:
 				u = c
 	actual = u
 	# Enfriamientos
@@ -325,6 +355,17 @@ func siguiente_turno() -> Array:
 			u.hp += extra
 			u.escala = min(1.45, u.escala + float(u.potencia["crece"]))
 			eventos.append({"t": "potencia", "obj": u.uid, "valor": extra, "escala": u.escala})
+	# El Duende esconde a un compañero tuyo (nunca al protagonista ni al último a la vista)
+	if not u.duende.is_empty():
+		u.turnos_propios += 1
+		if u.turnos_propios % int(u.duende["cada"]) == 0:
+			var visibles := lado(ALIADO if u.lado == ENEMIGO else ENEMIGO)
+			var posibles := visibles.filter(func(x): return x.uid != "prota")
+			if visibles.size() >= 2 and not posibles.is_empty():
+				var t: Unidad = posibles[randi() % posibles.size()]
+				t.escondido = int(u.duende["turnos"]) + 1
+				adelantados.erase(t)
+				eventos.append({"t": "esconde", "obj": t.uid, "por": u.uid})
 	# El stand elige qué integrante de la banda suena este turno
 	if not u.stand.is_empty():
 		var base: String = u.stand[randi() % u.stand.size()]
@@ -340,9 +381,9 @@ func _tiene_escudo_activo(u: Unidad) -> bool:
 
 
 func resultado() -> String:
-	if lado(ENEMIGO).is_empty():
+	if lado(ENEMIGO).is_empty() and escondidos(ENEMIGO).is_empty():
 		return "victoria"
-	if lado(ALIADO).is_empty():
+	if lado(ALIADO).is_empty() and escondidos(ALIADO).is_empty():
 		return "derrota"
 	return ""
 

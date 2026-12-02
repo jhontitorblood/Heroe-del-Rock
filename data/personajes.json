@@ -548,9 +548,9 @@
     "instrumento": "Batería thrash",
     "genero": "metal",
     "rareza": "comun",
-    "banda": "Los Surazos del Thrash",
+    "banda": "Los Patos Rocosos",
     "imagen": "e_ventarron",
-    "bio": "Baterista de Los Surazos del Thrash. Toca tan rápido que levanta el polvo de la calle."
+    "bio": "Baterista de Los Patos Rocosos. Toca tan rápido que levanta el polvo de la calle."
   },
   "e_polvareda": {
     "nombre": "Polvareda",
@@ -558,7 +558,7 @@
     "instrumento": "Guitarra eléctrica",
     "genero": "metal",
     "rareza": "comun",
-    "banda": "Los Surazos del Thrash",
+    "banda": "Los Patos Rocosos",
     "imagen": "e_polvareda",
     "bio": "Guitarrista de calle en Montero. Sus riffs suenan como camiones de caña a toda velocidad."
   },
@@ -568,7 +568,7 @@
     "instrumento": "Redoblante",
     "genero": "metal",
     "rareza": "comun",
-    "banda": "Los Surazos del Thrash",
+    "banda": "Los Patos Rocosos",
     "imagen": "e_zafra",
     "bio": "Tamborilero que aprendió el ritmo en las fiestas de la zafra."
   },
@@ -578,7 +578,7 @@
     "instrumento": "Sintetizador industrial",
     "genero": "metal",
     "rareza": "raro",
-    "banda": "Los Surazos del Thrash",
+    "banda": "Los Patos Rocosos",
     "imagen": "e_neblina",
     "bio": "Tecladista que llena el escenario de un sonido espeso como la niebla del ingenio."
   },
@@ -588,7 +588,7 @@
     "instrumento": "Grito thrash",
     "genero": "metal",
     "rareza": "raro",
-    "banda": "Los Surazos del Thrash",
+    "banda": "Los Patos Rocosos",
     "imagen": "e_torbellino",
     "bio": "Vocalista de gritos que giran en el aire. Nadie le entiende la letra, pero todos la sienten."
   },
@@ -598,7 +598,7 @@
     "instrumento": "Bajo con púa",
     "genero": "metal",
     "rareza": "raro",
-    "banda": "Los Surazos del Thrash",
+    "banda": "Los Patos Rocosos",
     "imagen": "e_bagazo",
     "bio": "Bajista del ingenio. Dice que su bajo es duro como el bagazo seco."
   },
@@ -608,7 +608,7 @@
     "instrumento": "Timbales",
     "genero": "metal",
     "rareza": "raro",
-    "banda": "Los Surazos del Thrash",
+    "banda": "Los Patos Rocosos",
     "imagen": "e_trapiche",
     "bio": "Timbalero que golpea con la fuerza de un trapiche moliendo caña."
   },
@@ -618,13 +618,13 @@
     "instrumento": "Doble bombo",
     "genero": "metal",
     "rareza": "epico",
-    "banda": "Los Surazos del Thrash",
+    "banda": "Los Patos Rocosos",
     "imagen": "s_granizo",
     "mult": {
       "hp": 1.15,
       "atk": 1.05
     },
-    "bio": "Sublíder de Los Surazos del Thrash. Su doble bombo cae como granizo sobre el escenario."
+    "bio": "Sublíder de Los Patos Rocosos. Su doble bombo cae como granizo sobre el escenario."
   },
   "e_corriente": {
     "nombre": "Corriente",
@@ -632,7 +632,7 @@
     "instrumento": "Sampler",
     "genero": "metal",
     "rareza": "raro",
-    "banda": "Los Surazos del Thrash",
+    "banda": "Los Patos Rocosos",
     "imagen": "e_corriente",
     "bio": "Tecladista de Granizo. Repite con su sampler cualquier sonido que escucha."
   },
@@ -642,7 +642,7 @@
     "instrumento": "Guitarra thrash",
     "genero": "metal",
     "rareza": "raro",
-    "banda": "Los Surazos del Thrash",
+    "banda": "Los Patos Rocosos",
     "imagen": "e_machete",
     "bio": "Guitarrista de Granizo. Corta los riffs como quien corta caña."
   },
@@ -652,7 +652,7 @@
     "instrumento": "Theremin",
     "genero": "metal",
     "rareza": "raro",
-    "banda": "Los Surazos del Thrash",
+    "banda": "Los Patos Rocosos",
     "imagen": "e_escarcha",
     "bio": "Thereminista que toca sin tocar: mueve las manos en el aire y el aire se enfría."
   },
@@ -662,7 +662,7 @@
     "instrumento": "Tambor de guerra",
     "genero": "metal",
     "rareza": "raro",
-    "banda": "Los Surazos del Thrash",
+    "banda": "Los Patos Rocosos",
     "imagen": "e_remolino",
     "bio": "Tamborilero que marca el paso de la banda como un remolino de polvo."
   },
@@ -672,7 +672,7 @@
     "instrumento": "Voz",
     "genero": "metal",
     "rareza": "raro",
-    "banda": "Los Surazos del Thrash",
+    "banda": "Los Patos Rocosos",
     "imagen": "e_ventisca",
     "bio": "Corista de voz helada. Cura a su banda con un canto que sopla como el sur."
   },
@@ -682,7 +682,7 @@
     "instrumento": "Timbales",
     "genero": "metal",
     "rareza": "epico",
-    "banda": "Los Surazos del Thrash",
+    "banda": "Los Patos Rocosos",
     "imagen": "e_estampido",
     "bio": "Timbalero cuyo golpe se escucha desde el otro lado del cañaveral."
   },
@@ -692,7 +692,7 @@
     "instrumento": "Sintetizador",
     "genero": "metal",
     "rareza": "raro",
-    "banda": "Los Surazos del Thrash",
+    "banda": "Los Patos Rocosos",
     "imagen": "e_hollin",
     "bio": "Tecladista oscuro como el humo de las chimeneas del ingenio."
   },
@@ -702,7 +702,7 @@
     "instrumento": "Bajo eléctrico",
     "genero": "metal",
     "rareza": "raro",
-    "banda": "Los Surazos del Thrash",
+    "banda": "Los Patos Rocosos",
     "imagen": "e_turbina",
     "bio": "Bajista que nunca se cansa: su bajo zumba como una turbina."
   },
@@ -712,13 +712,13 @@
     "instrumento": "Theremin",
     "genero": "metal",
     "rareza": "epico",
-    "banda": "Los Surazos del Thrash",
+    "banda": "Los Patos Rocosos",
     "imagen": "s_bruma",
     "mult": {
       "hp": 1.15,
       "atk": 1.05
     },
-    "bio": "Sublíder de Los Surazos del Thrash. Su theremin dibuja figuras de niebla en el aire."
+    "bio": "Sublíder de Los Patos Rocosos. Su theremin dibuja figuras de niebla en el aire."
   },
   "e_cencerro": {
     "nombre": "Cencerro",
@@ -726,7 +726,7 @@
     "instrumento": "Platillos y cencerro",
     "genero": "metal",
     "rareza": "raro",
-    "banda": "Los Surazos del Thrash",
+    "banda": "Los Patos Rocosos",
     "imagen": "e_cencerro",
     "bio": "Platillero de Bruma. Lleva un cencerro de vaca que suena más fuerte que cualquier guitarra."
   },
@@ -736,7 +736,7 @@
     "instrumento": "Doble bombo",
     "genero": "metal",
     "rareza": "raro",
-    "banda": "Los Surazos del Thrash",
+    "banda": "Los Patos Rocosos",
     "imagen": "e_zumbido",
     "bio": "Baterista de Bruma. Su doble bombo zumba como un enjambre."
   },
@@ -746,14 +746,14 @@
     "instrumento": "Guitarra de doble mástil",
     "genero": "metal",
     "rareza": "legendario",
-    "banda": "Los Surazos del Thrash",
+    "banda": "Los Patos Rocosos",
     "imagen": "l_dante",
     "mult": {
       "hp": 1.3,
       "atk": 1.2,
       "def": 1.1
     },
-    "bio": "Líder de Los Surazos del Thrash. Toca tan rápido con su guitarra de doble mástil que marea a quien lo mira."
+    "bio": "Líder de Los Patos Rocosos. Toca tan rápido con su guitarra de doble mástil que marea a quien lo mira."
   },
   "e_huracan": {
     "nombre": "Huracán",
@@ -761,7 +761,7 @@
     "instrumento": "Doble bombo",
     "genero": "metal",
     "rareza": "epico",
-    "banda": "Los Surazos del Thrash",
+    "banda": "Los Patos Rocosos",
     "imagen": "e_huracan",
     "bio": "Baterista de Dante. Donde él toca, no queda nada en pie."
   },
@@ -771,7 +771,7 @@
     "instrumento": "Sintetizador",
     "genero": "metal",
     "rareza": "epico",
-    "banda": "Los Surazos del Thrash",
+    "banda": "Los Patos Rocosos",
     "imagen": "e_vendaval",
     "bio": "Tecladista de Dante. Sus teclados soplan como el viento antes del surazo."
   },
@@ -854,5 +854,378 @@
     "banda": "Cañaveral Escondido",
     "imagen": "e_nara",
     "bio": "Flautista inquieta y amiga inseparable de Nicol. Dice que puede oler el surazo antes de que llegue."
+  },
+  "e_centinela": {
+    "nombre": "Centinela",
+    "clase": "guitarrista",
+    "instrumento": "Guitarra eléctrica",
+    "genero": "metal",
+    "rareza": "comun",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_centinela",
+    "bio": "Guardia de la entrada de Portachuelo. Toca como si cada riff fuera un juramento."
+  },
+  "e_lapacho": {
+    "nombre": "Lapacho",
+    "clase": "tecladista",
+    "instrumento": "Teclado orquestal",
+    "genero": "metal",
+    "rareza": "comun",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_lapacho",
+    "bio": "Tecladista que florece en el escenario como el lapacho en invierno."
+  },
+  "e_estandarte": {
+    "nombre": "Estandarte",
+    "clase": "baterista",
+    "instrumento": "Batería épica",
+    "genero": "metal",
+    "rareza": "comun",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_estandarte",
+    "bio": "Baterista que marca el paso de la Legión. Siempre toca de pie."
+  },
+  "e_aurora": {
+    "nombre": "Aurora",
+    "clase": "corista",
+    "instrumento": "Voz",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_aurora",
+    "bio": "Corista de voz clara como el amanecer sobre la catedral."
+  },
+  "e_yelmo": {
+    "nombre": "Yelmo",
+    "clase": "bajista",
+    "instrumento": "Bajo eléctrico",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_yelmo",
+    "bio": "Bajista que nunca se quita el casco. Dice que así suena más grave."
+  },
+  "e_vitral": {
+    "nombre": "Vitral",
+    "clase": "organista",
+    "instrumento": "Órgano eléctrico",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_vitral",
+    "bio": "Organista que llena el aire de colores, como la luz que entra por los vitrales."
+  },
+  "e_alabarda": {
+    "nombre": "Alabarda",
+    "clase": "cornista",
+    "instrumento": "Corno",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_alabarda",
+    "bio": "Cornista de la Legión. Su corno anuncia cada batalla."
+  },
+  "s_cenit": {
+    "nombre": "Cenit",
+    "clase": "tecladista",
+    "instrumento": "Sintetizador orquestal",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "s_cenit",
+    "mult": {
+      "hp": 1.15,
+      "atk": 1.05
+    },
+    "bio": "Sublíder de la Legión del Chorizo Portachueleño. Sus teclados suben hasta lo más alto del cielo."
+  },
+  "e_ocaso": {
+    "nombre": "Ocaso",
+    "clase": "violinista",
+    "instrumento": "Violín",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_ocaso",
+    "bio": "Violinista de Cenit. Toca solo al caer la tarde."
+  },
+  "e_coraza": {
+    "nombre": "Coraza",
+    "clase": "tamborilero",
+    "instrumento": "Tambor de marcha",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_coraza",
+    "bio": "Tamborilero de Cenit. Su tambor de marcha no se detiene ni para comer chorizo."
+  },
+  "e_gargola": {
+    "nombre": "Gárgola",
+    "clase": "organista",
+    "instrumento": "Órgano eléctrico",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_gargola",
+    "bio": "Organista inmóvil como una estatua... hasta que empieza a tocar."
+  },
+  "e_lanza": {
+    "nombre": "Lanza",
+    "clase": "guitarrista",
+    "instrumento": "Guitarra épica",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_lanza",
+    "bio": "Guitarrista de riffs largos y puntiagudos como una lanza."
+  },
+  "e_himno": {
+    "nombre": "Himno",
+    "clase": "vocalista",
+    "instrumento": "Voz lírica",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_himno",
+    "bio": "Vocalista lírico. Canta cada canción como si fuera la última."
+  },
+  "e_caliz": {
+    "nombre": "Cáliz",
+    "clase": "tecladista",
+    "instrumento": "Clavecín eléctrico",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_caliz",
+    "bio": "Tecladista de clavecín eléctrico. Elegante hasta para pelear."
+  },
+  "e_bastion": {
+    "nombre": "Bastión",
+    "clase": "timbalero",
+    "instrumento": "Timbales orquestales",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_bastion",
+    "bio": "Timbalero que retumba como las murallas de un castillo."
+  },
+  "e_plegaria": {
+    "nombre": "Plegaria",
+    "clase": "corista",
+    "instrumento": "Voz",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_plegaria",
+    "bio": "Corista que canta en voz baja para curar a su banda."
+  },
+  "e_escudero": {
+    "nombre": "Escudero",
+    "clase": "bajista",
+    "instrumento": "Bajo de 6 cuerdas",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_escudero",
+    "bio": "Bajista fiel que protege a los suyos con su bajo de 6 cuerdas."
+  },
+  "e_corona": {
+    "nombre": "Corona",
+    "clase": "cornista",
+    "instrumento": "Corno de guerra",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_corona",
+    "bio": "Cornista de la Legión. Su corno de guerra se escucha hasta el río."
+  },
+  "e_relicario": {
+    "nombre": "Relicario",
+    "clase": "organista",
+    "instrumento": "Órgano eléctrico",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_relicario",
+    "bio": "Organista que guarda partituras antiguas como reliquias."
+  },
+  "s_campanario": {
+    "nombre": "Campanario",
+    "clase": "campanero",
+    "instrumento": "Campanas tubulares",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "s_campanario",
+    "mult": {
+      "hp": 1.15,
+      "atk": 1.05
+    },
+    "bio": "Sublíder de la Legión del Chorizo Portachueleño. Toca las campanas de la catedral y conoce todos los secretos de Santa Cruz."
+  },
+  "e_estela": {
+    "nombre": "Estela",
+    "clase": "tecladista",
+    "instrumento": "Sintetizador",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_estela",
+    "bio": "Tecladista de Campanario. Deja una estela de luz cuando toca."
+  },
+  "e_vigia": {
+    "nombre": "Vigía",
+    "clase": "vientista",
+    "instrumento": "Flauta",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_vigia",
+    "bio": "Flautista de Campanario. Vigila la torre de la catedral toda la noche."
+  },
+  "e_cruzada": {
+    "nombre": "Cruzada",
+    "clase": "guitarrista",
+    "instrumento": "Guitarra de 7 cuerdas",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_cruzada",
+    "bio": "Guitarrista veterana de la Legión. Lleva años en esta cruzada musical."
+  },
+  "e_fanfarria": {
+    "nombre": "Fanfarria",
+    "clase": "cornista",
+    "instrumento": "Trompeta",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_fanfarria",
+    "bio": "Cornista de trompeta brillante. Toca fanfarrias hasta para pedir chorizo."
+  },
+  "e_catedral": {
+    "nombre": "Catedral",
+    "clase": "organista",
+    "instrumento": "Órgano eléctrico",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_catedral",
+    "bio": "Organista de sonido enorme. Dicen que su órgano hace temblar la catedral."
+  },
+  "l_juanma": {
+    "nombre": "JuanMa K.",
+    "clase": "otamatonista",
+    "instrumento": "Otamatone",
+    "genero": "metal",
+    "rareza": "legendario",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "l_juanma",
+    "mult": {
+      "hp": 1.3,
+      "atk": 1.2,
+      "def": 1.1
+    },
+    "bio": "Líder de la Legión del Chorizo Portachueleño. Nadie se toma en serio su otamatone... hasta que lo escucha en batalla."
+  },
+  "e_tajibo": {
+    "nombre": "Tajibo",
+    "clase": "tecladista",
+    "instrumento": "Teclado orquestal",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_tajibo",
+    "bio": "Tecladista de JuanMa. Firme como el árbol de tajibo de la plaza."
+  },
+  "e_paladin": {
+    "nombre": "Paladín",
+    "clase": "violinista",
+    "instrumento": "Violín eléctrico",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_paladin",
+    "bio": "Violinista de JuanMa. Defiende a su líder con su violín eléctrico."
+  },
+  "j_raven": {
+    "nombre": "Raven A.",
+    "clase": "violinista",
+    "instrumento": "Violín del cielo",
+    "genero": "metal",
+    "rareza": "mitico",
+    "banda": "Poseída por el Duende",
+    "imagen": "j_raven",
+    "mult": {
+      "hp": 1.4,
+      "atk": 2.2,
+      "def": 0.7,
+      "spd": 1.2
+    },
+    "bio": "Juez de las Puertas del Cielo. Violinista de Portachuelo poseída por el Duende, que le hace creer que decide qué músicos merecen seguir tocando. (Provisional)",
+    "habilidades": [
+      "rav_arco",
+      "rav_juicio",
+      "rav_sentencia",
+      "rav_aureola"
+    ],
+    "definitiva": "rav_def"
+  },
+  "j_raven_duende": {
+    "nombre": "Raven A., Juez de las Puertas del Cielo",
+    "clase": "violinista",
+    "instrumento": "Violín del cielo",
+    "genero": "metal",
+    "rareza": "mitico",
+    "banda": "Poseída por el Duende",
+    "imagen": "j_raven_duende",
+    "mult": {
+      "hp": 1.4,
+      "atk": 2.2,
+      "def": 0.7,
+      "spd": 1.2
+    },
+    "bio": "Raven con el Duende a su lado: juega a las escondidas con los músicos que no le gustan.",
+    "habilidades": [
+      "rav_arco",
+      "rav_juicio",
+      "rav_sentencia",
+      "rav_aureola"
+    ],
+    "definitiva": "rav_def",
+    "derivado_de": "j_raven",
+    "solo_batalla": true
+  },
+  "x_duende": {
+    "nombre": "El Duende",
+    "clase": "otamatonista",
+    "instrumento": "—",
+    "genero": "metal",
+    "rareza": "mitico",
+    "banda": "Leyenda",
+    "imagen": "x_duende",
+    "bio": "Leyenda cruceña: un niño de sombrero grande que esconde a los que se alejan. En Portachuelo esconde a tus compañeros. No tiene vida.",
+    "solo_batalla": true,
+    "solo_imagen": true
+  },
+  "e_hugo": {
+    "nombre": "Hugo K.",
+    "clase": "cornista",
+    "instrumento": "Carnyx",
+    "genero": "metal",
+    "rareza": "legendario",
+    "banda": "Capilla Escondida",
+    "imagen": "e_hugo",
+    "bio": "Músico misterioso de Portachuelo. Su carnyx, un antiguo cuerno de guerra con cabeza de animal, suena como un rugido."
+  },
+  "e_luly": {
+    "nombre": "Luly R.",
+    "clase": "kalimbista",
+    "instrumento": "Kalimba",
+    "genero": "metal",
+    "rareza": "legendario",
+    "banda": "Capilla Escondida",
+    "imagen": "e_luly",
+    "bio": "Kalimbista de dedos rápidos y sonrisa tranquila. Su kalimba suena como gotas sobre metal."
   }
 }

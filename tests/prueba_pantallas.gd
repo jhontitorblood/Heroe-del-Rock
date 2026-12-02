@@ -216,6 +216,48 @@ func _ready() -> void:
 		if bv.actual == sib:
 			turnos_sib += 1
 	_ok("la Viudita potencia a Sibtick", sib.def > def0 and sib.hp_max > hp0 and sib.escala > 1.0)
+	# Portachuelo: completo, se abre con Sibtick y Campanario abre el secreto de Montero
+	var faltan_p := []
+	for n in Datos.zona("portachuelo")["nodos"]:
+		for e in n["enemigos"]:
+			if Datos.personaje(e).is_empty() or Datos.clase_de(e).is_empty():
+				faltan_p.append(e)
+	_ok("personajes de Portachuelo completos", faltan_p.is_empty())
+	var m9_antes: bool = Estado.nodo_vencido("m9")
+	Estado.estado_nodo("m9")["vencido"] = false
+	var p_cerrada: bool = not Estado.zona_disponible(Datos.zona("portachuelo"))
+	Estado.estado_nodo("m9")["vencido"] = true
+	var p_abierta: bool = Estado.zona_disponible(Datos.zona("portachuelo"))
+	Estado.estado_nodo("m9")["vencido"] = m9_antes
+	_ok("Portachuelo se abre al vencer a Sibtick", p_cerrada and p_abierta)
+	_ok("Campanario abre el secreto de Montero", Datos.nodo("montero", "ms")["requiere"].get("sublider_nodo", "") == "p8")
+	# Duende: esconde a un compañero (nunca al protagonista) y luego vuelve
+	var bd := Batalla.new()
+	bd.agregar({"uid": "prota", "base_id": "protagonista_m", "nivel": 33}, 0)
+	bd.agregar({"uid": "a0", "base_id": "l_dante", "nivel": 33}, 0)
+	bd.agregar({"uid": "a1", "base_id": "e_tulio", "nivel": 33}, 0)
+	var raven = bd.segunda_fase(Datos.nodo("portachuelo", "p11")["segunda_fase"], 36)[0]
+	raven.hp_max = 999999
+	raven.hp = 999999
+	var escondio := ""
+	var volvio := false
+	var prota_nunca := true
+	for k in 60:
+		for ev in bd.siguiente_turno():
+			if ev["t"] == "esconde" and escondio == "":
+				escondio = ev["obj"]
+			if ev["t"] == "vuelve" and ev["obj"] == escondio:
+				volvio = true
+		if bd.por_uid("prota").escondido > 0:
+			prota_nunca = false
+		if escondio != "" and bd.por_uid(escondio).escondido > 0 and bd.por_uid(escondio) in bd.lado(0):
+			prota_nunca = false
+		if bd.resultado() != "" or volvio:
+			break
+		if bd.actual != null and bd.actual.vivo():
+			var el_d: Dictionary = bd.ia_elegir(bd.actual)
+			bd.ejecutar(bd.actual, el_d["id"], el_d["obj"])
+	_ok("el Duende esconde a un compañero y vuelve", escondio != "" and escondio != "prota" and volvio and prota_nunca)
 	Estado.ir("centro")
 	await _esperar(4)
 	main.actual._ventana_sonido()

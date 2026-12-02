@@ -37,6 +37,19 @@ var casos := [
 	["m8", 24, [["l_olivier", 23], ["s_granizo", 23]]],
 	["m9", 22, [["l_dante", 22], ["l_olivier", 22]]],
 	["ms", 22, [["l_dante", 21], ["l_olivier", 21]]],
+	# Portachuelo: los De cuerpo le ganan a los eléctricos
+	["p1", 26, [["l_dante", 25], ["e_tulio", 25]]],
+	["p2", 27, [["l_dante", 26], ["e_tulio", 26]]],
+	["p3", 28, [["l_dante", 27], ["e_tulio", 27]]],
+	["p4", 29, [["l_dante", 28], ["e_tulio", 28]]],
+	["p5", 30, [["l_dante", 29], ["e_tulio", 29]]],
+	["p6", 31, [["l_dante", 30], ["e_tulio", 30]]],
+	["p7", 32, [["l_dante", 31], ["e_tulio", 31]]],
+	["p8", 33, [["l_dante", 32], ["e_tulio", 32]]],
+	["p9", 34, [["l_dante", 33], ["s_campanario", 33]]],
+	["p10", 35, [["l_dante", 34], ["s_campanario", 34]]],
+	["p11", 33, [["l_juanma", 33], ["s_campanario", 33]]],
+	["ps", 33, [["l_juanma", 32], ["s_campanario", 32]]],
 ]
 
 func _ready() -> void:
@@ -44,7 +57,10 @@ func _ready() -> void:
 	for c in casos:
 		if solo != "" and not String(c[0]).begins_with(solo):
 			continue
-		var zid: String = {"w": "warnes", "m": "montero"}.get(String(c[0]).left(1), "cotoca")
+		var ids_env: String = OS.get_environment("BALANCE_IDS")
+		if ids_env != "" and not String(c[0]) in ids_env.split(","):
+			continue
+		var zid: String = {"w": "warnes", "m": "montero", "p": "portachuelo"}.get(String(c[0]).left(1), "cotoca")
 		var n := Datos.nodo(zid, c[0])
 		var gan := 0
 		var rondas := 0

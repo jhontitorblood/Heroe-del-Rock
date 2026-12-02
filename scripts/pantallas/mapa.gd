@@ -24,6 +24,13 @@ func _ready() -> void:
 	v.add_child(UI.encabezado(zona["nombre"], volver_centro))
 	var info := UI.panel()
 	info.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	if zona.get("info_esquina", "") == "abajo_derecha":
+		# En mapas con puntos arriba a la izquierda, el cuadro va abajo a la derecha
+		var hueco := Control.new()
+		hueco.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hueco.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		v.add_child(hueco)
+		info.size_flags_horizontal = Control.SIZE_SHRINK_END
 	v.add_child(info)
 	var restantes := Estado.enemigos_restantes_antes_del_jefe(zona)
 	var iv := VBoxContainer.new()

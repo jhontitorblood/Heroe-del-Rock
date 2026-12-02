@@ -943,5 +943,143 @@
         "turnos": 1
       }
     ]
+  },
+  "or_acorde": {
+    "nombre": "Acorde de Órgano",
+    "desc": "Golpe leve a todos que baja su ataque 8% por 2 turnos.",
+    "objetivo": "enemigos",
+    "poder": 0.4,
+    "enfriamiento": 0,
+    "efectos": [
+      {
+        "tipo": "debil_atk",
+        "valor": 0.08,
+        "turnos": 2
+      }
+    ]
+  },
+  "ot_quejido": {
+    "nombre": "Quejido de Otamatone",
+    "desc": "Golpe que baja la defensa enemiga 15% por 2 turnos.",
+    "objetivo": "enemigo",
+    "poder": 0.9,
+    "enfriamiento": 0,
+    "efectos": [
+      {
+        "tipo": "debil_def",
+        "valor": 0.15,
+        "turnos": 2
+      }
+    ]
+  },
+  "co_toque": {
+    "nombre": "Toque de Corno",
+    "desc": "Golpe más fuerte con menos quemadura (2% por 2 turnos).",
+    "objetivo": "enemigo",
+    "poder": 1.05,
+    "enfriamiento": 0,
+    "efectos": [
+      {
+        "tipo": "dot",
+        "valor": 0.02,
+        "turnos": 2
+      }
+    ]
+  },
+  "ca_campanazo": {
+    "nombre": "Campanazo",
+    "desc": "Golpe con 25% de aturdir.",
+    "objetivo": "enemigo",
+    "poder": 0.8,
+    "enfriamiento": 0,
+    "efectos": [
+      {
+        "tipo": "aturdir",
+        "prob": 0.25,
+        "turnos": 1
+      }
+    ]
+  },
+  "ka_punteo": {
+    "nombre": "Punteo de Kalimba",
+    "desc": "Golpe suave que cura 5% al equipo.",
+    "objetivo": "enemigo",
+    "poder": 0.7,
+    "enfriamiento": 0,
+    "efectos": [
+      {
+        "tipo": "curar",
+        "a": "aliados",
+        "valor": 0.05
+      }
+    ]
+  },
+  "rav_arco": {
+    "nombre": "Arco Celestial",
+    "desc": "Golpe a un enemigo.",
+    "objetivo": "enemigo",
+    "poder": 1.1,
+    "enfriamiento": 0
+  },
+  "rav_juicio": {
+    "nombre": "Juicio",
+    "desc": "Golpe a todos que baja su defensa 15% por 2 turnos.",
+    "objetivo": "enemigos",
+    "poder": 0.7,
+    "enfriamiento": 3,
+    "efectos": [
+      {
+        "tipo": "debil_def",
+        "valor": 0.15,
+        "turnos": 2
+      }
+    ]
+  },
+  "rav_sentencia": {
+    "nombre": "Sentencia",
+    "desc": "Golpe fuerte con 30% de aturdir.",
+    "objetivo": "enemigo",
+    "poder": 1.3,
+    "enfriamiento": 2,
+    "efectos": [
+      {
+        "tipo": "aturdir",
+        "prob": 0.3,
+        "turnos": 1
+      }
+    ]
+  },
+  "rav_aureola": {
+    "nombre": "Aureola",
+    "desc": "Gana escudo y sube su ataque 2 turnos.",
+    "objetivo": "propio",
+    "poder": 0,
+    "enfriamiento": 3,
+    "efectos": [
+      {
+        "tipo": "escudo",
+        "valor": 0.15,
+        "turnos": 2
+      },
+      {
+        "tipo": "mejora_atk",
+        "valor": 0.15,
+        "turnos": 2
+      }
+    ]
+  },
+  "rav_def": {
+    "nombre": "Puertas del Cielo",
+    "desc": "DEFINITIVA. Golpe a todos con 30% de aturdir.",
+    "objetivo": "enemigos",
+    "poder": 1.3,
+    "definitiva": true,
+    "efectos": [
+      {
+        "tipo": "aturdir",
+        "prob": 0.3,
+        "turnos": 1
+      }
+    ]
   }
 }
