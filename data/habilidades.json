@@ -929,5 +929,19 @@
         "turnos": 2
       }
     ]
+  },
+  "vs_traqueteo": {
+    "nombre": "Traqueteo",
+    "desc": "Golpe que sacude al enemigo con 20% de aturdir.",
+    "objetivo": "enemigo",
+    "poder": 0.8,
+    "enfriamiento": 0,
+    "efectos": [
+      {
+        "tipo": "aturdir",
+        "prob": 0.2,
+        "turnos": 1
+      }
+    ]
   }
 }

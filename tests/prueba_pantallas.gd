@@ -169,6 +169,27 @@ func _ready() -> void:
 	var m_abierta: bool = Estado.zona_disponible(Datos.zona("montero"))
 	Estado.estado_nodo("w8")["vencido"] = w8_antes
 	_ok("Montero se abre al vencer a Eliud", m_cerrada and m_abierta)
+	# Los jefes de Warnes y Montero están arriba del mapa, bajo la barra de título: deben responder al primer toque
+	var tam_ventana: Vector2i = get_window().size
+	get_window().size = Vector2i(1640, 720)  # pantalla del celular (20:9)
+	for zn in [["warnes", "w8"], ["montero", "m9"]]:
+		Estado.ir("mapa", {"zona": zn[0]})
+		await _esperar(4)
+		var pm = main.actual
+		var mk: Button = pm.botones[zn[1]]
+		var hijos_m: int = pm.get_child_count()
+		var c_mk: Vector2 = get_viewport().get_final_transform() * mk.get_global_rect().get_center()
+		for pr in [true, false]:
+			var mb := InputEventMouseButton.new()
+			mb.button_index = MOUSE_BUTTON_LEFT
+			mb.pressed = pr
+			mb.position = c_mk
+			mb.global_position = c_mk
+			Input.parse_input_event(mb)
+			await _esperar(2)
+		_ok("el jefe de %s responde al primer toque" % zn[0], pm.get_child_count() > hijos_m)
+	get_window().size = tam_ventana
+	await _esperar(3)
 	# Stand de Eliud: ataca con su banda de Warnes, sin los de tu equipo
 	var bs := Batalla.new()
 	bs.agregar({"uid": "prota", "base_id": "protagonista_m", "nivel": 14}, 0)

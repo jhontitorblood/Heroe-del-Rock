@@ -481,7 +481,7 @@
   },
   "j_eliud": {
     "nombre": "Eliud",
-    "clase": "maraquero",
+    "clase": "vibraslapista",
     "instrumento": "Vibraslap",
     "genero": "metal",
     "rareza": "mitico",
@@ -505,7 +505,7 @@
   },
   "j_eliud_stand": {
     "nombre": "Eliud",
-    "clase": "maraquero",
+    "clase": "vibraslapista",
     "instrumento": "Vibraslap",
     "genero": "metal",
     "rareza": "mitico",
@@ -531,7 +531,7 @@
   },
   "x_eliud_stand": {
     "nombre": "Stand del Guajojó",
-    "clase": "maraquero",
+    "clase": "vibraslapista",
     "instrumento": "—",
     "genero": "metal",
     "rareza": "mitico",

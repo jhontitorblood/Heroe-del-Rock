@@ -396,5 +396,28 @@
     "familia": "idiofono",
     "nota": "Clase de la familia idiofono; variante de Marimbista con ataque propio (Choque de Platillos)",
     "variante_de": "marimbista"
+  },
+  "vibraslapista": {
+    "nombre": "Vibraslapista",
+    "funcion": "Resonancia: protección y control",
+    "color": "#c05cff",
+    "base": {
+      "hp": 150,
+      "atk": 13,
+      "def": 14,
+      "spd": 8
+    },
+    "habilidades": [
+      "vs_traqueteo",
+      "ma_resonancia",
+      "ma_eco",
+      "ma_vibracion"
+    ],
+    "definitiva": "ma_def",
+    "instrumento": "Vibraslap",
+    "oficial": false,
+    "familia": "idiofono",
+    "nota": "Clase de la familia idiofono; variante de Marimbista con ataque propio (Traqueteo)",
+    "variante_de": "marimbista"
   }
 }

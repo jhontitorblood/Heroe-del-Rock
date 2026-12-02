@@ -279,6 +279,8 @@ static func margen(padre: Control, m := 24) -> MarginContainer:
 
 static func encabezado(titulo: String, volver: Callable) -> HBoxContainer:
 	var h := HBoxContainer.new()
+	# Ocupa todo el ancho: solo el botón recibe toques, el resto deja pasar a lo que esté debajo
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	h.add_theme_constant_override("separation", 16)
 	h.add_child(boton("< Volver", volver, Vector2(150, 56)))
 	var l := etiqueta(titulo, 34, ORO)

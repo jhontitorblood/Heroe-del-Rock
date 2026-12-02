@@ -319,6 +319,26 @@ def maracas():
     return normal(mezclar(*capas))
 
 
+def vibraslap():
+    # Vibraslap: golpe seco en la bola de madera y luego el traqueteo metálico de los
+    # dientes dentro de la caja, rápido al principio y cada vez más lento y suave
+    dur = 1.1
+    golpe_seco = filtro(ruido(0.05), [600, 3000], "band") * np.exp(-t_(0.05) * 70) * 1.4
+    capas = [(golpe_seco, 0.0)]
+    ini, paso, fuerza = 0.03, 0.028, 1.0
+    while ini < dur - 0.05:
+        dt = 0.035
+        tt = t_(dt)
+        click = filtro(ruido(dt), [2500, 9000], "band") * np.exp(-tt * 140)
+        # el diente metálico "canta" un poco (resonancia aguda)
+        click = click + 0.25 * sen(3150, tt) * np.exp(-tt * 90)
+        capas.append((click * fuerza, ini))
+        ini += paso
+        paso *= 1.045
+        fuerza *= 0.93
+    return normal(mezclar(*capas))
+
+
 def marimba_nota(f, dur=0.45):
     t = t_(dur)
     return (sen(f, t) * np.exp(-t * 7) + 0.35 * sen(f * 3.9, t) * np.exp(-t * 18)
@@ -361,6 +381,7 @@ SONIDOS = {
     "ataque_tamborilero": tamborilero,
     "ataque_marimbista": marimba,
     "ataque_maraquero": maracas,
+    "ataque_vibraslapista": vibraslap,
     "ataque_orador": orador,
     # por tipo de instrumento (respaldo)
     "ataque_cordofono": guitarra,
