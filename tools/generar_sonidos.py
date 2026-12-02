@@ -339,6 +339,57 @@ def vibraslap():
     return normal(mezclar(*capas))
 
 
+def otamatone():
+    # Otamatone: tono de sintetizador que se desliza de nota en nota y "habla" al abrir
+    # y cerrar la boca (filtro que se abre y se cierra): wa-wa-waaa
+    dur = 0.95
+    t = t_(dur)
+    # Deslizamiento de tono con vibrato al final
+    puntos = [(0.0, 330), (0.18, 392), (0.36, 349), (0.55, 440), (0.95, 415)]
+    f = np.interp(t, [x for x, _ in puntos], [y for _, y in puntos])
+    f = f * (1 + 0.025 * np.sin(2 * np.pi * 6.5 * t) * (t > 0.55))
+    fuente = 0.7 * sq(f, t, 0.35) + 0.3 * saw(f, t)
+    # "Boca": tres aperturas, la última más larga
+    boca = np.zeros_like(t)
+    for ini, largo in [(0.0, 0.16), (0.19, 0.16), (0.38, 0.55)]:
+        m = (t >= ini) & (t < ini + largo)
+        tt = (t[m] - ini) / largo
+        boca[m] = np.sin(np.pi * np.minimum(1.0, tt * 1.6)) ** 0.7
+    y = np.zeros_like(t)
+    bloque = 512
+    for i in range(0, len(t), bloque):
+        corte = 350 + 2600 * float(np.mean(boca[i:i + bloque]))
+        y[i:i + bloque] = filtro(fuente[max(0, i - 2048):i + bloque], corte)[-len(fuente[i:i + bloque]):]
+    return normal(y * (0.15 + 0.85 * boca))
+
+
+def carnyx():
+    # Carnyx: cuerno de guerra celta de bronce. Grave, áspero y con un rugido que crece
+    dur = 1.3
+    t = t_(dur)
+    f = 98 * (1 + 0.06 * np.minimum(1, t / 0.25)) * (1 + 0.012 * np.sin(2 * np.pi * 5 * t))
+    rugido = 1 + 0.35 * filtro(ruido(dur), 40)  # aspereza de la boca del animal
+    fuente = (saw(f, t) + 0.5 * saw(f * 2.005, t) + 0.3 * sq(f * 3, t)) * rugido
+    bronce = filtro(fuente, [120, 2400], "band") + 0.4 * filtro(fuente, [700, 1400], "band")
+    envol = np.minimum(1, t / 0.18) * np.exp(-np.maximum(0, t - 0.9) * 6)
+    return normal(eco(distorsion(bronce * envol, 2.5), 0.14, 0.25, 2))
+
+
+def kalimba_nota(f, dur=0.6):
+    t = t_(dur)
+    # Lengüeta metálica: fundamental limpia y un armónico agudo que se apaga rápido
+    return (sen(f, t) * np.exp(-t * 5.5) + 0.3 * sen(f * 5.95, t) * np.exp(-t * 28)
+            + 0.08 * sen(f * 11.3, t) * np.exp(-t * 60)) * np.minimum(1, t / 0.002)
+
+
+def kalimba():
+    # Kalimba: arpegio rápido y brillante, como gotas sobre metal
+    notas = [523, 659, 784, 1047, 784]
+    capas = [(kalimba_nota(f), i * 0.085) for i, f in enumerate(notas)]
+    capas.append((kalimba_nota(392, 0.9) * 0.8, 0.0))
+    return normal(eco(mezclar(*capas), 0.11, 0.25, 2))
+
+
 def marimba_nota(f, dur=0.45):
     t = t_(dur)
     return (sen(f, t) * np.exp(-t * 7) + 0.35 * sen(f * 3.9, t) * np.exp(-t * 18)
@@ -382,6 +433,9 @@ SONIDOS = {
     "ataque_marimbista": marimba,
     "ataque_maraquero": maracas,
     "ataque_vibraslapista": vibraslap,
+    "ataque_otamatonista": otamatone,
+    "ataque_e_hugo": carnyx,
+    "ataque_kalimbista": kalimba,
     "ataque_orador": orador,
     # por tipo de instrumento (respaldo)
     "ataque_cordofono": guitarra,
