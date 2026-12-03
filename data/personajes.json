@@ -1,0 +1,1231 @@
+{
+  "protagonista_m": {
+    "nombre": "Protagonista",
+    "clase": "guitarrista",
+    "genero": "raiz",
+    "rareza": "mitico",
+    "mult": {
+      "hp": 1.6,
+      "atk": 1.15,
+      "def": 1.2,
+      "spd": 1.0
+    },
+    "habilidades": [
+      "p_riff",
+      "p_acorde",
+      "p_respiro",
+      "p_distorsion"
+    ],
+    "definitiva": "p_solo",
+    "imagen": "protagonista_m",
+    "bio": "Un músico de Santa Cruz con el don de despertar a los espectros."
+  },
+  "protagonista_f": {
+    "nombre": "Protagonista",
+    "clase": "guitarrista",
+    "genero": "raiz",
+    "rareza": "mitico",
+    "mult": {
+      "hp": 1.6,
+      "atk": 1.15,
+      "def": 1.2,
+      "spd": 1.0
+    },
+    "habilidades": [
+      "p_riff",
+      "p_acorde",
+      "p_respiro",
+      "p_distorsion"
+    ],
+    "definitiva": "p_solo",
+    "imagen": "protagonista_f",
+    "bio": "Una música de Santa Cruz con el don de despertar a los espectros."
+  },
+  "e_cuerdero": {
+    "nombre": "Cuerdero de la Laguna",
+    "clase": "guitarrista",
+    "genero": "raiz",
+    "rareza": "comun",
+    "banda": "Los Sonsos de Cotoca",
+    "imagen": "e_cuerdero",
+    "legado": true
+  },
+  "e_peluca": {
+    "nombre": "P. Peluca",
+    "clase": "baterista",
+    "genero": "raiz",
+    "rareza": "raro",
+    "banda": "Los Sonsos de Cotoca",
+    "imagen": "e_peluca"
+  },
+  "e_herlanx": {
+    "nombre": "P. Herlanx",
+    "clase": "tecladista",
+    "genero": "raiz",
+    "rareza": "comun",
+    "banda": "Los Sonsos de Cotoca",
+    "imagen": "e_herlanx",
+    "instrumento": "Sintetizador"
+  },
+  "e_sam": {
+    "nombre": "R. Sam",
+    "clase": "bajista",
+    "genero": "raiz",
+    "rareza": "raro",
+    "banda": "Los Sonsos de Cotoca",
+    "imagen": "e_sam"
+  },
+  "e_wendys": {
+    "nombre": "P. Wendys",
+    "clase": "corista",
+    "genero": "raiz",
+    "rareza": "raro",
+    "banda": "Los Sonsos de Cotoca",
+    "imagen": "e_wendys"
+  },
+  "e_tayuya": {
+    "nombre": "R. Tayuya",
+    "clase": "vientista",
+    "genero": "gotico",
+    "rareza": "legendario",
+    "banda": "Los Sonsos de Cotoca",
+    "imagen": "e_tayuya"
+  },
+  "e_inumaki": {
+    "nombre": "R. Inumaki",
+    "clase": "orador",
+    "instrumento": "Voz",
+    "genero": "raiz",
+    "rareza": "legendario",
+    "banda": "Los Sonsos de Cotoca",
+    "imagen": "e_inumaki"
+  },
+  "e_cantor": {
+    "nombre": "Cantor del Taquirari",
+    "clase": "vocalista",
+    "genero": "raiz",
+    "rareza": "comun",
+    "banda": "Los Sonsos de Cotoca",
+    "imagen": "e_cantor",
+    "legado": true
+  },
+  "s_ivy": {
+    "nombre": "R. Ivy",
+    "clase": "vocalista",
+    "genero": "raiz",
+    "rareza": "epico",
+    "banda": "Los Sonsos de Cotoca",
+    "imagen": "s_ivy",
+    "mult": {
+      "hp": 1.1,
+      "atk": 1.05
+    },
+    "bio": "Sublíder de Los Sonsos de Cotoca. Su voz domina la plaza principal de Cotoca en cada fiesta."
+  },
+  "s_jiujiu": {
+    "nombre": "JiuJiu",
+    "clase": "tecladista",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "Los Sonsos de Cotoca",
+    "imagen": "s_jiujiu",
+    "mult": {
+      "hp": 1.15,
+      "atk": 1.05
+    },
+    "bio": "Sublíder y tecladista de la banda. Llegó de Warnes con gustos metaleros.",
+    "instrumento": "Teclado"
+  },
+  "l_olivier": {
+    "nombre": "P. Olivier",
+    "clase": "vocalista",
+    "genero": "raiz",
+    "rareza": "legendario",
+    "banda": "Los Sonsos de Cotoca",
+    "imagen": "l_olivier",
+    "mult": {
+      "hp": 1.3,
+      "atk": 1.2,
+      "def": 1.1
+    },
+    "bio": "Líder de Los Sonsos de Cotoca. Su voz calmaba la laguna, hasta que algo empezó a arrancársela desde adentro."
+  },
+  "j_dario": {
+    "nombre": "P. Dario",
+    "clase": "marimbista",
+    "genero": "gotico",
+    "rareza": "mitico",
+    "banda": "Poseído por el Jichi",
+    "imagen": "j_dario",
+    "mult": {
+      "hp": 1.4,
+      "atk": 2.3,
+      "def": 0.6,
+      "spd": 1.2
+    },
+    "habilidades": [
+      "jichi_cola",
+      "jichi_ola",
+      "jichi_abismo",
+      "jichi_escamas"
+    ],
+    "definitiva": "jichi_def",
+    "bio": "Marimbista de Cotoca poseído por el Jichi, el espíritu guardián de las aguas, que usa su forma humana para tocar. Las leyendas dicen que, si el Jichi se va, la laguna se seca.",
+    "familia": "idiofono",
+    "instrumento": "Marimba"
+  },
+  "j_dario_forjador": {
+    "nombre": "Dario el Forjador",
+    "clase": "marimbista",
+    "genero": "gotico",
+    "rareza": "mitico",
+    "banda": "Poseído por el Jichi",
+    "imagen": "j_dario_forjador",
+    "mult": {
+      "hp": 1.4,
+      "atk": 2.3,
+      "def": 0.6,
+      "spd": 1.2
+    },
+    "habilidades": [
+      "jichi_cola",
+      "jichi_ola",
+      "jichi_abismo",
+      "jichi_escamas"
+    ],
+    "definitiva": "jichi_def",
+    "bio": "La verdadera forma de Dario cuando el Jichi despierta todo su poder: forja copias de madera de sus rivales a golpes de marimba.",
+    "familia": "idiofono",
+    "instrumento": "Marimba",
+    "derivado_de": "j_dario",
+    "solo_batalla": true
+  },
+  "e_hawkins": {
+    "nombre": "J. Hawkins",
+    "clase": "guitarrista",
+    "genero": "raiz",
+    "rareza": "comun",
+    "banda": "Los Sonsos de Cotoca",
+    "imagen": "e_hawkins"
+  },
+  "e_idarkness": {
+    "nombre": "P. IDarkness",
+    "clase": "guitarrista",
+    "instrumento": "Guitarra acústica",
+    "genero": "raiz",
+    "rareza": "comun",
+    "banda": "Los Sonsos de Cotoca",
+    "imagen": "e_idarkness"
+  },
+  "e_lokillo": {
+    "nombre": "P. Lokillo",
+    "clase": "tamborilero",
+    "genero": "raiz",
+    "rareza": "comun",
+    "banda": "Los Sonsos de Cotoca",
+    "imagen": "e_lokillo"
+  },
+  "e_umbra": {
+    "nombre": "R. Umbra",
+    "clase": "vocalista",
+    "genero": "raiz",
+    "rareza": "comun",
+    "banda": "Los Sonsos de Cotoca",
+    "imagen": "e_umbra"
+  },
+  "e_rosie": {
+    "nombre": "R. Rosie",
+    "clase": "bajista",
+    "genero": "raiz",
+    "rareza": "raro",
+    "banda": "Los Sonsos de Cotoca",
+    "imagen": "e_rosie"
+  },
+  "e_miguel": {
+    "nombre": "R. Miguel",
+    "clase": "laudista",
+    "genero": "raiz",
+    "rareza": "raro",
+    "banda": "Los Sonsos de Cotoca",
+    "imagen": "e_miguel"
+  },
+  "e_darklordbeer": {
+    "nombre": "P. DarkLordBeer",
+    "clase": "clarinetista",
+    "genero": "gotico",
+    "rareza": "raro",
+    "banda": "Los Sonsos de Cotoca",
+    "imagen": "e_darklordbeer"
+  },
+  "e_tulio": {
+    "nombre": "Tulio",
+    "clase": "maraquero",
+    "instrumento": "Maracas",
+    "genero": "raiz",
+    "rareza": "raro",
+    "banda": "Los Sonsos de Cotoca",
+    "imagen": "e_tulio"
+  },
+  "e_garra": {
+    "nombre": "Garra",
+    "clase": "guitarrista",
+    "instrumento": "Guitarra eléctrica",
+    "genero": "metal",
+    "rareza": "comun",
+    "banda": "Los Jaguares del Metal",
+    "imagen": "e_garra",
+    "bio": "Guitarrista de Los Jaguares del Metal. Abre cada concierto con un riff que raspa como zarpa."
+  },
+  "e_remache": {
+    "nombre": "Remache",
+    "clase": "baterista",
+    "instrumento": "Doble bombo",
+    "genero": "metal",
+    "rareza": "comun",
+    "banda": "Los Jaguares del Metal",
+    "imagen": "e_remache",
+    "bio": "Baterista de calle en Warnes. Golpea igual de fuerte en un ensayo que en una pelea."
+  },
+  "e_voltaje": {
+    "nombre": "Voltaje",
+    "clase": "tecladista",
+    "instrumento": "Sintetizador",
+    "genero": "metal",
+    "rareza": "comun",
+    "banda": "Los Jaguares del Metal",
+    "imagen": "e_voltaje",
+    "bio": "Tecladista que conecta su sintetizador a cualquier enchufe que encuentra."
+  },
+  "e_onix": {
+    "nombre": "Ónix",
+    "clase": "bajista",
+    "instrumento": "Bajo de 5 cuerdas",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Jaguares del Metal",
+    "imagen": "e_onix",
+    "bio": "Bajista callado. Su quinta cuerda hace temblar las ventanas del barrio."
+  },
+  "e_rugido": {
+    "nombre": "Rugido",
+    "clase": "vocalista",
+    "instrumento": "Voz gutural",
+    "genero": "metal",
+    "rareza": "comun",
+    "banda": "Los Jaguares del Metal",
+    "imagen": "e_rugido",
+    "bio": "Vocalista de voz gutural. Dice que aprendió a cantar imitando a los jaguares del monte."
+  },
+  "e_chispa": {
+    "nombre": "Chispa",
+    "clase": "tecladista",
+    "instrumento": "Sintetizador modular",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Jaguares del Metal",
+    "imagen": "e_chispa",
+    "bio": "Arma y desarma su sintetizador modular entre canción y canción. Ningún cable está donde debería."
+  },
+  "s_ambar": {
+    "nombre": "Ámbar",
+    "clase": "tecladista",
+    "instrumento": "Teclado",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "Los Jaguares del Metal",
+    "imagen": "s_ambar",
+    "mult": {
+      "hp": 1.1,
+      "atk": 1.05
+    },
+    "bio": "Sublíder de Los Jaguares del Metal. Sus teclados apagan la fuerza de quien la escucha."
+  },
+  "e_trueno": {
+    "nombre": "Trueno",
+    "clase": "baterista",
+    "instrumento": "Doble bombo",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Jaguares del Metal",
+    "imagen": "e_trueno",
+    "bio": "Baterista de Ámbar. Cuenta los compases con truenos de doble bombo."
+  },
+  "e_colmillo": {
+    "nombre": "Colmillo",
+    "clase": "guitarrista",
+    "instrumento": "Guitarra Flying V",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Jaguares del Metal",
+    "imagen": "e_colmillo",
+    "bio": "Guitarrista de Ámbar. Su Flying V tiene marcas de garras que nadie sabe explicar."
+  },
+  "e_estatica": {
+    "nombre": "Estática",
+    "clase": "guitarrista",
+    "instrumento": "Guitarra barítono",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Jaguares del Metal",
+    "imagen": "e_estatica",
+    "bio": "Guitarrista de afinación baja. Su guitarra barítono suena como un motor encendido."
+  },
+  "e_tormenta": {
+    "nombre": "Tormenta",
+    "clase": "vocalista",
+    "instrumento": "Voz aguda de heavy",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Jaguares del Metal",
+    "imagen": "e_tormenta",
+    "bio": "Vocalista de agudos imposibles. Cuando sostiene una nota, se apagan las luces de la cuadra."
+  },
+  "e_hierro": {
+    "nombre": "Hierro",
+    "clase": "bajista",
+    "instrumento": "Bajo eléctrico",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Jaguares del Metal",
+    "imagen": "e_hierro",
+    "bio": "Bajista que protege a su banda como un muro. Nunca da un paso atrás."
+  },
+  "s_mandibula": {
+    "nombre": "Mandíbula",
+    "clase": "baterista",
+    "instrumento": "Doble bombo",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "Los Jaguares del Metal",
+    "imagen": "s_mandibula",
+    "mult": {
+      "hp": 1.15,
+      "atk": 1.05
+    },
+    "bio": "Sublíder de Los Jaguares del Metal. Su doble bombo muerde el ritmo de cualquiera que se le enfrente."
+  },
+  "e_cromo": {
+    "nombre": "Cromo",
+    "clase": "tecladista",
+    "instrumento": "Keytar",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Jaguares del Metal",
+    "imagen": "e_cromo",
+    "bio": "Tecladista que nunca se queda quieto: su keytar va colgado al hombro como una guitarra."
+  },
+  "e_ceniza": {
+    "nombre": "Ceniza",
+    "clase": "corista",
+    "instrumento": "Voz",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Jaguares del Metal",
+    "imagen": "e_ceniza",
+    "bio": "Corista de Mandíbula. Su voz cura las heridas que deja cada concierto."
+  },
+  "l_kairon": {
+    "nombre": "Kairón",
+    "clase": "guitarrista",
+    "instrumento": "Guitarra eléctrica de 7 cuerdas",
+    "genero": "metal",
+    "rareza": "legendario",
+    "banda": "Los Jaguares del Metal",
+    "imagen": "l_kairon",
+    "mult": {
+      "hp": 1.3,
+      "atk": 1.2,
+      "def": 1.1
+    },
+    "bio": "Líder de Los Jaguares del Metal. Su guitarra de 7 cuerdas era la más pesada de Santa Cruz, hasta que algo empezó a tocarla por él."
+  },
+  "e_obsidiana": {
+    "nombre": "Obsidiana",
+    "clase": "bajista",
+    "instrumento": "Bajo eléctrico",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "Los Jaguares del Metal",
+    "imagen": "e_obsidiana",
+    "bio": "Bajista de Kairón. Duro y oscuro como la piedra de la que tomó su nombre."
+  },
+  "e_relampago": {
+    "nombre": "Relámpago",
+    "clase": "baterista",
+    "instrumento": "Doble bombo",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "Los Jaguares del Metal",
+    "imagen": "e_relampago",
+    "bio": "Baterista de Kairón. Nadie en Warnes toca más rápido que él."
+  },
+  "e_aullido": {
+    "nombre": "Aullido",
+    "clase": "violinista",
+    "instrumento": "Violín eléctrico",
+    "genero": "metal",
+    "rareza": "legendario",
+    "banda": "Los Jaguares del Metal",
+    "imagen": "e_aullido",
+    "bio": "Violinista que nadie ha visto tocar de día. Su violín eléctrico es el único sonido de Warnes que no es de metal."
+  },
+  "e_eclipse": {
+    "nombre": "Eclipse",
+    "clase": "vientista",
+    "instrumento": "Flauta traversa eléctrica",
+    "genero": "metal",
+    "rareza": "legendario",
+    "banda": "Los Jaguares del Metal",
+    "imagen": "e_eclipse",
+    "bio": "Flautista de Aullido. Su flauta pasa por pedales de efectos y suena como viento entre fierros."
+  },
+  "j_eliud": {
+    "nombre": "Eliud",
+    "clase": "vibraslapista",
+    "instrumento": "Vibraslap",
+    "genero": "metal",
+    "rareza": "mitico",
+    "banda": "Poseído por el Guajojó",
+    "imagen": "j_eliud",
+    "mult": {
+      "hp": 1.4,
+      "atk": 2.2,
+      "def": 0.7,
+      "spd": 1.2
+    },
+    "bio": "Percusionista de Warnes poseído por el Guajojó, el ave nocturna de canto triste. Su vibraslap traquetea como el llamado del ave en el monte. (Provisional)",
+    "habilidades": [
+      "eli_golpe",
+      "eli_canto",
+      "eli_traqueteo",
+      "eli_plumaje"
+    ],
+    "definitiva": "eli_def",
+    "familia": "idiofono"
+  },
+  "j_eliud_stand": {
+    "nombre": "Eliud",
+    "clase": "vibraslapista",
+    "instrumento": "Vibraslap",
+    "genero": "metal",
+    "rareza": "mitico",
+    "banda": "Poseído por el Guajojó",
+    "imagen": "j_eliud_stand",
+    "mult": {
+      "hp": 1.4,
+      "atk": 2.2,
+      "def": 0.7,
+      "spd": 1.2
+    },
+    "bio": "Eliud con su stand despierto: el Guajojó toca a través de él las canciones de toda su banda.",
+    "habilidades": [
+      "eli_golpe",
+      "eli_canto",
+      "eli_traqueteo",
+      "eli_plumaje"
+    ],
+    "definitiva": "eli_def",
+    "familia": "idiofono",
+    "derivado_de": "j_eliud",
+    "solo_batalla": true
+  },
+  "x_eliud_stand": {
+    "nombre": "Stand del Guajojó",
+    "clase": "vibraslapista",
+    "instrumento": "—",
+    "genero": "metal",
+    "rareza": "mitico",
+    "banda": "Poseído por el Guajojó",
+    "imagen": "x_eliud_stand",
+    "bio": "El stand de Eliud: aparece detrás de él y toca con la música de cualquier integrante de su banda. No tiene vida.",
+    "familia": "idiofono",
+    "solo_batalla": true,
+    "solo_imagen": true
+  },
+  "e_ventarron": {
+    "nombre": "Ventarrón",
+    "clase": "baterista",
+    "instrumento": "Batería thrash",
+    "genero": "metal",
+    "rareza": "comun",
+    "banda": "Los Patos Rocosos",
+    "imagen": "e_ventarron",
+    "bio": "Baterista de Los Patos Rocosos. Toca tan rápido que levanta el polvo de la calle."
+  },
+  "e_polvareda": {
+    "nombre": "Polvareda",
+    "clase": "guitarrista",
+    "instrumento": "Guitarra eléctrica",
+    "genero": "metal",
+    "rareza": "comun",
+    "banda": "Los Patos Rocosos",
+    "imagen": "e_polvareda",
+    "bio": "Guitarrista de calle en Montero. Sus riffs suenan como camiones de caña a toda velocidad."
+  },
+  "e_zafra": {
+    "nombre": "Zafra",
+    "clase": "tamborilero",
+    "instrumento": "Redoblante",
+    "genero": "metal",
+    "rareza": "comun",
+    "banda": "Los Patos Rocosos",
+    "imagen": "e_zafra",
+    "bio": "Tamborilero que aprendió el ritmo en las fiestas de la zafra."
+  },
+  "e_neblina": {
+    "nombre": "Neblina",
+    "clase": "tecladista",
+    "instrumento": "Sintetizador industrial",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Patos Rocosos",
+    "imagen": "e_neblina",
+    "bio": "Tecladista que llena el escenario de un sonido espeso como la niebla del ingenio."
+  },
+  "e_torbellino": {
+    "nombre": "Torbellino",
+    "clase": "vocalista",
+    "instrumento": "Grito thrash",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Patos Rocosos",
+    "imagen": "e_torbellino",
+    "bio": "Vocalista de gritos que giran en el aire. Nadie le entiende la letra, pero todos la sienten."
+  },
+  "e_bagazo": {
+    "nombre": "Bagazo",
+    "clase": "bajista",
+    "instrumento": "Bajo con púa",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Patos Rocosos",
+    "imagen": "e_bagazo",
+    "bio": "Bajista del ingenio. Dice que su bajo es duro como el bagazo seco."
+  },
+  "e_trapiche": {
+    "nombre": "Trapiche",
+    "clase": "timbalero",
+    "instrumento": "Timbales",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Patos Rocosos",
+    "imagen": "e_trapiche",
+    "bio": "Timbalero que golpea con la fuerza de un trapiche moliendo caña."
+  },
+  "s_granizo": {
+    "nombre": "Granizo",
+    "clase": "baterista",
+    "instrumento": "Doble bombo",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "Los Patos Rocosos",
+    "imagen": "s_granizo",
+    "mult": {
+      "hp": 1.15,
+      "atk": 1.05
+    },
+    "bio": "Sublíder de Los Patos Rocosos. Su doble bombo cae como granizo sobre el escenario."
+  },
+  "e_corriente": {
+    "nombre": "Corriente",
+    "clase": "tecladista",
+    "instrumento": "Sampler",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Patos Rocosos",
+    "imagen": "e_corriente",
+    "bio": "Tecladista de Granizo. Repite con su sampler cualquier sonido que escucha."
+  },
+  "e_machete": {
+    "nombre": "Machete",
+    "clase": "guitarrista",
+    "instrumento": "Guitarra thrash",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Patos Rocosos",
+    "imagen": "e_machete",
+    "bio": "Guitarrista de Granizo. Corta los riffs como quien corta caña."
+  },
+  "e_escarcha": {
+    "nombre": "Escarcha",
+    "clase": "thereminista",
+    "instrumento": "Theremin",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Patos Rocosos",
+    "imagen": "e_escarcha",
+    "bio": "Thereminista que toca sin tocar: mueve las manos en el aire y el aire se enfría."
+  },
+  "e_remolino": {
+    "nombre": "Remolino",
+    "clase": "tamborilero",
+    "instrumento": "Tambor de guerra",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Patos Rocosos",
+    "imagen": "e_remolino",
+    "bio": "Tamborilero que marca el paso de la banda como un remolino de polvo."
+  },
+  "e_ventisca": {
+    "nombre": "Ventisca",
+    "clase": "corista",
+    "instrumento": "Voz",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Patos Rocosos",
+    "imagen": "e_ventisca",
+    "bio": "Corista de voz helada. Cura a su banda con un canto que sopla como el sur."
+  },
+  "e_estampido": {
+    "nombre": "Estampido",
+    "clase": "timbalero",
+    "instrumento": "Timbales",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "Los Patos Rocosos",
+    "imagen": "e_estampido",
+    "bio": "Timbalero cuyo golpe se escucha desde el otro lado del cañaveral."
+  },
+  "e_hollin": {
+    "nombre": "Hollín",
+    "clase": "tecladista",
+    "instrumento": "Sintetizador",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Patos Rocosos",
+    "imagen": "e_hollin",
+    "bio": "Tecladista oscuro como el humo de las chimeneas del ingenio."
+  },
+  "e_turbina": {
+    "nombre": "Turbina",
+    "clase": "bajista",
+    "instrumento": "Bajo eléctrico",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Patos Rocosos",
+    "imagen": "e_turbina",
+    "bio": "Bajista que nunca se cansa: su bajo zumba como una turbina."
+  },
+  "s_bruma": {
+    "nombre": "Bruma",
+    "clase": "thereminista",
+    "instrumento": "Theremin",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "Los Patos Rocosos",
+    "imagen": "s_bruma",
+    "mult": {
+      "hp": 1.15,
+      "atk": 1.05
+    },
+    "bio": "Sublíder de Los Patos Rocosos. Su theremin dibuja figuras de niebla en el aire."
+  },
+  "e_cencerro": {
+    "nombre": "Cencerro",
+    "clase": "platillero",
+    "instrumento": "Platillos y cencerro",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Patos Rocosos",
+    "imagen": "e_cencerro",
+    "bio": "Platillero de Bruma. Lleva un cencerro de vaca que suena más fuerte que cualquier guitarra."
+  },
+  "e_zumbido": {
+    "nombre": "Zumbido",
+    "clase": "baterista",
+    "instrumento": "Doble bombo",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "Los Patos Rocosos",
+    "imagen": "e_zumbido",
+    "bio": "Baterista de Bruma. Su doble bombo zumba como un enjambre."
+  },
+  "l_dante": {
+    "nombre": "Dante Vértigo",
+    "clase": "guitarrista",
+    "instrumento": "Guitarra de doble mástil",
+    "genero": "metal",
+    "rareza": "legendario",
+    "banda": "Los Patos Rocosos",
+    "imagen": "l_dante",
+    "mult": {
+      "hp": 1.3,
+      "atk": 1.2,
+      "def": 1.1
+    },
+    "bio": "Líder de Los Patos Rocosos. Toca tan rápido con su guitarra de doble mástil que marea a quien lo mira."
+  },
+  "e_huracan": {
+    "nombre": "Huracán",
+    "clase": "baterista",
+    "instrumento": "Doble bombo",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "Los Patos Rocosos",
+    "imagen": "e_huracan",
+    "bio": "Baterista de Dante. Donde él toca, no queda nada en pie."
+  },
+  "e_vendaval": {
+    "nombre": "Vendaval",
+    "clase": "tecladista",
+    "instrumento": "Sintetizador",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "Los Patos Rocosos",
+    "imagen": "e_vendaval",
+    "bio": "Tecladista de Dante. Sus teclados soplan como el viento antes del surazo."
+  },
+  "j_sibtick": {
+    "nombre": "Sibtick",
+    "clase": "thereminista",
+    "instrumento": "Theremin de hielo",
+    "genero": "metal",
+    "rareza": "mitico",
+    "banda": "Encantado por la Viudita",
+    "imagen": "j_sibtick",
+    "mult": {
+      "hp": 1.4,
+      "atk": 2.2,
+      "def": 0.7,
+      "spd": 1.2
+    },
+    "bio": "Thereminista de Montero. La Viudita lo encantó tomando la apariencia de Nicol, su amada, y lo convirtió en el Surazo Negro, el viento helado que barre los cañaverales. (Provisional)",
+    "habilidades": [
+      "sib_onda",
+      "sib_surazo",
+      "sib_escarcha",
+      "sib_niebla"
+    ],
+    "definitiva": "sib_def"
+  },
+  "j_sibtick_viudita": {
+    "nombre": "Sibtick, Surazo Negro",
+    "clase": "thereminista",
+    "instrumento": "Theremin de hielo",
+    "genero": "metal",
+    "rareza": "mitico",
+    "banda": "Encantado por la Viudita",
+    "imagen": "j_sibtick_viudita",
+    "mult": {
+      "hp": 1.4,
+      "atk": 2.2,
+      "def": 0.7,
+      "spd": 1.2
+    },
+    "bio": "Sibtick despertado por la Viudita: enorme, musculoso y más fuerte cada vez que ella lo potencia.",
+    "habilidades": [
+      "sib_onda",
+      "sib_surazo",
+      "sib_escarcha",
+      "sib_niebla"
+    ],
+    "definitiva": "sib_def",
+    "derivado_de": "j_sibtick",
+    "solo_batalla": true
+  },
+  "x_viudita": {
+    "nombre": "La Viudita",
+    "clase": "vocalista",
+    "instrumento": "—",
+    "genero": "metal",
+    "rareza": "mitico",
+    "banda": "Leyenda",
+    "imagen": "x_viudita",
+    "bio": "Leyenda cruceña: una mujer de luto que aparece de noche. En Montero se queda junto a Sibtick para potenciarlo. No tiene vida.",
+    "solo_batalla": true,
+    "solo_imagen": true
+  },
+  "e_nicol": {
+    "nombre": "Nicol",
+    "clase": "violinista",
+    "instrumento": "Violín",
+    "genero": "metal",
+    "rareza": "legendario",
+    "banda": "Cañaveral Escondido",
+    "imagen": "e_nicol",
+    "bio": "Violinista serena de Montero y la verdadera amada de Sibtick. La Viudita tomó su apariencia para encantarlo."
+  },
+  "e_nara": {
+    "nombre": "Nara",
+    "clase": "vientista",
+    "instrumento": "Flauta",
+    "genero": "metal",
+    "rareza": "legendario",
+    "banda": "Cañaveral Escondido",
+    "imagen": "e_nara",
+    "bio": "Flautista inquieta y amiga inseparable de Nicol. Dice que puede oler el surazo antes de que llegue."
+  },
+  "e_centinela": {
+    "nombre": "Centinela",
+    "clase": "guitarrista",
+    "instrumento": "Guitarra eléctrica",
+    "genero": "metal",
+    "rareza": "comun",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_centinela",
+    "bio": "Guardia de la entrada de Portachuelo. Toca como si cada riff fuera un juramento."
+  },
+  "e_lapacho": {
+    "nombre": "Lapacho",
+    "clase": "tecladista",
+    "instrumento": "Teclado orquestal",
+    "genero": "metal",
+    "rareza": "comun",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_lapacho",
+    "bio": "Tecladista que florece en el escenario como el lapacho en invierno."
+  },
+  "e_estandarte": {
+    "nombre": "Estandarte",
+    "clase": "baterista",
+    "instrumento": "Batería épica",
+    "genero": "metal",
+    "rareza": "comun",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_estandarte",
+    "bio": "Baterista que marca el paso de la Legión. Siempre toca de pie."
+  },
+  "e_aurora": {
+    "nombre": "Aurora",
+    "clase": "corista",
+    "instrumento": "Voz",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_aurora",
+    "bio": "Corista de voz clara como el amanecer sobre la catedral."
+  },
+  "e_yelmo": {
+    "nombre": "Yelmo",
+    "clase": "bajista",
+    "instrumento": "Bajo eléctrico",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_yelmo",
+    "bio": "Bajista que nunca se quita el casco. Dice que así suena más grave."
+  },
+  "e_vitral": {
+    "nombre": "Vitral",
+    "clase": "organista",
+    "instrumento": "Órgano eléctrico",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_vitral",
+    "bio": "Organista que llena el aire de colores, como la luz que entra por los vitrales."
+  },
+  "e_alabarda": {
+    "nombre": "Alabarda",
+    "clase": "cornista",
+    "instrumento": "Corno",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_alabarda",
+    "bio": "Cornista de la Legión. Su corno anuncia cada batalla."
+  },
+  "s_cenit": {
+    "nombre": "Cenit",
+    "clase": "tecladista",
+    "instrumento": "Sintetizador orquestal",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "s_cenit",
+    "mult": {
+      "hp": 1.15,
+      "atk": 1.05
+    },
+    "bio": "Sublíder de la Legión del Chorizo Portachueleño. Sus teclados suben hasta lo más alto del cielo."
+  },
+  "e_ocaso": {
+    "nombre": "Ocaso",
+    "clase": "violinista",
+    "instrumento": "Violín",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_ocaso",
+    "bio": "Violinista de Cenit. Toca solo al caer la tarde."
+  },
+  "e_coraza": {
+    "nombre": "Coraza",
+    "clase": "tamborilero",
+    "instrumento": "Tambor de marcha",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_coraza",
+    "bio": "Tamborilero de Cenit. Su tambor de marcha no se detiene ni para comer chorizo."
+  },
+  "e_gargola": {
+    "nombre": "Gárgola",
+    "clase": "organista",
+    "instrumento": "Órgano eléctrico",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_gargola",
+    "bio": "Organista inmóvil como una estatua... hasta que empieza a tocar."
+  },
+  "e_lanza": {
+    "nombre": "Lanza",
+    "clase": "guitarrista",
+    "instrumento": "Guitarra épica",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_lanza",
+    "bio": "Guitarrista de riffs largos y puntiagudos como una lanza."
+  },
+  "e_himno": {
+    "nombre": "Himno",
+    "clase": "vocalista",
+    "instrumento": "Voz lírica",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_himno",
+    "bio": "Vocalista lírico. Canta cada canción como si fuera la última."
+  },
+  "e_caliz": {
+    "nombre": "Cáliz",
+    "clase": "tecladista",
+    "instrumento": "Clavecín eléctrico",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_caliz",
+    "bio": "Tecladista de clavecín eléctrico. Elegante hasta para pelear."
+  },
+  "e_bastion": {
+    "nombre": "Bastión",
+    "clase": "timbalero",
+    "instrumento": "Timbales orquestales",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_bastion",
+    "bio": "Timbalero que retumba como las murallas de un castillo."
+  },
+  "e_plegaria": {
+    "nombre": "Plegaria",
+    "clase": "corista",
+    "instrumento": "Voz",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_plegaria",
+    "bio": "Corista que canta en voz baja para curar a su banda."
+  },
+  "e_escudero": {
+    "nombre": "Escudero",
+    "clase": "bajista",
+    "instrumento": "Bajo de 6 cuerdas",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_escudero",
+    "bio": "Bajista fiel que protege a los suyos con su bajo de 6 cuerdas."
+  },
+  "e_corona": {
+    "nombre": "Corona",
+    "clase": "cornista",
+    "instrumento": "Corno de guerra",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_corona",
+    "bio": "Cornista de la Legión. Su corno de guerra se escucha hasta el río."
+  },
+  "e_relicario": {
+    "nombre": "Relicario",
+    "clase": "organista",
+    "instrumento": "Órgano eléctrico",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_relicario",
+    "bio": "Organista que guarda partituras antiguas como reliquias."
+  },
+  "s_campanario": {
+    "nombre": "Campanario",
+    "clase": "campanero",
+    "instrumento": "Campanas tubulares",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "s_campanario",
+    "mult": {
+      "hp": 1.15,
+      "atk": 1.05
+    },
+    "bio": "Sublíder de la Legión del Chorizo Portachueleño. Toca las campanas de la catedral y conoce todos los secretos de Santa Cruz."
+  },
+  "e_estela": {
+    "nombre": "Estela",
+    "clase": "tecladista",
+    "instrumento": "Sintetizador",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_estela",
+    "bio": "Tecladista de Campanario. Deja una estela de luz cuando toca."
+  },
+  "e_vigia": {
+    "nombre": "Vigía",
+    "clase": "vientista",
+    "instrumento": "Flauta",
+    "genero": "metal",
+    "rareza": "raro",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_vigia",
+    "bio": "Flautista de Campanario. Vigila la torre de la catedral toda la noche."
+  },
+  "e_cruzada": {
+    "nombre": "Cruzada",
+    "clase": "guitarrista",
+    "instrumento": "Guitarra de 7 cuerdas",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_cruzada",
+    "bio": "Guitarrista veterana de la Legión. Lleva años en esta cruzada musical."
+  },
+  "e_fanfarria": {
+    "nombre": "Fanfarria",
+    "clase": "cornista",
+    "instrumento": "Trompeta",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_fanfarria",
+    "bio": "Cornista de trompeta brillante. Toca fanfarrias hasta para pedir chorizo."
+  },
+  "e_catedral": {
+    "nombre": "Catedral",
+    "clase": "organista",
+    "instrumento": "Órgano eléctrico",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_catedral",
+    "bio": "Organista de sonido enorme. Dicen que su órgano hace temblar la catedral."
+  },
+  "l_juanma": {
+    "nombre": "JuanMa K.",
+    "clase": "otamatonista",
+    "instrumento": "Otamatone",
+    "genero": "metal",
+    "rareza": "legendario",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "l_juanma",
+    "mult": {
+      "hp": 1.3,
+      "atk": 1.2,
+      "def": 1.1
+    },
+    "bio": "Líder de la Legión del Chorizo Portachueleño. Nadie se toma en serio su otamatone... hasta que lo escucha en batalla."
+  },
+  "e_tajibo": {
+    "nombre": "Tajibo",
+    "clase": "tecladista",
+    "instrumento": "Teclado orquestal",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_tajibo",
+    "bio": "Tecladista de JuanMa. Firme como el árbol de tajibo de la plaza."
+  },
+  "e_paladin": {
+    "nombre": "Paladín",
+    "clase": "violinista",
+    "instrumento": "Violín eléctrico",
+    "genero": "metal",
+    "rareza": "epico",
+    "banda": "La Legión del Chorizo Portachueleño",
+    "imagen": "e_paladin",
+    "bio": "Violinista de JuanMa. Defiende a su líder con su violín eléctrico."
+  },
+  "j_raven": {
+    "nombre": "Raven A.",
+    "clase": "violinista",
+    "instrumento": "Violín del cielo",
+    "genero": "metal",
+    "rareza": "mitico",
+    "banda": "Poseída por el Duende",
+    "imagen": "j_raven",
+    "mult": {
+      "hp": 1.4,
+      "atk": 2.2,
+      "def": 0.7,
+      "spd": 1.2
+    },
+    "bio": "Juez de las Puertas del Cielo. Violinista de Portachuelo poseída por el Duende, que le hace creer que decide qué músicos merecen seguir tocando. (Provisional)",
+    "habilidades": [
+      "rav_arco",
+      "rav_juicio",
+      "rav_sentencia",
+      "rav_aureola"
+    ],
+    "definitiva": "rav_def"
+  },
+  "j_raven_duende": {
+    "nombre": "Raven A., Juez de las Puertas del Cielo",
+    "clase": "violinista",
+    "instrumento": "Violín del cielo",
+    "genero": "metal",
+    "rareza": "mitico",
+    "banda": "Poseída por el Duende",
+    "imagen": "j_raven_duende",
+    "mult": {
+      "hp": 1.4,
+      "atk": 2.2,
+      "def": 0.7,
+      "spd": 1.2
+    },
+    "bio": "Raven con el Duende a su lado: juega a las escondidas con los músicos que no le gustan.",
+    "habilidades": [
+      "rav_arco",
+      "rav_juicio",
+      "rav_sentencia",
+      "rav_aureola"
+    ],
+    "definitiva": "rav_def",
+    "derivado_de": "j_raven",
+    "solo_batalla": true
+  },
+  "x_duende": {
+    "nombre": "El Duende",
+    "clase": "otamatonista",
+    "instrumento": "—",
+    "genero": "metal",
+    "rareza": "mitico",
+    "banda": "Leyenda",
+    "imagen": "x_duende",
+    "bio": "Leyenda cruceña: un niño de sombrero grande que esconde a los que se alejan. En Portachuelo esconde a tus compañeros. No tiene vida.",
+    "solo_batalla": true,
+    "solo_imagen": true
+  },
+  "e_hugo": {
+    "nombre": "Hugo K.",
+    "clase": "cornista",
+    "instrumento": "Carnyx",
+    "genero": "metal",
+    "rareza": "legendario",
+    "banda": "Capilla Escondida",
+    "imagen": "e_hugo",
+    "bio": "Músico misterioso de Portachuelo. Su carnyx, un antiguo cuerno de guerra con cabeza de animal, suena como un rugido."
+  },
+  "e_luly": {
+    "nombre": "Luly R.",
+    "clase": "kalimbista",
+    "instrumento": "Kalimba",
+    "genero": "metal",
+    "rareza": "legendario",
+    "banda": "Capilla Escondida",
+    "imagen": "e_luly",
+    "bio": "Kalimbista de dedos rápidos y sonrisa tranquila. Su kalimba suena como gotas sobre metal."
+  }
+}

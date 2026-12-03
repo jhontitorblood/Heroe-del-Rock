@@ -1,0 +1,106 @@
+{
+  "nota": "Misiones reales (inspiradas en la página Misiones y Acción de Cazador de hábitos, adaptadas a Héroe del Rock). Todo el texto es provisional.",
+  "iconos_categoria": {
+    "ejercicio": "mis_ejercicio",
+    "practica": "mis_practica",
+    "casa": "mis_casa",
+    "trabajo": "mis_trabajo"
+  },
+  "colores_categoria": {
+    "ejercicio": "#ff5a4e",
+    "practica": "#ffd23a",
+    "casa": "#3fd98f",
+    "trabajo": "#5ec8ff"
+  },
+  "prioridades": {
+    "alta": {"nombre": "Alta", "orden": 0, "color": "#ff3a5e"},
+    "media": {"nombre": "Media", "orden": 1, "color": "#ffd23a"},
+    "baja": {"nombre": "Baja", "orden": 2, "color": "#b9aecb"}
+  },
+  "diarias": {
+    "fijas": ["d_ejercicio", "d_practica", "d_trabajo"],
+    "al_azar": 3,
+    "banco": [
+      {"id": "d_ejercicio", "nombre": "Ejercicio del día", "desc": "Haz la rutina de entrenamiento o 20 minutos de movimiento.", "categoria": "ejercicio", "xp": 35},
+      {"id": "d_practica", "nombre": "Práctica de instrumento", "desc": "Toca tu instrumento al menos 15 minutos.", "categoria": "practica", "xp": 35},
+      {"id": "d_trabajo", "nombre": "Tarea de trabajo o estudio", "desc": "Termina una tarea importante del trabajo o de tus estudios.", "categoria": "trabajo", "xp": 30},
+      {"id": "d_sentadillas", "nombre": "Calentamiento de escenario", "desc": "20 sentadillas a tu ritmo, controlando la bajada.", "categoria": "ejercicio", "xp": 25},
+      {"id": "d_caminata", "nombre": "Cardio de gira", "desc": "Camina o corre 20 minutos fuera de casa.", "categoria": "ejercicio", "xp": 30},
+      {"id": "d_flexiones", "nombre": "Fuerza de roadie", "desc": "15 flexiones (en el suelo o inclinadas en una mesa).", "categoria": "ejercicio", "xp": 25},
+      {"id": "d_estirar", "nombre": "Estiramientos de backstage", "desc": "5 minutos de movilidad suave de cuello, hombros y espalda.", "categoria": "ejercicio", "xp": 20},
+      {"id": "d_escalas", "nombre": "Escalas y técnica", "desc": "10 minutos de escalas o ejercicios técnicos con calma.", "categoria": "practica", "xp": 25},
+      {"id": "d_riff", "nombre": "Aprende un riff nuevo", "desc": "Saca de oído o con tablatura un riff que te guste.", "categoria": "practica", "xp": 30},
+      {"id": "d_cancion", "nombre": "Toca una canción completa", "desc": "De principio a fin, sin detenerte en los errores.", "categoria": "practica", "xp": 30},
+      {"id": "d_metronomo", "nombre": "Ritmo con metrónomo", "desc": "10 minutos tocando a tempo con metrónomo.", "categoria": "practica", "xp": 25},
+      {"id": "d_cuarto", "nombre": "Ordena tu sala de ensayo", "desc": "Ordena tu cuarto o tu espacio de práctica.", "categoria": "casa", "xp": 25},
+      {"id": "d_platos", "nombre": "Lava los platos", "desc": "Deja la cocina lista para el siguiente show.", "categoria": "casa", "xp": 20},
+      {"id": "d_basura", "nombre": "Saca la basura", "desc": "Saca la basura y separa lo que se puede reciclar.", "categoria": "casa", "xp": 15},
+      {"id": "d_limpieza", "nombre": "Limpieza relámpago", "desc": "15 minutos de limpieza rápida en casa.", "categoria": "casa", "xp": 25},
+      {"id": "d_ropa", "nombre": "Ropa de gira", "desc": "Lava, tiende o guarda tu ropa.", "categoria": "casa", "xp": 20},
+      {"id": "d_lectura", "nombre": "Lectura", "desc": "Lee 10 páginas o estudia 20 minutos.", "categoria": "trabajo", "xp": 25},
+      {"id": "d_plan", "nombre": "Planifica tu día", "desc": "Anota las 3 cosas más importantes de hoy.", "categoria": "trabajo", "xp": 15},
+      {"id": "d_bandeja", "nombre": "Bandeja limpia", "desc": "Responde o archiva tus mensajes y pendientes.", "categoria": "trabajo", "xp": 20},
+      {"id": "d_aprende", "nombre": "Aprende algo nuevo", "desc": "Un video, artículo o curso corto de algo que te sirva.", "categoria": "trabajo", "xp": 25}
+    ]
+  },
+  "propias": {
+    "xp": 30,
+    "max_pasos": 8
+  },
+  "recurrentes": [
+    {"id": "agua", "nombre": "Bebe un vaso de agua", "desc": "Pausa de hidratación, sin forzar cantidades.", "icono": "mis_agua", "xp": 5, "horas": 2},
+    {"id": "pausa", "nombre": "Pausa activa", "desc": "Levántate, camina un poco y estira suavemente.", "icono": "mis_pausa", "xp": 5, "horas": 3}
+  ],
+  "horas_recurrentes": [1, 2, 3, 4, 5, 6],
+  "retos_semanales": {
+    "cantidad": 3,
+    "banco": [
+      {"id": "misiones", "nombre": "Completa {n} misiones", "dato": "misiones", "metas": [12, 15, 18], "premio": {"xp": 120, "pua": 1}},
+      {"id": "entrenos", "nombre": "Termina {n} entrenamientos", "dato": "entrenos", "metas": [2, 3], "premio": {"xp": 100, "energia": 10}},
+      {"id": "enfoque", "nombre": "Haz {n} sesiones de enfoque", "dato": "enfoque", "metas": [4, 6, 8], "premio": {"xp": 130, "pua": 1}},
+      {"id": "dias", "nombre": "Sé activo {n} días", "dato": "dias", "metas": [4, 5, 6], "premio": {"xp": 110, "energia": 10}},
+      {"id": "agua", "nombre": "Bebe agua {n} veces", "dato": "agua", "metas": [12, 16], "premio": {"xp": 80, "energia": 5}},
+      {"id": "practica", "nombre": "Practica tu instrumento {n} veces", "dato": "practica", "metas": [3, 5], "premio": {"xp": 120, "pua": 1}},
+      {"id": "casa", "nombre": "Completa {n} tareas de casa", "dato": "casa", "metas": [4, 6], "premio": {"xp": 100, "energia": 10}}
+    ]
+  },
+  "enfoque": {
+    "minutos": [15, 25, 45, 60],
+    "descanso": [5, 10, 15],
+    "xp_por_minuto": 0.8,
+    "xp_tope_diario": 120,
+    "minimo_para_tarea": 15,
+    "tipos": [
+      {"id": "practica", "nombre": "Práctica de instrumento"},
+      {"id": "trabajo", "nombre": "Trabajo o estudio"},
+      {"id": "libre", "nombre": "Libre"}
+    ]
+  },
+  "entrenamiento": {
+    "xp": 40,
+    "aviso": "Si sientes dolor, mareo o falta de aire inusual, detente. No entrenes a través del dolor. Las rutinas incluyen opciones sin equipo.",
+    "rutinas": {
+      "A": {
+        "nombre": "Base · cuerpo completo",
+        "ejercicios": [
+          {"id": "sentadilla", "nombre": "Sentadilla a silla o libre", "reps": 8, "unidad": "reps", "series": 2, "desc": "Rango cómodo y controla la bajada."},
+          {"id": "flexion", "nombre": "Flexión inclinada", "reps": 6, "unidad": "reps", "series": 2, "desc": "Manos en pared o mesa firme."},
+          {"id": "remo", "nombre": "Remo con mochila", "reps": 8, "unidad": "por lado", "series": 2, "desc": "Apoya una mano; espalda neutra."},
+          {"id": "puente", "nombre": "Puente de glúteos", "reps": 10, "unidad": "reps", "series": 2, "desc": "Sin arquear de más la espalda."},
+          {"id": "deadbug", "nombre": "Dead bug", "reps": 6, "unidad": "por lado", "series": 2, "desc": "Lento, con la espalda baja controlada."}
+        ]
+      },
+      "B": {
+        "nombre": "Equilibrio · cuerpo completo",
+        "ejercicios": [
+          {"id": "zancada", "nombre": "Zancada atrás asistida", "reps": 6, "unidad": "por lado", "series": 2, "desc": "Sujétate de una silla; opción: sentadilla a silla."},
+          {"id": "press_pecho", "nombre": "Press de pecho en suelo", "reps": 8, "unidad": "reps", "series": 2, "desc": "Carga ligera o flexión inclinada."},
+          {"id": "bisagra", "nombre": "Bisagra de cadera", "reps": 8, "unidad": "reps", "series": 2, "desc": "Peso muerto rumano ligero o sin peso."},
+          {"id": "press_hombro", "nombre": "Press de hombros", "reps": 8, "unidad": "reps", "series": 2, "desc": "Sin peso o con botellas de agua."},
+          {"id": "birddog", "nombre": "Bird dog", "reps": 6, "unidad": "por lado", "series": 2, "desc": "Extiende brazo y pierna opuestos."},
+          {"id": "marcha", "nombre": "Marcha en el sitio", "reps": 30, "unidad": "segundos", "series": 2, "desc": "Ritmo cómodo, sin saltos."}
+        ]
+      }
+    }
+  }
+}
