@@ -2132,8 +2132,8 @@
             ],
             "fondo": "esc_portachuelo_cielo",
             "pos": [
-              1068,
-              596
+              -119,
+              277
             ],
             "corto": "Secreto",
             "requiere": {
