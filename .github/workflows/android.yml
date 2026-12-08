@@ -1,0 +1,81 @@
+name: Compilar APK
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.6.1"
+
+jobs:
+  imagenes:
+    name: Imágenes derivadas (espectrales y de ataque)
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Corregir nombres con extensión repetida (archivo.png.png → archivo.png)
+        run: find assets -type f \( -name "*.png.png" -o -name "*.mp3.mp3" -o -name "*.ogg.ogg" \) -exec sh -c 'mv -f "$1" "${1%.*}"' _ {} \;
+
+      - name: Generar desde el arte subido
+        run: |
+          pip3 install --quiet pillow
+          python3 tools/generar_placeholders.py
+
+      - name: Guardar imágenes de personajes
+        uses: actions/upload-artifact@v4
+        with:
+          name: personajes-generados
+          path: assets/personajes/*.png
+          retention-days: 1
+
+  apk:
+    name: APK Android (debug)
+    needs: imagenes
+    runs-on: ubuntu-22.04
+    container:
+      image: barichello/godot-ci:4.6.1
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Preparar Godot (plantillas y ajustes de Android)
+        run: |
+          mkdir -v -p ~/.local/share/godot/export_templates/ ~/.config/
+          cp -r /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/ || true
+          cp -r /root/.config/godot ~/.config/ || true
+          ls ~/.config/godot || true
+
+      - name: Corregir nombres con extensión repetida (archivo.png.png → archivo.png)
+        run: find assets -type f \( -name "*.png.png" -o -name "*.mp3.mp3" -o -name "*.ogg.ogg" \) -exec sh -c 'mv -f "$1" "${1%.*}"' _ {} \;
+
+      - name: Usar las imágenes generadas
+        uses: actions/download-artifact@v4
+        with:
+          name: personajes-generados
+          path: assets/personajes
+
+      - name: Importar recursos
+        run: godot --headless --verbose --import || godot --headless --editor --quit || true
+
+      - name: Prueba automática (recorre pantallas y juega Cotoca)
+        run: |
+          godot --headless res://tests/prueba_pantallas.tscn 2>&1 | tee prueba.log
+          if grep -q "FALLO\|SCRIPT ERROR" prueba.log; then echo "La prueba encontró errores"; exit 1; fi
+          grep -q "FIN DE LA PRUEBA" prueba.log
+
+      - name: Exportar APK
+        run: |
+          mkdir -v -p build
+          godot --headless --verbose --export-debug "Android" build/heroe-del-rock.apk
+          ls -la build
+
+      - name: Subir APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: heroe-del-rock-apk
+          path: build/heroe-del-rock.apk
+          if-no-files-found: error

@@ -1,0 +1,538 @@
+{
+  "guitarrista": {
+    "nombre": "Guitarrista",
+    "funcion": "Daño",
+    "color": "#e8553a",
+    "base": {
+      "hp": 110,
+      "atk": 20,
+      "def": 8,
+      "spd": 12
+    },
+    "habilidades": [
+      "g_riff",
+      "g_power",
+      "g_tremolo",
+      "g_solo"
+    ],
+    "definitiva": "g_def",
+    "instrumento": "Guitarra eléctrica",
+    "oficial": true,
+    "familia": "cordofono"
+  },
+  "bajista": {
+    "nombre": "Bajista",
+    "funcion": "Protección",
+    "color": "#3a7be8",
+    "base": {
+      "hp": 150,
+      "atk": 13,
+      "def": 14,
+      "spd": 8
+    },
+    "habilidades": [
+      "b_golpe",
+      "b_muralla",
+      "b_linea",
+      "b_retumbe"
+    ],
+    "definitiva": "b_def",
+    "instrumento": "Bajo eléctrico",
+    "oficial": true,
+    "familia": "cordofono"
+  },
+  "baterista": {
+    "nombre": "Baterista",
+    "funcion": "Aturdimiento y control",
+    "color": "#e8b23a",
+    "base": {
+      "hp": 120,
+      "atk": 16,
+      "def": 10,
+      "spd": 11
+    },
+    "habilidades": [
+      "d_golpe",
+      "d_redoble",
+      "d_platillos",
+      "d_bombo"
+    ],
+    "definitiva": "d_def",
+    "instrumento": "Batería",
+    "oficial": true,
+    "familia": "membranofono"
+  },
+  "vocalista": {
+    "nombre": "Vocalista",
+    "funcion": "Curación",
+    "color": "#3ae889",
+    "base": {
+      "hp": 100,
+      "atk": 13,
+      "def": 8,
+      "spd": 10
+    },
+    "habilidades": [
+      "v_grito",
+      "v_coro",
+      "v_balada",
+      "v_himno"
+    ],
+    "definitiva": "v_def",
+    "instrumento": "Voz (micrófono)",
+    "oficial": true,
+    "familia": "aerofono"
+  },
+  "tecladista": {
+    "nombre": "Tecladista",
+    "funcion": "Debilitación",
+    "color": "#b03ae8",
+    "base": {
+      "hp": 100,
+      "atk": 15,
+      "def": 8,
+      "spd": 11
+    },
+    "habilidades": [
+      "t_nota",
+      "t_disonancia",
+      "t_arpegio",
+      "t_acido"
+    ],
+    "definitiva": "t_def",
+    "instrumento": "Teclado / sintetizador",
+    "oficial": true,
+    "familia": "electrofono"
+  },
+  "charanguista": {
+    "nombre": "Charanguista",
+    "funcion": "Daño y mejoras",
+    "color": "#e83a9c",
+    "base": {
+      "hp": 110,
+      "atk": 17,
+      "def": 9,
+      "spd": 13
+    },
+    "habilidades": [
+      "c_rasgueo",
+      "c_taquirari",
+      "c_punteo",
+      "c_cueca"
+    ],
+    "definitiva": "c_def",
+    "instrumento": "Charango",
+    "oficial": false,
+    "nota": "Clase de la familia cordofono con habilidades propias (variante natural del Guitarrista)",
+    "familia": "cordofono"
+  },
+  "corista": {
+    "nombre": "Corista",
+    "funcion": "Curación",
+    "color": "#3ae889",
+    "base": {
+      "hp": 100,
+      "atk": 13,
+      "def": 8,
+      "spd": 10
+    },
+    "habilidades": [
+      "k_voz",
+      "v_coro",
+      "v_balada",
+      "v_himno"
+    ],
+    "definitiva": "v_def",
+    "instrumento": "Voz (coros)",
+    "oficial": false,
+    "nota": "Clase de la familia aerofono; variante de Vocalista con ataque propio (Voz Aguda)",
+    "familia": "aerofono",
+    "variante_de": "vocalista"
+  },
+  "vientista": {
+    "nombre": "Flautista",
+    "funcion": "Daño en área y continuo",
+    "color": "#8be83a",
+    "base": {
+      "hp": 100,
+      "atk": 16,
+      "def": 8,
+      "spd": 12
+    },
+    "habilidades": [
+      "w_soplo",
+      "w_sikus",
+      "w_quena",
+      "w_erke"
+    ],
+    "definitiva": "w_def",
+    "instrumento": "Flauta / quena",
+    "oficial": true,
+    "familia": "aerofono"
+  },
+  "violinista": {
+    "nombre": "Violinista",
+    "funcion": "Apoyo: mejoras y resurrección",
+    "color": "#d8a24a",
+    "instrumento": "Violín",
+    "base": {
+      "hp": 105,
+      "atk": 14,
+      "def": 9,
+      "spd": 12
+    },
+    "habilidades": [
+      "vi_arco",
+      "vi_vibrato",
+      "vi_requiem",
+      "vi_pizzicato"
+    ],
+    "definitiva": "vi_def",
+    "oficial": true,
+    "familia": "cordofono"
+  },
+  "tamborilero": {
+    "nombre": "Tamborilero",
+    "funcion": "Aturdimiento y control",
+    "color": "#e8b23a",
+    "base": {
+      "hp": 120,
+      "atk": 16,
+      "def": 10,
+      "spd": 11
+    },
+    "habilidades": [
+      "tb_repique",
+      "d_redoble",
+      "d_platillos",
+      "d_bombo"
+    ],
+    "definitiva": "d_def",
+    "instrumento": "Tambor",
+    "oficial": false,
+    "familia": "membranofono",
+    "nota": "Clase de la familia membranofono; variante de Baterista con ataque propio (Repique de Tamborita)",
+    "variante_de": "baterista"
+  },
+  "laudista": {
+    "nombre": "Laudista",
+    "funcion": "Daño y mejoras",
+    "color": "#e83a9c",
+    "base": {
+      "hp": 110,
+      "atk": 17,
+      "def": 9,
+      "spd": 13
+    },
+    "habilidades": [
+      "la_punteo",
+      "c_taquirari",
+      "c_punteo",
+      "c_cueca"
+    ],
+    "definitiva": "c_def",
+    "instrumento": "Laúd",
+    "oficial": false,
+    "nota": "Clase de la familia cordofono; variante de Charanguista con ataque propio (Punteo de Laúd)",
+    "familia": "cordofono",
+    "variante_de": "charanguista"
+  },
+  "clarinetista": {
+    "nombre": "Clarinetista",
+    "funcion": "Daño en área y continuo",
+    "color": "#8be83a",
+    "base": {
+      "hp": 100,
+      "atk": 16,
+      "def": 8,
+      "spd": 12
+    },
+    "habilidades": [
+      "cl_sostenida",
+      "w_sikus",
+      "w_quena",
+      "w_erke"
+    ],
+    "definitiva": "w_def",
+    "instrumento": "Clarinete",
+    "oficial": false,
+    "familia": "aerofono",
+    "nota": "Clase de la familia aerofono; variante de Flautista con ataque propio (Nota Sostenida)",
+    "variante_de": "vientista"
+  },
+  "marimbista": {
+    "nombre": "Marimbista",
+    "funcion": "Resonancia: protección y control",
+    "color": "#c05cff",
+    "base": {
+      "hp": 150,
+      "atk": 13,
+      "def": 14,
+      "spd": 8
+    },
+    "habilidades": [
+      "ma_tablas",
+      "ma_resonancia",
+      "ma_eco",
+      "ma_vibracion"
+    ],
+    "definitiva": "ma_def",
+    "instrumento": "Marimba",
+    "oficial": false,
+    "familia": "idiofono",
+    "nota": "Clase base de la familia De cuerpo (idiófonos), con habilidades propias"
+  },
+  "orador": {
+    "nombre": "Orador",
+    "funcion": "Curación",
+    "color": "#3ae889",
+    "base": {
+      "hp": 100,
+      "atk": 13,
+      "def": 8,
+      "spd": 10
+    },
+    "habilidades": [
+      "or_palabra",
+      "v_coro",
+      "v_balada",
+      "v_himno"
+    ],
+    "definitiva": "v_def",
+    "instrumento": "Voz",
+    "oficial": false,
+    "familia": "aerofono",
+    "nota": "Clase de la familia aerofono; variante de Vocalista con ataque propio (Palabra Firme)",
+    "variante_de": "vocalista"
+  },
+  "maraquero": {
+    "nombre": "Maraquero",
+    "funcion": "Resonancia: protección y control",
+    "color": "#c05cff",
+    "base": {
+      "hp": 120,
+      "atk": 16,
+      "def": 10,
+      "spd": 11
+    },
+    "habilidades": [
+      "mq_semillas",
+      "ma_resonancia",
+      "ma_eco",
+      "ma_vibracion"
+    ],
+    "definitiva": "ma_def",
+    "instrumento": "Maracas",
+    "oficial": false,
+    "familia": "idiofono",
+    "nota": "Clase de la familia De cuerpo; variante de Marimbista con ataque propio (Lluvia de Semillas)",
+    "variante_de": "marimbista"
+  },
+  "timbalero": {
+    "nombre": "Timbalero",
+    "funcion": "Aturdimiento y control",
+    "color": "#e8b23a",
+    "base": {
+      "hp": 120,
+      "atk": 16,
+      "def": 10,
+      "spd": 11
+    },
+    "habilidades": [
+      "ti_doble",
+      "d_redoble",
+      "d_platillos",
+      "d_bombo"
+    ],
+    "definitiva": "d_def",
+    "instrumento": "Timbales",
+    "oficial": false,
+    "familia": "membranofono",
+    "nota": "Clase de la familia membranofono; variante de Baterista con ataque propio (Doble Timbal)",
+    "variante_de": "baterista"
+  },
+  "thereminista": {
+    "nombre": "Thereminista",
+    "funcion": "Debilitación",
+    "color": "#b03ae8",
+    "base": {
+      "hp": 100,
+      "atk": 15,
+      "def": 8,
+      "spd": 11
+    },
+    "habilidades": [
+      "th_onda",
+      "t_disonancia",
+      "t_arpegio",
+      "t_acido"
+    ],
+    "definitiva": "t_def",
+    "instrumento": "Theremin",
+    "oficial": false,
+    "familia": "electrofono",
+    "nota": "Clase de la familia electrofono; variante de Tecladista con ataque propio (Onda en el Aire)",
+    "variante_de": "tecladista"
+  },
+  "platillero": {
+    "nombre": "Platillero",
+    "funcion": "Resonancia: protección y control",
+    "color": "#c05cff",
+    "base": {
+      "hp": 150,
+      "atk": 13,
+      "def": 14,
+      "spd": 8
+    },
+    "habilidades": [
+      "pl_choque",
+      "ma_resonancia",
+      "ma_eco",
+      "ma_vibracion"
+    ],
+    "definitiva": "ma_def",
+    "instrumento": "Platillos",
+    "oficial": false,
+    "familia": "idiofono",
+    "nota": "Clase de la familia idiofono; variante de Marimbista con ataque propio (Choque de Platillos)",
+    "variante_de": "marimbista"
+  },
+  "vibraslapista": {
+    "nombre": "Vibraslapista",
+    "funcion": "Resonancia: protección y control",
+    "color": "#c05cff",
+    "base": {
+      "hp": 150,
+      "atk": 13,
+      "def": 14,
+      "spd": 8
+    },
+    "habilidades": [
+      "vs_traqueteo",
+      "ma_resonancia",
+      "ma_eco",
+      "ma_vibracion"
+    ],
+    "definitiva": "ma_def",
+    "instrumento": "Vibraslap",
+    "oficial": false,
+    "familia": "idiofono",
+    "nota": "Clase de la familia idiofono; variante de Marimbista con ataque propio (Traqueteo)",
+    "variante_de": "marimbista"
+  },
+  "organista": {
+    "nombre": "Organista",
+    "funcion": "Debilitación",
+    "color": "#b03ae8",
+    "base": {
+      "hp": 100,
+      "atk": 15,
+      "def": 8,
+      "spd": 11
+    },
+    "habilidades": [
+      "or_acorde",
+      "t_disonancia",
+      "t_arpegio",
+      "t_acido"
+    ],
+    "definitiva": "t_def",
+    "instrumento": "Órgano eléctrico",
+    "oficial": false,
+    "familia": "electrofono",
+    "nota": "Clase de la familia electrofono; variante de Tecladista con ataque propio (Acorde de Órgano)",
+    "variante_de": "tecladista"
+  },
+  "otamatonista": {
+    "nombre": "Otamatonista",
+    "funcion": "Debilitación",
+    "color": "#b03ae8",
+    "base": {
+      "hp": 100,
+      "atk": 15,
+      "def": 8,
+      "spd": 11
+    },
+    "habilidades": [
+      "ot_quejido",
+      "t_disonancia",
+      "t_arpegio",
+      "t_acido"
+    ],
+    "definitiva": "t_def",
+    "instrumento": "Otamatone",
+    "oficial": false,
+    "familia": "electrofono",
+    "nota": "Clase de la familia electrofono; variante de Tecladista con ataque propio (Quejido de Otamatone)",
+    "variante_de": "tecladista"
+  },
+  "cornista": {
+    "nombre": "Cornista",
+    "funcion": "Daño en área y continuo",
+    "color": "#8be83a",
+    "base": {
+      "hp": 100,
+      "atk": 16,
+      "def": 8,
+      "spd": 12
+    },
+    "habilidades": [
+      "co_toque",
+      "w_sikus",
+      "w_quena",
+      "w_erke"
+    ],
+    "definitiva": "w_def",
+    "instrumento": "Corno",
+    "oficial": false,
+    "familia": "aerofono",
+    "nota": "Clase de la familia aerofono; variante de Flautista con ataque propio (Toque de Corno)",
+    "variante_de": "vientista"
+  },
+  "campanero": {
+    "nombre": "Campanero",
+    "funcion": "Resonancia: protección y control",
+    "color": "#c05cff",
+    "base": {
+      "hp": 150,
+      "atk": 13,
+      "def": 14,
+      "spd": 8
+    },
+    "habilidades": [
+      "ca_campanazo",
+      "ma_resonancia",
+      "ma_eco",
+      "ma_vibracion"
+    ],
+    "definitiva": "ma_def",
+    "instrumento": "Campanas tubulares",
+    "oficial": false,
+    "familia": "idiofono",
+    "nota": "Clase de la familia idiofono; variante de Marimbista con ataque propio (Campanazo)",
+    "variante_de": "marimbista"
+  },
+  "kalimbista": {
+    "nombre": "Kalimbista",
+    "funcion": "Resonancia: protección y control",
+    "color": "#c05cff",
+    "base": {
+      "hp": 150,
+      "atk": 13,
+      "def": 14,
+      "spd": 8
+    },
+    "habilidades": [
+      "ka_punteo",
+      "ma_resonancia",
+      "ma_eco",
+      "ma_vibracion"
+    ],
+    "definitiva": "ma_def",
+    "instrumento": "Kalimba",
+    "oficial": false,
+    "familia": "idiofono",
+    "nota": "Clase de la familia idiofono; variante de Marimbista con ataque propio (Punteo de Kalimba)",
+    "variante_de": "marimbista"
+  }
+}
