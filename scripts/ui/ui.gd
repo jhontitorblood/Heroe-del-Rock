@@ -370,6 +370,7 @@ static func dialogo(padre: Control, lineas: Array, al_terminar: Callable) -> voi
 		if not claves.has(c) and _tex_de_clave(c) != null:
 			claves.append(c)
 	var en_grupo := claves.size() <= 2
+	var vp := capa.get_viewport_rect().size
 	var rects := {}
 	var rect_unico: TextureRect = null
 	for i in claves.size():
@@ -378,18 +379,12 @@ static func dialogo(padre: Control, lineas: Array, al_terminar: Callable) -> voi
 			continue
 		var r := _nuevo_retrato()
 		if en_grupo:
-			# Primero a la derecha, segundo a la izquierda
-			if i == 0:
-				r.anchor_left = 0.66
-				r.anchor_right = 0.98
-			else:
-				r.anchor_left = 0.36
-				r.anchor_right = 0.68
-			r.texture = _tex_de_clave(claves[i])
+			# Primero a la derecha, segundo a la izquierda, juntos
+			var tex := _tex_de_clave(claves[i])
+			r.texture = tex
+			_colocar_retrato(r, tex, 0.82 if i == 0 else 0.52, vp)
 			r.visible = true
 		else:
-			r.anchor_left = 0.52
-			r.anchor_right = 0.98
 			rect_unico = r
 		rects[claves[i]] = r
 		capa.add_child(r)
@@ -420,7 +415,9 @@ static func dialogo(padre: Control, lineas: Array, al_terminar: Callable) -> voi
 					var r: TextureRect = rects[c]
 					r.modulate = Color.WHITE if c == clave else Color(0.45, 0.45, 0.5, 1)
 			else:
-				rect_unico.texture = _tex_de_clave(clave)
+				var tex_u := _tex_de_clave(clave)
+				rect_unico.texture = tex_u
+				_colocar_retrato(rect_unico, tex_u, 0.82, vp)
 				rect_unico.modulate = Color.WHITE
 			# "???" es la sombra negra de Ale antes de revelarse
 			rects[clave].modulate = Color.BLACK if nombre == "???" else Color.WHITE
@@ -438,12 +435,29 @@ static func dialogo(padre: Control, lineas: Array, al_terminar: Callable) -> voi
 static func _nuevo_retrato() -> TextureRect:
 	var r := TextureRect.new()
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	r.anchor_top = 0.02
-	r.anchor_bottom = 0.64
+	r.stretch_mode = TextureRect.STRETCH_SCALE
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	r.visible = false
 	return r
+
+
+## Coloca el retrato con su base justo sobre el borde superior del cuadro de texto,
+## centrado en la fracción `centro` del ancho de pantalla, sin deformarlo.
+static func _colocar_retrato(r: TextureRect, tex: Texture2D, centro: float, vp: Vector2) -> void:
+	if tex == null:
+		r.visible = false
+		return
+	var aspecto := float(tex.get_width()) / float(tex.get_height())
+	var alto := minf(vp.y * 0.6, vp.x * 0.36 / aspecto)
+	var ancho := alto * aspecto
+	r.anchor_left = centro
+	r.anchor_right = centro
+	r.anchor_top = 0.62
+	r.anchor_bottom = 0.62
+	r.offset_left = -ancho * 0.5
+	r.offset_right = ancho * 0.5
+	r.offset_top = -alto
+	r.offset_bottom = 0.0
 
 
 ## Ale aparece como "???" y luego como Ale: ambos nombres comparten la misma imagen.
