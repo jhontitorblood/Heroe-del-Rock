@@ -453,7 +453,8 @@ static func _clave(nombre: String) -> String:
 
 static func _tex_de_clave(clave: String) -> Texture2D:
 	if clave == "Ale":
-		return _medio_cuerpo(Datos.sprite("ale", false))
+		# La imagen de Ale ya está volteada en el archivo (mira a la izquierda)
+		return _medio_cuerpo(Datos.sprite("ale", false), false)
 	if clave == "" or clave == "Narrador" or clave == "Dato del mapa":
 		return null
 	for p in Datos.personajes.values():
@@ -466,7 +467,7 @@ static var _cache_retratos: Dictionary = {}
 
 
 ## Medio cuerpo (mitad superior del dibujo, volteado hacia el cuadro de texto) o null si no hay imagen.
-static func _medio_cuerpo(tex: Texture2D) -> Texture2D:
+static func _medio_cuerpo(tex: Texture2D, volteo := true) -> Texture2D:
 	if tex == null:
 		return null
 	if _cache_retratos.has(tex):
@@ -480,7 +481,8 @@ static func _medio_cuerpo(tex: Texture2D) -> Texture2D:
 		if r.size.x > 0 and r.size.y > 0:
 			# Mitad superior del dibujo, volteada para que mire hacia el cuadro de texto
 			var medio := img.get_region(Rect2i(r.position, Vector2i(r.size.x, int(r.size.y * 0.55))))
-			medio.flip_x()
+			if volteo:
+				medio.flip_x()
 			res = ImageTexture.create_from_image(medio)
 	_cache_retratos[tex] = res
 	return res
