@@ -107,7 +107,7 @@ func _panel_info() -> void:
 	v.add_child(UI.etiqueta("Territorios liberados: %d de %d" % [liberados, con_mapa.size()], 20, UI.TEXTO))
 	v.add_child(UI.barra(liberados, con_mapa.size(), Color("#ffd23a"), 10))
 	v.add_child(UI.etiqueta("Objetivo: " + _objetivo(), 20, UI.ESPECTRAL, true))
-	var historia := "Algo está silenciando a las bandas de las provincias. Silvano Roca te pidió empezar por Cotoca."
+	var historia := "Algo está silenciando a las bandas de las provincias. Ale te pidió empezar por Cotoca."
 	if Estado.nodo_vencido("c8"):
 		historia = "Cotoca vuelve a sonar. Los demás territorios se abrirán en las próximas versiones."
 	v.add_child(UI.etiqueta(historia, 18, UI.TENUE, true))

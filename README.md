@@ -60,4 +60,4 @@ godot --headless --path . res://tests/prueba_balance.tscn
 
 ## Diseño
 
-El documento maestro de diseño vive fuera del repositorio. Los diálogos de esta beta (Silvano Roca, Aruma, el Jichi) son provisionales.
+El documento maestro de diseño vive fuera del repositorio. Los diálogos de esta beta (Ale, Aruma, el Jichi) son provisionales.

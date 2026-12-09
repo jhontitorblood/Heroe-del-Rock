@@ -14,7 +14,7 @@ func _ready() -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	m.add_child(v)
-	v.add_child(UI.encabezado("Archivo · Legión espectral (%d)" % Estado.d["seguidores"].size(), volver_centro))
+	v.add_child(UI.encabezado("Archivo · Personajes despertados (%d)" % Estado.d["seguidores"].size(), volver_centro))
 	var sc := ScrollContainer.new()
 	scroll = sc
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -36,7 +36,7 @@ func _ready() -> void:
 		cuerpo.add_child(UI.etiqueta("Tu legión está vacía. Vence enemigos y despiértalos.", 20, UI.TENUE))
 	for s in Estado.d["seguidores"]:
 		g.add_child(_ficha(s["base_id"], true, int(s["nivel"])))
-	cuerpo.add_child(UI.etiqueta("Bestiario · enemigos encontrados", 26, UI.ORO))
+	cuerpo.add_child(UI.etiqueta("Enemigos espectrales", 26, UI.ORO))
 	var g2 := _grilla(columnas)
 	cuerpo.add_child(g2)
 	for id in Estado.d["encontrados"]:

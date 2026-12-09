@@ -387,12 +387,12 @@
                 "El que despertó al Jichi era un despertador como tú... pero su música obligaba, en vez de liberar."
               ],
               [
-                "Silvano Roca",
+                "Ale",
                 "Lo lograste. Cotoca vuelve a sonar como antes."
               ],
               [
-                "Silvano Roca",
-                "Pero esto no termina aquí: Los Jaguares del Metal de Warnes te esperan."
+                "Ale",
+                "Pero esto no termina aquí: Los Horneados del Metal de Warnes te esperan."
               ]
             ],
             "segunda_fase": {
@@ -471,7 +471,7 @@
       {
         "id": "warnes",
         "nombre": "Warnes",
-        "banda": "Los Jaguares del Metal",
+        "banda": "Los Horneados del Metal de Warnes",
         "estilo": "Heavy metal",
         "disponible": true,
         "requiere_nodo": "c8",
@@ -481,7 +481,7 @@
           340
         ],
         "mapa": "mapa_warnes",
-        "lider": "Kairón",
+        "lider": "Luis P.",
         "jefe": "Eliud",
         "jefe_nodo": "w8",
         "comunes": [
@@ -522,21 +522,21 @@
             "dialogo_antes": [
               [
                 "Garra",
-                "¿Tú eres el que liberó Cotoca? Aquí no tocamos música de pueblo."
+                "¿Así que tú despertaste a Cotoca? Aquí en Warnes el ritmo se cuida con los dientes."
               ],
               [
                 "Remache",
-                "En Warnes el ritmo se lleva a doble bombo. A ver si aguantas."
+                "Desde que llegó el hombre del poncho gris, nuestro ensayo ya no es nuestro. Tampoco lo será para ti."
               ]
             ],
             "dialogo_despues": [
               [
                 "Garra",
-                "Ese sonido tuyo... no obliga a nadie. Hace mucho que no escuchaba algo así."
+                "Ese sonido tuyo no obliga a nadie. Hacía meses que no escuchaba algo así en Warnes."
               ],
               [
                 "Remache",
-                "Kairón cambió. Desde que Eliud volvió del monte, todos tocamos como si algo nos mandara."
+                "Luis P. cambió después de que Eliud volvió del monte. Ahora todos tocamos como si alguien nos marcara el compás."
               ]
             ],
             "oscurecer_fondo": 0.12,
@@ -568,7 +568,7 @@
             "dialogo_antes": [
               [
                 "Voltaje",
-                "Mi sintetizador se come la energía de toda la feria. ¡Y ahora la tuya!"
+                "Mi sintetizador se alimenta de toda la feria. Y hoy se alimenta de ti."
               ],
               [
                 "Ónix",
@@ -576,17 +576,17 @@
               ],
               [
                 "Voltaje",
-                "Ónix no habla. Su bajo habla por él."
+                "Ónix no habla. Su bajo dice lo que él no puede decir."
               ]
             ],
             "dialogo_despues": [
               [
                 "Voltaje",
-                "Se cortó la corriente... o se cortó lo que me tenía enchufado a la pelea."
+                "Se cortó la corriente... o se cortó lo que me tenía conectado a la voz de ese hombre."
               ],
               [
                 "Ónix",
-                "Sigue. La banda te espera en el galpón."
+                "Sigue. Ámbar te espera adelante, en la plaza. Ella no pelea como los demás."
               ]
             ],
             "oscurecer_fondo": 0.12,
@@ -615,17 +615,17 @@
             "dialogo_antes": [
               [
                 "Rugido",
-                "¡GRRRAAH! En esta plaza se canta con el pecho, no con la garganta."
+                "¡GRRRAAH! En la plaza de Warnes se canta con el pecho, no con la garganta."
               ],
               [
                 "Chispa",
-                "Y si no aguantas el rugido, mis cables terminan el trabajo."
+                "Y si el rugido no te tumba, mis cables terminan el trabajo."
               ]
             ],
             "dialogo_despues": [
               [
                 "Rugido",
-                "Aprendí a cantar escuchando al Guajojó en el monte. Ahora su canto sale del vibraslap de Eliud... y me da miedo."
+                "Aprendí a cantar escuchando al Guajojó en el monte. Ahora ese canto sale del vibraslap de Eliud, y me da miedo."
               ],
               [
                 "Chispa",
@@ -660,7 +660,7 @@
             "dialogo_antes": [
               [
                 "Ámbar",
-                "Un despertador... Kairón dijo que vendrías. Mis teclados ya están afinados para apagarte."
+                "Un despertador... Luis P. me pidió que te esperara. Mis teclados ya están afinados para apagarte."
               ],
               [
                 "Trueno",
@@ -674,11 +674,15 @@
             "dialogo_despues": [
               [
                 "Ámbar",
-                "Mis manos vuelven a ser mías... Desde que Eliud volvió del monte, Kairón toca para él."
+                "Mis manos vuelven a ser mías... Desde que Eliud volvió del monte, Luis P. toca solo para él."
               ],
               [
                 "Colmillo",
-                "Estas marcas en mi guitarra aparecieron esa misma noche. Ten cuidado."
+                "Estas marcas en mi guitarra aparecieron esa misma noche. Ten cuidado con lo que traes."
+              ],
+              [
+                "Dato del mapa",
+                "Pasando Warnes estuvo el ingenio La Esperanza. En 1944 su centrífuga produjo por primera vez en Bolivia azúcar blanca cristalizada."
               ]
             ],
             "oscurecer_fondo": 0.12
@@ -719,7 +723,7 @@
               ],
               [
                 "Hierro",
-                "Nadie pasa. Así de simple."
+                "Nadie pasa sin tocar. Esa es la regla de Luis P."
               ]
             ],
             "dialogo_despues": [
@@ -729,7 +733,7 @@
               ],
               [
                 "Tormenta",
-                "Mandíbula guarda el camino hacia Kairón. Dicen que conoce secretos de toda Santa Cruz."
+                "Mandíbula guarda el camino hacia Luis P. Dicen que conoce secretos de todo el monte."
               ]
             ],
             "oscurecer_fondo": 0.12,
@@ -760,11 +764,11 @@
             "dialogo_antes": [
               [
                 "Mandíbula",
-                "Mi doble bombo muerde. Y cuando muerde, no suelta."
+                "Mi doble bombo muerde. Y cuando muerde, no suelta a nadie."
               ],
               [
                 "Cromo",
-                "Yo me muevo, tú te cansas. ¡Así funciona!"
+                "Yo me muevo, tú te cansas. Así de fácil."
               ],
               [
                 "Ceniza",
@@ -774,7 +778,7 @@
             "dialogo_despues": [
               [
                 "Mandíbula",
-                "Te diré algo que sé desde niño: en Cotoca, entre los juncos, hay una laguna que no aparece en ningún mapa."
+                "Te diré un secreto del monte: en Cotoca, entre los juncos, hay una laguna que no aparece en ningún mapa."
               ],
               [
                 "Mandíbula",
@@ -782,14 +786,18 @@
               ],
               [
                 "Ceniza",
-                "Kairón está en el escenario del parque. Ya no canta para nosotros... canta para Eliud."
+                "Luis P. ya no canta para nosotros. Canta para Eliud, en el escenario del parque."
+              ],
+              [
+                "Dato del mapa",
+                "La provincia Ignacio Warnes está en la parte central del departamento de Santa Cruz. Cerca de Warnes corre el río Piray."
               ]
             ],
             "oscurecer_fondo": 0.12
           },
           {
             "id": "w7",
-            "nombre": "Líder: Kairón",
+            "nombre": "Líder: Luis P.",
             "tipo": "lider",
             "nivel": 15,
             "fuerza": 0.93,
@@ -805,40 +813,44 @@
               893,
               141
             ],
-            "corto": "Kairón",
+            "corto": "Luis P.",
             "requiere": {
               "nodo": "w6"
             },
             "dialogo_antes": [
               [
-                "Kairón",
+                "Luis P.",
                 "Llegaste lejos, despertador. Pero mi guitarra ya no toca para personas: toca para Eliud."
               ],
               [
                 "Obsidiana",
-                "Kairón nos sacó de la nada. No lo vamos a dejar solo."
+                "Luis P. nos sacó de la nada. No lo vamos a dejar solo."
               ],
               [
                 "Relámpago",
                 "¡Más rápido que tú, más fuerte que tú!"
               ],
               [
-                "Kairón",
-                "Si quieres llegar hasta Eliud, primero vas a tener que callar siete cuerdas."
+                "Luis P.",
+                "Si quieres llegar a Eliud, primero tendrás que callar mi guitarra acústica doble."
               ]
             ],
             "dialogo_despues": [
               [
-                "Kairón",
+                "Luis P.",
                 "Eliud fue al monte una noche y volvió con el canto del Guajojó dentro de su vibraslap."
               ],
               [
-                "Kairón",
-                "Dicen que un despertador como tú lo mandó allí. Su música obliga, y el Guajojó la escuchó."
+                "Luis P.",
+                "Un hombre de poncho gris lo mandó allí. Su música obliga, y el Guajojó la escuchó."
               ],
               [
                 "Obsidiana",
                 "Libéralo. Si el Guajojó sigue dentro de Eliud, Warnes nunca volverá a sonar como antes."
+              ],
+              [
+                "Dato del mapa",
+                "El municipio de Warnes lleva el nombre del coronel Ignacio Warnes, militar de la guerra de independencia. Luis P. lo recuerda cada vez que ensaya."
               ]
             ],
             "oscurecer_fondo": 0.12
@@ -884,11 +896,15 @@
               ],
               [
                 "Eliud",
-                "El que me mandó al monte siguió hacia el norte. En Montero hace un frío que no es de este mundo."
+                "El hombre del poncho gris siguió hacia el norte. Dijo que en Montero hace un frío que no es de este mundo."
               ],
               [
-                "Silvano Roca",
+                "Ale",
                 "Warnes vuelve a sonar. Los Patos Rocosos de Montero te esperan."
+              ],
+              [
+                "Dato del mapa",
+                "El guajojó es un ave del oriente boliviano, famosa en Beni, Pando y Santa Cruz. Según la leyenda, su canto es un lamento, y por eso muchas familias se alejan de donde canta."
               ]
             ],
             "oscurecer_fondo": 0.12,
@@ -1013,21 +1029,21 @@
             "dialogo_antes": [
               [
                 "Ventarrón",
-                "¿Vienes de Warnes? Aquí el metal va el doble de rápido."
+                "¿Vienes de Warnes? Aquí el metal va el doble de rápido. Y el frío te va a calar."
               ],
               [
                 "Polvareda",
-                "Y el frío te va a llegar a los huesos antes que nuestros riffs."
+                "Desde que el surazo se quedó, el polvo no deja ver. Tampoco dejamos ver nosotros."
               ]
             ],
             "dialogo_despues": [
               [
                 "Ventarrón",
-                "Hace semanas que sopla un surazo que no se va... y Sibtick ya no sale del cañaveral."
+                "El surazo no se va desde hace semanas... y Sibtick ya no sale del cañaveral."
               ],
               [
                 "Polvareda",
-                "Dicen que lo vieron de noche hablando con una mujer de negro."
+                "Dicen que lo vieron de noche hablando con una mujer de negro. Y ella no tenía sombra."
               ]
             ],
             "oscurecer_fondo": 0.12,
@@ -1059,7 +1075,7 @@
             "dialogo_antes": [
               [
                 "Zafra",
-                "En la zafra se trabaja al ritmo del tambor. ¡Y tú vas a bailar al mío!"
+                "En la zafra se trabaja al ritmo del tambor. Y tú vas a bailar al mío."
               ],
               [
                 "Neblina",
@@ -1069,11 +1085,11 @@
             "dialogo_despues": [
               [
                 "Neblina",
-                "La niebla se levanta... Hace mucho que no veía la calle tan clara."
+                "La niebla se levanta... Hacía meses que no veía esta calle tan clara."
               ],
               [
                 "Zafra",
-                "Sigue. Torbellino y los suyos cuidan el paso al ingenio."
+                "Sigue. Torbellino cuida el paso hacia el ingenio. No te distraigas con el olor a caña."
               ]
             ],
             "oscurecer_fondo": 0.12,
@@ -1107,21 +1123,21 @@
             "dialogo_antes": [
               [
                 "Torbellino",
-                "¡AAAAH! En Montero se canta gritando, contra el viento."
+                "¡AAAAH! En Montero se canta gritando contra el viento."
               ],
               [
                 "Bagazo",
-                "Y el bajo se toca duro."
+                "Y el bajo se toca duro, como se muele la caña."
               ],
               [
                 "Trapiche",
-                "¡Mis timbales te van a moler!"
+                "¡Mis timbales te van a moler como al bagazo!"
               ]
             ],
             "dialogo_despues": [
               [
                 "Torbellino",
-                "Perdí la voz... y por primera vez en semanas no tengo frío."
+                "Perdí la voz... y por primera vez en semanas no siento frío."
               ],
               [
                 "Trapiche",
@@ -1174,7 +1190,11 @@
               ],
               [
                 "Machete",
-                "Desde que volvió Nicol, Sibtick no es el mismo. Pero Nicol... dicen que nunca se fue de su casa."
+                "Desde que el hombre del poncho gris habló con Sibtick, él ya no duerme. Dicen que escucha voces en el cañaveral."
+              ],
+              [
+                "Dato del mapa",
+                "Montero es sede del Ingenio Azucarero Guabirá, el mayor ingenio azucarero de Bolivia. Por eso la zafra marca el ritmo del pueblo."
               ]
             ],
             "oscurecer_fondo": 0.12
@@ -1225,7 +1245,7 @@
               ],
               [
                 "Ventisca",
-                "Ten cuidado con la mujer de negro. Aparece cuando más frío hace."
+                "Ten cuidado con la mujer de negro. Aparece cuando más frío hace, como si el surazo la trajera."
               ]
             ],
             "oscurecer_fondo": 0.12,
@@ -1263,11 +1283,11 @@
               ],
               [
                 "Hollín",
-                "El humo de mis teclados no te va a dejar respirar."
+                "El humo de mis teclados no te deja respirar."
               ],
               [
                 "Turbina",
-                "No me canso. Nunca."
+                "No me canso. Nunca. Eso dice Sibtick."
               ]
             ],
             "dialogo_despues": [
@@ -1277,7 +1297,7 @@
               ],
               [
                 "Hollín",
-                "Bruma conoce las leyendas de toda Santa Cruz. Ella sabe quién es la mujer de negro."
+                "Bruma conoce las leyendas de todo el oriente. Ella sabe quién es la mujer de negro."
               ]
             ],
             "oscurecer_fondo": 0.12,
@@ -1326,11 +1346,15 @@
               ],
               [
                 "Bruma",
-                "Y escucha esto: en Warnes, el monte esconde un sendero. Solo se abre para quien vuelve todos los días sin falta. Allí suena un violín que no es de metal."
+                "En Warnes, el monte esconde un sendero. Solo se abre para quien vuelve todos los días sin falta."
               ],
               [
                 "Zumbido",
-                "Dante está en el escenario de la plaza. Si lo vences, el camino al cañaveral queda libre."
+                "Dante está en la plaza. Si lo vences, el camino al cañaveral queda libre."
+              ],
+              [
+                "Dato del mapa",
+                "En invierno, Bolivia recibe entre cuatro y siete surazos: frentes fríos que llegan desde el Atlántico y pueden bajar la temperatura hasta unos 10 °C."
               ]
             ],
             "oscurecer_fondo": 0.12
@@ -1372,7 +1396,7 @@
               ],
               [
                 "Dante Vértigo",
-                "Sibtick es mi hermano de escenario. Si quieres llegar a él, pasa por mi doble mástil."
+                "Sibtick es mi hermano de escenario. Si quieres llegar a él, pasa por mi tormenta de acordes."
               ]
             ],
             "dialogo_despues": [
@@ -1387,6 +1411,10 @@
               [
                 "Huracán",
                 "Sálvalo. Montero no aguanta otro invierno así."
+              ],
+              [
+                "Dato del mapa",
+                "Montero está a unos 50 km al norte de Santa Cruz de la Sierra. Según el censo de 2024 tiene unos 126 mil habitantes."
               ]
             ],
             "oscurecer_fondo": 0.12
@@ -1435,8 +1463,12 @@
                 "El que la llamó tenía una música que obliga. Siguió hacia Portachuelo."
               ],
               [
-                "Silvano Roca",
-                "Montero vuelve a calentarse. La Legión del Chorizo Portachueleño de Portachuelo te espera."
+                "Ale",
+                "Montero vuelve a calentarse. La Legión del Chorizo Portachueleño te espera en Portachuelo."
+              ],
+              [
+                "Dato del mapa",
+                "Bolivia tiene ocho ingenios azucareros, y seis de ellos están en Santa Cruz. Los cañaverales de Montero son parte de esa industria."
               ]
             ],
             "oscurecer_fondo": 0.12,
@@ -1576,11 +1608,11 @@
             "dialogo_despues": [
               [
                 "Centinela",
-                "Pasaste el primer juicio. Hace tiempo que nadie lo pasaba."
+                "Pasaste el primer juicio. Hacía tiempo que nadie lo pasaba."
               ],
               [
                 "Lapacho",
-                "Desde que Raven se volvió la Juez de las Puertas del Cielo, todos tocamos con miedo de desaparecer."
+                "Desde que Raven es la Juez de las Puertas del Cielo, todos tocamos con miedo de desaparecer."
               ]
             ],
             "oscurecer_fondo": 0.12,
@@ -1626,7 +1658,7 @@
               ],
               [
                 "Estandarte",
-                "Dicen que fue el juicio de Raven. Otros dicen que se escuchó una risa de niño."
+                "Dicen que fue el juicio de Raven. Otros juran que se escuchó la risa de un niño."
               ]
             ],
             "oscurecer_fondo": 0.12,
@@ -1723,11 +1755,15 @@
             "dialogo_despues": [
               [
                 "Cenit",
-                "Mis teclados... ya no suenan a miedo. Gracias."
+                "Mis teclados ya no suenan a miedo. Gracias."
               ],
               [
                 "Ocaso",
                 "Raven era la mejor violinista del pueblo. Algo la cambió una noche cerca de la catedral."
+              ],
+              [
+                "Dato del mapa",
+                "El brinca'o, un ritmo musical de Portachuelo, fue declarado patrimonio cultural inmaterial del departamento de Santa Cruz."
               ]
             ],
             "oscurecer_fondo": 0.12
@@ -1816,7 +1852,7 @@
               ],
               [
                 "Bastión",
-                "Y no vamos a dejar que nos encuentren por tu culpa."
+                "No vamos a dejar que nos encuentren por tu culpa."
               ],
               [
                 "Plegaria",
@@ -1878,11 +1914,11 @@
             "dialogo_despues": [
               [
                 "Relicario",
-                "Estas partituras... hablan de un niño de sombrero grande que esconde a la gente. El Duende."
+                "Estas partituras hablan de un niño de sombrero grande que esconde a la gente. El Duende."
               ],
               [
                 "Escudero",
-                "Campanario sabe más. Él toca las campanas y escucha todo lo que pasa en Santa Cruz."
+                "Campanario sabe más. Toca las campanas y escucha todo lo que pasa en Santa Cruz."
               ]
             ],
             "oscurecer_fondo": 0.12,
@@ -1930,12 +1966,16 @@
                 "Mis campanas suenan limpias otra vez. Te voy a contar algo que escuché desde la torre."
               ],
               [
-                "Campanario",
-                "En Montero, en medio del cañaveral, hay un claro escondido. Solo lo encuentra quien vuelve todos los días sin falta. Allí suenan un violín y una flauta."
+                "Vigía",
+                "Vi a Raven hablar con un niño de sombrero enorme. Desde esa noche se hace llamar Juez de las Puertas del Cielo."
               ],
               [
-                "Vigía",
-                "Y Raven... la vi hablar con un niño de sombrero enorme. Desde esa noche se hace llamar Juez de las Puertas del Cielo."
+                "Campanario",
+                "En Montero, en medio del cañaveral, hay un claro escondido. Allí suenan un violín y una flauta."
+              ],
+              [
+                "Dato del mapa",
+                "Portachuelo está a unos 72 km de la ciudad de Santa Cruz. Por ley es capital departamental de la producción artesanal de la salchicha."
               ]
             ],
             "oscurecer_fondo": 0.12
@@ -2035,15 +2075,19 @@
             "dialogo_despues": [
               [
                 "JuanMa K.",
-                "Esa sí fue una batalla épica. Tienes derecho a reírte de mi otamatone ahora."
+                "Esa sí fue una batalla épica. Ahora tienes derecho a reírte de mi otamatone."
               ],
               [
                 "JuanMa K.",
-                "Raven está en las puertas de la catedral. El Duende la convenció de que es la Juez del cielo, y esconde a quien no le gusta."
+                "Raven está en las puertas de la catedral. El Duende la convenció de que es la Juez del cielo."
               ],
               [
                 "Paladín",
                 "Tráela de vuelta. Portachuelo no suena igual sin su violín."
+              ],
+              [
+                "Dato del mapa",
+                "La Cabalgata Jinetes del Norte, del municipio de Portachuelo, fue declarada patrimonio cultural e histórico del departamento de Santa Cruz."
               ]
             ],
             "oscurecer_fondo": 0.12
@@ -2089,11 +2133,15 @@
               ],
               [
                 "Raven A.",
-                "El que llamó al Duende tocaba una música que obliga. Se fue hacia Yapacaní."
+                "El hombre del poncho gris tocaba una música que obliga. Se fue hacia Yapacaní."
               ],
               [
-                "Silvano Roca",
+                "Ale",
                 "Portachuelo vuelve a sonar. Los Cambas Punk de Yapacaní te esperan. (Disponible en la próxima versión)"
+              ],
+              [
+                "Dato del mapa",
+                "Portachuelo es la capital de la provincia Sara, en el noroeste del departamento de Santa Cruz."
               ]
             ],
             "oscurecer_fondo": 0.12,
@@ -2188,7 +2236,7 @@
     "lugares": [
       {
         "nombre": "Santa Cruz de la Sierra",
-        "detalle": "Base de Silvano Roca",
+        "detalle": "Base de Ale",
         "pos": [
           790,
           640

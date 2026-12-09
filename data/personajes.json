@@ -272,9 +272,9 @@
     "instrumento": "Guitarra eléctrica",
     "genero": "metal",
     "rareza": "comun",
-    "banda": "Los Jaguares del Metal",
+    "banda": "Los Horneados del Metal de Warnes",
     "imagen": "e_garra",
-    "bio": "Guitarrista de Los Jaguares del Metal. Abre cada concierto con un riff que raspa como zarpa."
+    "bio": "Guitarrista de Los Horneados del Metal de Warnes. Abre cada concierto con un riff que raspa como zarpa."
   },
   "e_remache": {
     "nombre": "Remache",
@@ -282,7 +282,7 @@
     "instrumento": "Doble bombo",
     "genero": "metal",
     "rareza": "comun",
-    "banda": "Los Jaguares del Metal",
+    "banda": "Los Horneados del Metal de Warnes",
     "imagen": "e_remache",
     "bio": "Baterista de calle en Warnes. Golpea igual de fuerte en un ensayo que en una pelea."
   },
@@ -292,7 +292,7 @@
     "instrumento": "Sintetizador",
     "genero": "metal",
     "rareza": "comun",
-    "banda": "Los Jaguares del Metal",
+    "banda": "Los Horneados del Metal de Warnes",
     "imagen": "e_voltaje",
     "bio": "Tecladista que conecta su sintetizador a cualquier enchufe que encuentra."
   },
@@ -302,7 +302,7 @@
     "instrumento": "Bajo de 5 cuerdas",
     "genero": "metal",
     "rareza": "raro",
-    "banda": "Los Jaguares del Metal",
+    "banda": "Los Horneados del Metal de Warnes",
     "imagen": "e_onix",
     "bio": "Bajista callado. Su quinta cuerda hace temblar las ventanas del barrio."
   },
@@ -312,7 +312,7 @@
     "instrumento": "Voz gutural",
     "genero": "metal",
     "rareza": "comun",
-    "banda": "Los Jaguares del Metal",
+    "banda": "Los Horneados del Metal de Warnes",
     "imagen": "e_rugido",
     "bio": "Vocalista de voz gutural. Dice que aprendió a cantar imitando a los jaguares del monte."
   },
@@ -322,7 +322,7 @@
     "instrumento": "Sintetizador modular",
     "genero": "metal",
     "rareza": "raro",
-    "banda": "Los Jaguares del Metal",
+    "banda": "Los Horneados del Metal de Warnes",
     "imagen": "e_chispa",
     "bio": "Arma y desarma su sintetizador modular entre canción y canción. Ningún cable está donde debería."
   },
@@ -332,13 +332,13 @@
     "instrumento": "Teclado",
     "genero": "metal",
     "rareza": "epico",
-    "banda": "Los Jaguares del Metal",
+    "banda": "Los Horneados del Metal de Warnes",
     "imagen": "s_ambar",
     "mult": {
       "hp": 1.1,
       "atk": 1.05
     },
-    "bio": "Sublíder de Los Jaguares del Metal. Sus teclados apagan la fuerza de quien la escucha."
+    "bio": "Sublíder de Los Horneados del Metal de Warnes. Sus teclados apagan la fuerza de quien la escucha."
   },
   "e_trueno": {
     "nombre": "Trueno",
@@ -346,7 +346,7 @@
     "instrumento": "Doble bombo",
     "genero": "metal",
     "rareza": "raro",
-    "banda": "Los Jaguares del Metal",
+    "banda": "Los Horneados del Metal de Warnes",
     "imagen": "e_trueno",
     "bio": "Baterista de Ámbar. Cuenta los compases con truenos de doble bombo."
   },
@@ -356,7 +356,7 @@
     "instrumento": "Guitarra Flying V",
     "genero": "metal",
     "rareza": "raro",
-    "banda": "Los Jaguares del Metal",
+    "banda": "Los Horneados del Metal de Warnes",
     "imagen": "e_colmillo",
     "bio": "Guitarrista de Ámbar. Su Flying V tiene marcas de garras que nadie sabe explicar."
   },
@@ -366,7 +366,7 @@
     "instrumento": "Guitarra barítono",
     "genero": "metal",
     "rareza": "raro",
-    "banda": "Los Jaguares del Metal",
+    "banda": "Los Horneados del Metal de Warnes",
     "imagen": "e_estatica",
     "bio": "Guitarrista de afinación baja. Su guitarra barítono suena como un motor encendido."
   },
@@ -376,7 +376,7 @@
     "instrumento": "Voz aguda de heavy",
     "genero": "metal",
     "rareza": "raro",
-    "banda": "Los Jaguares del Metal",
+    "banda": "Los Horneados del Metal de Warnes",
     "imagen": "e_tormenta",
     "bio": "Vocalista de agudos imposibles. Cuando sostiene una nota, se apagan las luces de la cuadra."
   },
@@ -386,7 +386,7 @@
     "instrumento": "Bajo eléctrico",
     "genero": "metal",
     "rareza": "raro",
-    "banda": "Los Jaguares del Metal",
+    "banda": "Los Horneados del Metal de Warnes",
     "imagen": "e_hierro",
     "bio": "Bajista que protege a su banda como un muro. Nunca da un paso atrás."
   },
@@ -396,13 +396,13 @@
     "instrumento": "Doble bombo",
     "genero": "metal",
     "rareza": "epico",
-    "banda": "Los Jaguares del Metal",
+    "banda": "Los Horneados del Metal de Warnes",
     "imagen": "s_mandibula",
     "mult": {
       "hp": 1.15,
       "atk": 1.05
     },
-    "bio": "Sublíder de Los Jaguares del Metal. Su doble bombo muerde el ritmo de cualquiera que se le enfrente."
+    "bio": "Sublíder de Los Horneados del Metal de Warnes. Su doble bombo muerde el ritmo de cualquiera que se le enfrente."
   },
   "e_cromo": {
     "nombre": "Cromo",
@@ -410,7 +410,7 @@
     "instrumento": "Keytar",
     "genero": "metal",
     "rareza": "raro",
-    "banda": "Los Jaguares del Metal",
+    "banda": "Los Horneados del Metal de Warnes",
     "imagen": "e_cromo",
     "bio": "Tecladista que nunca se queda quieto: su keytar va colgado al hombro como una guitarra."
   },
@@ -420,24 +420,24 @@
     "instrumento": "Voz",
     "genero": "metal",
     "rareza": "raro",
-    "banda": "Los Jaguares del Metal",
+    "banda": "Los Horneados del Metal de Warnes",
     "imagen": "e_ceniza",
     "bio": "Corista de Mandíbula. Su voz cura las heridas que deja cada concierto."
   },
   "l_kairon": {
-    "nombre": "Kairón",
+    "nombre": "Luis P.",
     "clase": "guitarrista",
-    "instrumento": "Guitarra eléctrica de 7 cuerdas",
+    "instrumento": "Guitarra acústica doble",
     "genero": "metal",
     "rareza": "legendario",
-    "banda": "Los Jaguares del Metal",
+    "banda": "Los Horneados del Metal de Warnes",
     "imagen": "l_kairon",
     "mult": {
       "hp": 1.3,
       "atk": 1.2,
       "def": 1.1
     },
-    "bio": "Líder de Los Jaguares del Metal. Su guitarra de 7 cuerdas era la más pesada de Santa Cruz, hasta que algo empezó a tocarla por él."
+    "bio": "Líder de Los Horneados del Metal de Warnes. Su guitarra acústica doble era la más pesada de Santa Cruz, hasta que algo empezó a tocarla por él."
   },
   "e_obsidiana": {
     "nombre": "Obsidiana",
@@ -445,9 +445,9 @@
     "instrumento": "Bajo eléctrico",
     "genero": "metal",
     "rareza": "epico",
-    "banda": "Los Jaguares del Metal",
+    "banda": "Los Horneados del Metal de Warnes",
     "imagen": "e_obsidiana",
-    "bio": "Bajista de Kairón. Duro y oscuro como la piedra de la que tomó su nombre."
+    "bio": "Bajista de Luis P. Duro y oscuro como la piedra de la que tomó su nombre."
   },
   "e_relampago": {
     "nombre": "Relámpago",
@@ -455,9 +455,9 @@
     "instrumento": "Doble bombo",
     "genero": "metal",
     "rareza": "epico",
-    "banda": "Los Jaguares del Metal",
+    "banda": "Los Horneados del Metal de Warnes",
     "imagen": "e_relampago",
-    "bio": "Baterista de Kairón. Nadie en Warnes toca más rápido que él."
+    "bio": "Baterista de Luis P. Nadie en Warnes toca más rápido que él."
   },
   "e_aullido": {
     "nombre": "Aullido",
@@ -465,7 +465,7 @@
     "instrumento": "Violín eléctrico",
     "genero": "metal",
     "rareza": "legendario",
-    "banda": "Los Jaguares del Metal",
+    "banda": "Los Horneados del Metal de Warnes",
     "imagen": "e_aullido",
     "bio": "Violinista que nadie ha visto tocar de día. Su violín eléctrico es el único sonido de Warnes que no es de metal."
   },
@@ -475,7 +475,7 @@
     "instrumento": "Flauta traversa eléctrica",
     "genero": "metal",
     "rareza": "legendario",
-    "banda": "Los Jaguares del Metal",
+    "banda": "Los Horneados del Metal de Warnes",
     "imagen": "e_eclipse",
     "bio": "Flautista de Aullido. Su flauta pasa por pedales de efectos y suena como viento entre fierros."
   },
