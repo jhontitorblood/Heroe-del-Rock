@@ -336,6 +336,8 @@ static func aviso(padre: Control, titulo: String, texto: String, al_cerrar := Ca
 
 
 ## Diálogo por líneas [[quién, texto], ...]. El nombre {jugador} se reemplaza.
+## Muestra el medio cuerpo de quien habla. Si hay hasta dos personajes con imagen en la
+## escena, aparecen los dos (el que no habla se oscurece); con más de dos, solo aparece el que habla.
 static func dialogo(padre: Control, lineas: Array, al_terminar: Callable) -> void:
 	if lineas.is_empty():
 		al_terminar.call()
@@ -346,6 +348,36 @@ static func dialogo(padre: Control, lineas: Array, al_terminar: Callable) -> voi
 	caja.anchor_right = 0.95
 	caja.anchor_top = 0.62
 	caja.anchor_bottom = 0.95
+	# Personajes de la escena con imagen, en orden de aparición
+	var claves: Array = []
+	for l in lineas:
+		var c := _clave(String(l[0]))
+		if not claves.has(c) and _tex_de_clave(c) != null:
+			claves.append(c)
+	var en_grupo := claves.size() <= 2
+	var rects := {}
+	var rect_unico: TextureRect = null
+	for i in claves.size():
+		if not en_grupo and rect_unico != null:
+			rects[claves[i]] = rect_unico
+			continue
+		var r := _nuevo_retrato()
+		if en_grupo:
+			# Primero a la derecha, segundo a la izquierda
+			if i == 0:
+				r.anchor_left = 0.52
+				r.anchor_right = 0.98
+			else:
+				r.anchor_left = 0.02
+				r.anchor_right = 0.48
+			r.texture = _tex_de_clave(claves[i])
+			r.visible = true
+		else:
+			r.anchor_left = 0.52
+			r.anchor_right = 0.98
+			rect_unico = r
+		rects[claves[i]] = r
+		capa.add_child(r)
 	capa.add_child(caja)
 	var v := VBoxContainer.new()
 	caja.add_child(v)
@@ -360,7 +392,21 @@ static func dialogo(padre: Control, lineas: Array, al_terminar: Callable) -> voi
 	var i := [0]
 	var mostrar := func():
 		var l: Array = lineas[i[0]]
-		quien.text = l[0]
+		var nombre := String(l[0])
+		quien.text = nombre
+		var clave := _clave(nombre)
+		if en_grupo:
+			for c in rects:
+				var r: TextureRect = rects[c]
+				r.modulate = Color.WHITE if c == clave else Color(0.45, 0.45, 0.5, 1)
+		elif rect_unico != null:
+			rect_unico.texture = _tex_de_clave(clave) if rects.has(clave) else null
+			rect_unico.visible = rect_unico.texture != null
+			rect_unico.modulate = Color.WHITE
+		if rects.has(clave):
+			var hablante: TextureRect = rects[clave]
+			# "???" es la sombra negra de Ale antes de revelarse
+			hablante.modulate = Color.BLACK if nombre == "???" else Color.WHITE
 		texto.text = String(l[1]).replace("{jugador}", Estado.nombre_jugador() if not Estado.d.is_empty() else "")
 	mostrar.call()
 	sig.pressed.connect(func():
@@ -370,6 +416,57 @@ static func dialogo(padre: Control, lineas: Array, al_terminar: Callable) -> voi
 			al_terminar.call()
 		else:
 			mostrar.call())
+
+
+static func _nuevo_retrato() -> TextureRect:
+	var r := TextureRect.new()
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	r.anchor_top = 0.02
+	r.anchor_bottom = 0.64
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.visible = false
+	return r
+
+
+## Ale aparece como "???" y luego como Ale: ambos nombres comparten la misma imagen.
+static func _clave(nombre: String) -> String:
+	return "Ale" if nombre == "???" or nombre == "Ale" else nombre
+
+
+static func _tex_de_clave(clave: String) -> Texture2D:
+	if clave == "Ale":
+		return _medio_cuerpo(Datos.sprite("ale", false))
+	if clave == "" or clave == "Narrador" or clave == "Dato del mapa":
+		return null
+	for p in Datos.personajes.values():
+		if String(p.get("nombre", "")) == clave:
+			return _medio_cuerpo(Datos.sprite(String(p.get("imagen", "")), false))
+	return null
+
+
+static var _cache_retratos: Dictionary = {}
+
+
+## Medio cuerpo (mitad superior del dibujo, volteado hacia el cuadro de texto) o null si no hay imagen.
+static func _medio_cuerpo(tex: Texture2D) -> Texture2D:
+	if tex == null:
+		return null
+	if _cache_retratos.has(tex):
+		return _cache_retratos[tex]
+	var res: Texture2D = tex
+	var img := tex.get_image()
+	if img:
+		if img.is_compressed():
+			img.decompress()
+		var r := img.get_used_rect()
+		if r.size.x > 0 and r.size.y > 0:
+			# Mitad superior del dibujo, volteada para que mire hacia el cuadro de texto
+			var medio := img.get_region(Rect2i(r.position, Vector2i(r.size.x, int(r.size.y * 0.55))))
+			medio.flip_x()
+			res = ImageTexture.create_from_image(medio)
+	_cache_retratos[tex] = res
+	return res
 
 
 ## Texto flotante que sube y se desvanece (daño, curación).
