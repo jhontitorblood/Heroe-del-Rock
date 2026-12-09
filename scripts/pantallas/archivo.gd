@@ -106,5 +106,5 @@ func _ficha(base_id: String, espectral: bool, nivel: int) -> Button:
 		if nivel > 0:
 			txt += "\nNivel %d" % nivel
 		txt += "\n\n" + p.get("bio", "Seguidor sin historia propia (rareza %s)." % rz["nombre"].to_lower())
-		UI.aviso(self, p["nombre"], txt))
+		UI.aviso(self, p["nombre"], txt, Callable(), _recortar(Datos.sprite(p.get("imagen", base_id), espectral))))
 	return b

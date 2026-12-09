@@ -323,11 +323,26 @@ static func centrado(capa: Control, ancho := 760) -> VBoxContainer:
 
 
 ## Aviso simple con botón Aceptar.
-static func aviso(padre: Control, titulo: String, texto: String, al_cerrar := Callable()) -> void:
+static func aviso(padre: Control, titulo: String, texto: String, al_cerrar := Callable(), imagen: Texture2D = null) -> void:
 	var capa := capa_modal(padre)
 	var v := centrado(capa)
 	v.add_child(etiqueta(titulo, 30, ORO))
-	v.add_child(etiqueta(texto, 22, TEXTO, true))
+	if imagen != null:
+		# Imagen del personaje a un costado de sus características
+		var fila := HBoxContainer.new()
+		fila.add_theme_constant_override("separation", 24)
+		var foto := TextureRect.new()
+		foto.texture = imagen
+		foto.custom_minimum_size = Vector2(220, 260)
+		foto.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		foto.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		fila.add_child(foto)
+		var t := etiqueta(texto, 22, TEXTO, true)
+		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		fila.add_child(t)
+		v.add_child(fila)
+	else:
+		v.add_child(etiqueta(texto, 22, TEXTO, true))
 	var b := boton("Aceptar", func():
 		capa.queue_free()
 		if al_cerrar.is_valid():
