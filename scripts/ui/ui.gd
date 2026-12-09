@@ -365,11 +365,11 @@ static func dialogo(padre: Control, lineas: Array, al_terminar: Callable) -> voi
 		if en_grupo:
 			# Primero a la derecha, segundo a la izquierda
 			if i == 0:
-				r.anchor_left = 0.52
+				r.anchor_left = 0.66
 				r.anchor_right = 0.98
 			else:
-				r.anchor_left = 0.02
-				r.anchor_right = 0.48
+				r.anchor_left = 0.36
+				r.anchor_right = 0.68
 			r.texture = _tex_de_clave(claves[i])
 			r.visible = true
 		else:
@@ -395,18 +395,20 @@ static func dialogo(padre: Control, lineas: Array, al_terminar: Callable) -> voi
 		var nombre := String(l[0])
 		quien.text = nombre
 		var clave := _clave(nombre)
-		if en_grupo:
-			for c in rects:
-				var r: TextureRect = rects[c]
-				r.modulate = Color.WHITE if c == clave else Color(0.45, 0.45, 0.5, 1)
-		elif rect_unico != null:
-			rect_unico.texture = _tex_de_clave(clave) if rects.has(clave) else null
-			rect_unico.visible = rect_unico.texture != null
-			rect_unico.modulate = Color.WHITE
-		if rects.has(clave):
-			var hablante: TextureRect = rects[clave]
+		# Si habla alguien sin imagen (Narrador, Dato del mapa), no sale ningún retrato
+		var hay_hablante := rects.has(clave)
+		for r in rects.values():
+			r.visible = hay_hablante
+		if hay_hablante:
+			if en_grupo:
+				for c in rects:
+					var r: TextureRect = rects[c]
+					r.modulate = Color.WHITE if c == clave else Color(0.45, 0.45, 0.5, 1)
+			else:
+				rect_unico.texture = _tex_de_clave(clave)
+				rect_unico.modulate = Color.WHITE
 			# "???" es la sombra negra de Ale antes de revelarse
-			hablante.modulate = Color.BLACK if nombre == "???" else Color.WHITE
+			rects[clave].modulate = Color.BLACK if nombre == "???" else Color.WHITE
 		texto.text = String(l[1]).replace("{jugador}", Estado.nombre_jugador() if not Estado.d.is_empty() else "")
 	mostrar.call()
 	sig.pressed.connect(func():
