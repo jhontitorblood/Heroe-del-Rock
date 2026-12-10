@@ -44,17 +44,17 @@
               ],
               [
                 "J. Hawkins",
-                "Desde que la laguna empezó a hervir, cualquier forastero es una amenaza. Órdenes de Olivier."
+                "Desde que la laguna empezó a hervir, los forastero no son bienvenidos. Órdenes de Olivier."
               ]
             ],
             "dialogo_despues": [
               [
                 "J. Hawkins",
-                "Tocas distinto... tu música no lastima, despierta."
+                "Tu música... tu música me quitó la niebla de mi mente, siento que me despierta."
               ],
               [
                 "J. Hawkins",
-                "Si de verdad quieres ayudar, sigue hasta el monumento. Lokillo y Umbra no te la harán fácil."
+                "Si de verdad quieres ayudar, sigue hasta el monumento. Lokillo y Umbra no te la dejarán fácil."
               ]
             ],
             "oscurecer_fondo": 0.12
@@ -85,7 +85,7 @@
             "dialogo_antes": [
               [
                 "P. Lokillo",
-                "¡Tun, tun, tun! ¿Escuchas? Así suena la tamborita cuando alguien viene a molestar."
+                "- «Mis tambores anuncian la batalla, nuestra música anunciará tu derrota.»"
               ],
               [
                 "R. Umbra",
