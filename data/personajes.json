@@ -1208,6 +1208,18 @@
     "solo_batalla": true,
     "solo_imagen": true
   },
+  "x_jichi": {
+    "nombre": "El Jichi",
+    "clase": "marimbista",
+    "instrumento": "—",
+    "genero": "metal",
+    "rareza": "mitico",
+    "banda": "Leyenda",
+    "imagen": "x_jichi",
+    "bio": "Espíritu guardián de las aguas de la laguna de Cotoca, con forma de serpiente. Poseyó a Dario. No tiene vida.",
+    "solo_batalla": true,
+    "solo_imagen": true
+  },
   "e_hugo": {
     "nombre": "Hugo K.",
     "clase": "cornista",

@@ -938,14 +938,14 @@ func _sale_alma(texto: String) -> void:
 		return
 	var spr: TextureRect = t["spr"]
 	var alma := TextureRect.new()
-	alma.texture = Datos.sprite("j_dario", true)
+	alma.texture = Datos.sprite("x_jichi", false)
 	alma.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	alma.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	alma.size = spr.size
 	alma.position = spr.global_position - global_position
 	alma.pivot_offset = spr.size / 2.0
 	alma.flip_h = spr.flip_h
-	alma.modulate = Color(0.55, 0.85, 1.4, 0.9)
+	alma.modulate = Color(1.0, 1.0, 1.0, 0.9)
 	alma.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	alma.z_index = 20
 	add_child(alma)
