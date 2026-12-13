@@ -143,6 +143,12 @@ var auto := false
 var terminado := false
 var fase2_hecha := false
 var shader_madera: Shader
+var shader_distorsion: Shader
+var jefe_fase2_uid := ""
+
+## La Viudita alterna sus dos apariencias cada 2 s, durante 1 s, cuando el jefe baja de la mitad de vida.
+const VIUDITA_PERIODO := 2.0
+const VIUDITA_GLITCH := 1.0
 
 
 func _ready() -> void:
@@ -817,6 +823,7 @@ func _segunda_fase() -> void:
 	await tw2.finished
 	negro.queue_free()
 	var jefe = nuevos[0]
+	jefe_fase2_uid = jefe.uid
 	# Stand o Viudita: aparece junto al jefe
 	var ta0: Dictionary = tarjetas[jefe.uid]
 	if ta0.get("apoyo") != null:
@@ -831,6 +838,8 @@ func _segunda_fase() -> void:
 		_sonar(Datos.sonido_ataque(jefe.base_id))
 		await tf.finished
 		await get_tree().create_timer(0.6).timeout
+		if jefe.stand.is_empty():
+			_vigila_viudita(jefe.uid)
 	# Golpea la nada dos veces: con cada golpe se forja una copia de madera
 	for k in range(1, nuevos.size()):
 		await get_tree().create_timer(0.5).timeout
@@ -861,6 +870,94 @@ func _segunda_fase() -> void:
 	_refrescar()
 	lbl_info.text = "¡Todos recuperan su vida! Comienza una nueva batalla contra %s." % jefe.nombre
 	await get_tree().create_timer(2.0).timeout
+
+
+## Shader de distorsión: cortes horizontales y un leve desfase de color. Solo se aplica a la Viudita.
+func _material_distorsion() -> ShaderMaterial:
+	if shader_distorsion == null:
+		shader_distorsion = Shader.new()
+		shader_distorsion.code = """
+shader_type canvas_item;
+uniform float intensidad : hint_range(0.0, 1.0) = 0.0;
+void fragment() {
+	float franja = floor(UV.y * 24.0);
+	float corte = step(0.8, fract(sin(franja * 12.9898 + floor(TIME * 18.0) * 78.233) * 43758.5453));
+	vec2 uv = UV;
+	uv.x += corte * 0.07 * intensidad;
+	uv.x += sin(UV.y * 40.0 + TIME * 30.0) * 0.008 * intensidad;
+	vec4 c = texture(TEXTURE, uv);
+	c.rb += vec2(0.25, 0.35) * intensidad;
+	COLOR = c;
+}
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = shader_distorsion
+	return mat
+
+
+## Mientras el jefe tenga menos de la mitad de su vida, la Viudita cambia entre sus dos apariencias
+## durante VIUDITA_GLITCH segundos cada VIUDITA_PERIODO, con distorsión solo sobre ella.
+func _vigila_viudita(uid: String) -> void:
+	var base: Texture2D = Datos.sprite("x_viudita", false)
+	var alt: Texture2D = Datos.sprite_ataque("x_viudita", false)
+	if alt == null:
+		alt = base
+	var t0: Dictionary = tarjetas.get(uid, {})
+	if t0.is_empty() or t0.get("apoyo") == null:
+		return
+	var ap0: TextureRect = t0["apoyo"]
+	ap0.material = _material_distorsion()
+	var reloj := 0.0
+	while is_inside_tree():
+		await get_tree().create_timer(0.1).timeout
+		var t: Dictionary = tarjetas.get(uid, {})
+		if terminado or t.is_empty() or t.get("apoyo") == null or not is_instance_valid(t["apoyo"]):
+			return
+		var ap: TextureRect = t["apoyo"]
+		var boss = b.por_uid(uid)
+		var bajo: bool = boss != null and float(boss.hp) / float(boss.hp_max) < 0.5
+		var mat := ap.material as ShaderMaterial
+		if not bajo:
+			reloj = 0.0
+			mat.set_shader_parameter("intensidad", 0.0)
+			ap.texture = base
+			continue
+		reloj = fmod(reloj + 0.1, VIUDITA_PERIODO)
+		if reloj < VIUDITA_GLITCH:
+			mat.set_shader_parameter("intensidad", 1.0)
+			ap.texture = alt if int(reloj / 0.1) % 2 == 1 else base
+		else:
+			mat.set_shader_parameter("intensidad", 0.0)
+			ap.texture = base
+
+
+## Del cuerpo de Dario sale el alma del Jichi: un espíritu azul que sube y se desvanece.
+func _sale_alma(texto: String) -> void:
+	var t: Dictionary = tarjetas.get(jefe_fase2_uid, {})
+	if t.is_empty():
+		return
+	var spr: TextureRect = t["spr"]
+	var alma := TextureRect.new()
+	alma.texture = Datos.sprite("j_dario", true)
+	alma.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	alma.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	alma.size = spr.size
+	alma.position = spr.global_position - global_position
+	alma.pivot_offset = spr.size / 2.0
+	alma.flip_h = spr.flip_h
+	alma.modulate = Color(0.55, 0.85, 1.4, 0.9)
+	alma.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	alma.z_index = 20
+	add_child(alma)
+	lbl_info.text = texto
+	_sonar(Datos.sonido("golpe"), -6.0)
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(alma, "position:y", alma.position.y - 170.0, 2.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_property(alma, "scale", Vector2(1.15, 1.15), 2.4)
+	tw.tween_property(alma, "modulate:a", 0.0, 2.4).set_delay(0.6)
+	tw.tween_property(spr, "modulate", Color(0.45, 0.45, 0.5, 1.0), 1.2)
+	await tw.finished
+	alma.queue_free()
 
 
 ## Destello del stand o de la Viudita.
@@ -962,6 +1059,8 @@ func _fin() -> void:
 	terminado = true
 	_mostrar_habilidades(null)
 	if b.resultado() == "victoria":
+		if fase2_hecha and nodo.has("segunda_fase") and nodo["segunda_fase"].has("alma"):
+			await _sale_alma(String(nodo["segunda_fase"]["alma"]))
 		var primera_vez := not Estado.nodo_vencido(nodo["id"])
 		var hp := {}
 		for u in b.lado(Batalla.ALIADO, false):
