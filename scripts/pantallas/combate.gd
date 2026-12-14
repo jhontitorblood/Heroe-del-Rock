@@ -165,7 +165,7 @@ func _ready() -> void:
 		b.agregar(m, Batalla.ALIADO)
 	var i := 0
 	for id in info_enemigos["ids"]:
-		b.agregar({"uid": "e%d" % i, "base_id": id, "nivel": int(info_enemigos["nivel"]),
+		b.agregar({"uid": "e%d" % i, "base_id": id, "nivel": int(info_enemigos["nivel"]), "espectral": Datos.cambia_forma(String(params["zona"])),
 			"fuerza": info_enemigos["fuerza"], "fuerza_hp": info_enemigos["fuerza_hp"]}, Batalla.ENEMIGO)
 		Estado.d["encontrados"][id] = true
 		i += 1

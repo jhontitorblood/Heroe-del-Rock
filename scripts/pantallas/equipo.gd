@@ -52,7 +52,7 @@ func _mostrar(uid: String) -> void:
 		base_id = s["base_id"]
 		nivel = int(s["nivel"])
 		nombre = Datos.personaje(base_id)["nombre"]
-		espectral = true
+		espectral = Datos.espectral_aliado(base_id, true)
 	var p := Datos.personaje(base_id)
 	var st := Datos.stats(base_id, nivel)
 	var tex := Estado.textura_protagonista() if uid == "prota" else Datos.sprite(p.get("imagen", base_id), espectral)

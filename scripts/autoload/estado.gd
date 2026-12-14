@@ -284,7 +284,7 @@ func equipo_combate() -> Array:
 			continue
 		lista.append({
 			"uid": uid, "base_id": s["base_id"], "nivel": int(s["nivel"]),
-			"hp_frac": float(s.get("hp_frac", 1.0)), "espectral": true,
+			"hp_frac": float(s.get("hp_frac", 1.0)), "espectral": Datos.espectral_aliado(s["base_id"], true),
 		})
 	return lista
 

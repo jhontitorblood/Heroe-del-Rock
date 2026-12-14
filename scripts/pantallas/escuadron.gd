@@ -57,7 +57,7 @@ func _refrescar() -> void:
 		h.offset_left = 8
 		h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(h)
-		var img := UI.imagen(Datos.sprite(p.get("imagen", s["base_id"]), true), Vector2(96, 96))
+		var img := UI.imagen(Datos.sprite(p.get("imagen", s["base_id"]), Datos.espectral_aliado(s["base_id"], true)), Vector2(96, 96))
 		img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		UI.marcar_tipo(img, Datos.familia_de(s["base_id"]), 28)
 		h.add_child(img)

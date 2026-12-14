@@ -35,12 +35,12 @@ func _ready() -> void:
 	if Estado.d["seguidores"].is_empty():
 		cuerpo.add_child(UI.etiqueta("Tu legión está vacía. Vence enemigos y despiértalos.", 20, UI.TENUE))
 	for s in Estado.d["seguidores"]:
-		g.add_child(_ficha(s["base_id"], true, int(s["nivel"])))
+		g.add_child(_ficha(s["base_id"], Datos.espectral_aliado(s["base_id"], true), int(s["nivel"])))
 	cuerpo.add_child(UI.etiqueta("Enemigos espectrales", 26, UI.ORO))
 	var g2 := _grilla(columnas)
 	cuerpo.add_child(g2)
 	for id in Estado.d["encontrados"]:
-		g2.add_child(_ficha(id, false, 0))
+		g2.add_child(_ficha(id, Datos.espectral_enemigo(id), 0))
 
 
 func _grilla(columnas: int) -> GridContainer:

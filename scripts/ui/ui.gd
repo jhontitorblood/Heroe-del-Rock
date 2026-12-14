@@ -353,7 +353,7 @@ static func aviso(padre: Control, titulo: String, texto: String, al_cerrar := Ca
 ## Diálogo por líneas [[quién, texto], ...]. El nombre {jugador} se reemplaza.
 ## Muestra el medio cuerpo de quien habla. Si hay hasta dos personajes con imagen en la
 ## escena, aparecen los dos (el que no habla se oscurece); con más de dos, solo aparece el que habla.
-static func dialogo(padre: Control, lineas: Array, al_terminar: Callable) -> void:
+static func dialogo(padre: Control, lineas: Array, al_terminar: Callable, enemigos_espectrales := false) -> void:
 	if lineas.is_empty():
 		al_terminar.call()
 		return
@@ -367,7 +367,7 @@ static func dialogo(padre: Control, lineas: Array, al_terminar: Callable) -> voi
 	var claves: Array = []
 	for l in lineas:
 		var c := _clave(String(l[0]))
-		if not claves.has(c) and _tex_de_clave(c) != null:
+		if not claves.has(c) and _tex_de_clave(c, enemigos_espectrales) != null:
 			claves.append(c)
 	var en_grupo := claves.size() <= 2
 	var vp := capa.get_viewport_rect().size
@@ -380,7 +380,7 @@ static func dialogo(padre: Control, lineas: Array, al_terminar: Callable) -> voi
 		var r := _nuevo_retrato()
 		if en_grupo:
 			# Primero a la derecha, segundo a la izquierda, juntos
-			var tex := _tex_de_clave(claves[i])
+			var tex := _tex_de_clave(claves[i], enemigos_espectrales)
 			r.texture = tex
 			_colocar_retrato(r, tex, 0.82 if i == 0 else 0.52, vp)
 			r.visible = true
@@ -415,7 +415,7 @@ static func dialogo(padre: Control, lineas: Array, al_terminar: Callable) -> voi
 					var r: TextureRect = rects[c]
 					r.modulate = Color.WHITE if c == clave else Color(0.45, 0.45, 0.5, 1)
 			else:
-				var tex_u := _tex_de_clave(clave)
+				var tex_u := _tex_de_clave(clave, enemigos_espectrales)
 				rect_unico.texture = tex_u
 				_colocar_retrato(rect_unico, tex_u, 0.82, vp)
 				rect_unico.modulate = Color.WHITE
@@ -465,7 +465,7 @@ static func _clave(nombre: String) -> String:
 	return "Ale" if nombre == "???" or nombre == "Ale" else nombre
 
 
-static func _tex_de_clave(clave: String) -> Texture2D:
+static func _tex_de_clave(clave: String, espectral := false) -> Texture2D:
 	if clave == "Ale":
 		# La imagen de Ale ya está volteada en el archivo (mira a la izquierda)
 		return _medio_cuerpo(Datos.sprite("ale", false), false)
@@ -473,7 +473,7 @@ static func _tex_de_clave(clave: String) -> Texture2D:
 		return null
 	for p in Datos.personajes.values():
 		if String(p.get("nombre", "")) == clave:
-			return _medio_cuerpo(Datos.sprite(String(p.get("imagen", "")), false))
+			return _medio_cuerpo(Datos.sprite(String(p.get("imagen", "")), espectral))
 	return null
 
 

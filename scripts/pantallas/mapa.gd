@@ -163,7 +163,9 @@ func _process(_delta: float) -> void:
 func _combatir(n: Dictionary) -> void:
 	# El diálogo de presentación solo se muestra mientras el combate no se haya ganado
 	var dlg: Array = [] if Estado.nodo_vencido(n["id"]) else n.get("dialogo_antes", [])
-	UI.dialogo(self, dlg, func():
+	var al_terminar := func():
 		Estado.d["energia"] = int(Estado.d["energia"]) - Estado.costo_nodo(n)
 		Estado.guardar()
-		Estado.ir("combate", {"zona": zona["id"], "nodo": n["id"]}))
+		Estado.ir("combate", {"zona": zona["id"], "nodo": n["id"]})
+	# Antes del combate los que hablan son enemigos: espectrales desde Warnes en adelante
+	UI.dialogo(self, dlg, al_terminar, Datos.cambia_forma(zona["id"]))
