@@ -181,6 +181,17 @@ func guardar() -> void:
 	cambio.emit()
 
 
+## Borra una partida guardada (su archivo y su foto). Las demás no se tocan.
+func borrar_partida_id(id: String) -> void:
+	if FileAccess.file_exists(ruta(id)):
+		DirAccess.remove_absolute(ruta(id))
+	if FileAccess.file_exists(ruta_foto(id)):
+		DirAccess.remove_absolute(ruta_foto(id))
+	if ranura == id:
+		ranura = ""
+		d = {}
+
+
 ## Borra solo la partida en uso (las demás no se tocan).
 func borrar_partida() -> void:
 	if ranura != "":
