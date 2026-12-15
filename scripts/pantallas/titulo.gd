@@ -29,26 +29,23 @@ func _comenzar() -> void:
 	var capa := UI.capa_modal(self)
 	var v := UI.centrado(capa, 560)
 	v.add_child(UI.etiqueta("Héroe del Rock", 32, UI.ORO))
-	v.add_child(UI.boton("Continuar partida", func():
-		if Estado.cargar():
-			Estado.ir("centro")
-		else:
-			UI.aviso(self, "Error", "No se pudo leer la partida guardada."), Vector2(0, 72)))
-	v.add_child(UI.boton("Nueva partida", func(): _confirmar_nueva(capa), Vector2(0, 72)))
+	v.add_child(UI.boton("Cargar partida", func(): _elegir_partida(capa), Vector2(0, 72)))
+	v.add_child(UI.boton("Nueva partida", func():
+		capa.queue_free()
+		Estado.ir("creacion"), Vector2(0, 72)))
 
 
-func _confirmar_nueva(capa_anterior: Control) -> void:
+func _elegir_partida(capa_anterior: Control) -> void:
 	capa_anterior.queue_free()
 	var capa := UI.capa_modal(self)
 	var v := UI.centrado(capa, 640)
-	v.add_child(UI.etiqueta("¿Empezar de nuevo?", 30, UI.ORO))
-	v.add_child(UI.etiqueta("Se borrará tu partida actual, con tus seguidores y tu progreso.", 22, UI.TEXTO, true))
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 12)
-	h.add_child(UI.boton("Cancelar", func():
+	v.add_child(UI.etiqueta("Cargar partida", 30, UI.ORO))
+	for p in Estado.listar_partidas():
+		v.add_child(UI.boton("%s · nivel %d" % [p["nombre"], p["nivel"]], func():
+			if Estado.cargar(p["id"]):
+				Estado.ir("centro")
+			else:
+				UI.aviso(self, "Error", "No se pudo leer esa partida."), Vector2(0, 72)))
+	v.add_child(UI.boton("Volver", func():
 		capa.queue_free()
-		listo = true, Vector2(220, 64)))
-	h.add_child(UI.boton("Borrar y empezar", func():
-		Estado.borrar_partida()
-		Estado.ir("creacion"), Vector2(300, 64)))
-	v.add_child(h)
+		_comenzar(), Vector2(220, 64)))

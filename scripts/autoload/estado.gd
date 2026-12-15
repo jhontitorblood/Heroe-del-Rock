@@ -1,14 +1,39 @@
 extends Node
 ## Estado de la partida + reglas de progreso (tareas, energía, despertar, ensayo, derrota).
-## Se guarda en user://partida.json.
+## Cada partida se guarda en user://partidas/<id>.json (varias partidas independientes).
 
 signal cambiar_pantalla(nombre: String, params: Dictionary)
 signal cambio  # se emite cuando cambia algo visible (energía, nivel, etc.)
 
-const RUTA := "user://partida.json"
+const CARPETA := "user://partidas"
+const RUTA_VIEJA := "user://partida.json"
+const RUTA_FOTO_VIEJA := "user://foto_protagonista.png"
 const VERSION := 1
 
 var d: Dictionary = {}  # datos de la partida
+var ranura := ""  # id de la partida en uso ("" si no hay ninguna)
+
+
+func _ready() -> void:
+	_migrar_partida_unica()
+
+
+func ruta(id: String) -> String:
+	return "%s/%s.json" % [CARPETA, id]
+
+
+func ruta_foto(id: String) -> String:
+	return "%s/%s_foto.png" % [CARPETA, id]
+
+
+## La partida que existía antes (un solo archivo) pasa a ser la partida 1.
+func _migrar_partida_unica() -> void:
+	if not FileAccess.file_exists(RUTA_VIEJA):
+		return
+	DirAccess.make_dir_recursive_absolute(CARPETA)
+	DirAccess.rename_absolute(RUTA_VIEJA, ruta("1"))
+	if FileAccess.file_exists(RUTA_FOTO_VIEJA):
+		DirAccess.rename_absolute(RUTA_FOTO_VIEJA, ruta_foto("1"))
 
 
 func ir(nombre: String, params: Dictionary = {}) -> void:
@@ -48,10 +73,35 @@ static func formato_tiempo(seg: int) -> String:
 # =====================================================================
 
 func hay_partida() -> bool:
-	return FileAccess.file_exists(RUTA)
+	return not listar_partidas().is_empty()
+
+
+## Partidas guardadas: [{id, nombre, nivel}], de la más antigua a la más nueva.
+func listar_partidas() -> Array:
+	var out := []
+	if not DirAccess.dir_exists_absolute(CARPETA):
+		return out
+	for f in DirAccess.get_files_at(CARPETA):
+		if not f.ends_with(".json"):
+			continue
+		var id := f.get_basename()
+		var v = JSON.parse_string(FileAccess.get_file_as_string(ruta(id)))
+		if typeof(v) != TYPE_DICTIONARY:
+			continue
+		out.append({"id": id, "nombre": String(v.get("protagonista", {}).get("nombre", "?")), "nivel": int(v.get("nivel", 1))})
+	out.sort_custom(func(a, b): return int(a["id"]) < int(b["id"]))
+	return out
+
+
+func _siguiente_id() -> String:
+	var mayor := 0
+	for p in listar_partidas():
+		mayor = max(mayor, int(p["id"]))
+	return str(mayor + 1)
 
 
 func nueva_partida(genero: String, nombre: String) -> void:
+	ranura = _siguiente_id()
 	var r: Dictionary = Datos.reglas
 	d = {
 		"version": VERSION,
@@ -82,10 +132,12 @@ func nueva_partida(genero: String, nombre: String) -> void:
 	guardar()
 
 
-func cargar() -> bool:
-	if not hay_partida():
+func cargar(id := "") -> bool:
+	if id != "":
+		ranura = id
+	if ranura == "" or not FileAccess.file_exists(ruta(ranura)):
 		return false
-	var txt := FileAccess.get_file_as_string(RUTA)
+	var txt := FileAccess.get_file_as_string(ruta(ranura))
 	var v = JSON.parse_string(txt)
 	if typeof(v) != TYPE_DICTIONARY:
 		return false
@@ -119,32 +171,34 @@ func migrar_ids() -> void:
 
 
 func guardar() -> void:
-	var f := FileAccess.open(RUTA, FileAccess.WRITE)
+	if ranura == "":
+		return
+	DirAccess.make_dir_recursive_absolute(CARPETA)
+	var f := FileAccess.open(ruta(ranura), FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(d))
 		f.close()
 	cambio.emit()
 
 
+## Borra solo la partida en uso (las demás no se tocan).
 func borrar_partida() -> void:
-	if hay_partida():
-		DirAccess.remove_absolute(RUTA)
-	if FileAccess.file_exists(RUTA_FOTO):
-		DirAccess.remove_absolute(RUTA_FOTO)
+	if ranura != "":
+		if FileAccess.file_exists(ruta(ranura)):
+			DirAccess.remove_absolute(ruta(ranura))
+		quitar_foto()
 	d = {}
+	ranura = ""
 
 
 # =====================================================================
 # Foto del protagonista (elegida por el jugador)
 # =====================================================================
 
-const RUTA_FOTO := "user://foto_protagonista.png"
-
-
 ## Foto elegida por el jugador, o la imagen del protagonista si no hay foto.
 func textura_protagonista() -> Texture2D:
-	if FileAccess.file_exists(RUTA_FOTO):
-		var img := Image.load_from_file(RUTA_FOTO)
+	if ranura != "" and FileAccess.file_exists(ruta_foto(ranura)):
+		var img := Image.load_from_file(ruta_foto(ranura))
 		if img:
 			return ImageTexture.create_from_image(img)
 	var g: String = d.get("protagonista", {}).get("genero", "m")
@@ -153,21 +207,21 @@ func textura_protagonista() -> Texture2D:
 
 
 ## Copia una foto al juego (recortada en cuadrado de 512 px). Devuelve "" o el error.
-func guardar_foto(ruta: String) -> String:
-	var img := Image.load_from_file(ruta)
+func guardar_foto(origen: String) -> String:
+	var img := Image.load_from_file(origen)
 	if img == null or img.is_empty():
 		return "No se pudo abrir esa imagen. Prueba con una foto JPG o PNG."
 	var lado: int = min(img.get_width(), img.get_height())
 	img = img.get_region(Rect2i((img.get_width() - lado) / 2, (img.get_height() - lado) / 2, lado, lado))
 	img.resize(512, 512, Image.INTERPOLATE_LANCZOS)
-	if img.save_png(RUTA_FOTO) != OK:
+	if ranura == "" or img.save_png(ruta_foto(ranura)) != OK:
 		return "No se pudo guardar la foto."
 	return ""
 
 
 func quitar_foto() -> void:
-	if FileAccess.file_exists(RUTA_FOTO):
-		DirAccess.remove_absolute(RUTA_FOTO)
+	if ranura != "" and FileAccess.file_exists(ruta_foto(ranura)):
+		DirAccess.remove_absolute(ruta_foto(ranura))
 
 
 func nombre_jugador() -> String:
