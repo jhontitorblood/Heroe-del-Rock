@@ -1549,6 +1549,8 @@
       },
       {
         "id": "portachuelo",
+        "musica_batalla": "musica_batalla_portachuelo",
+        "musica_batalla_inicio": 0,
         "nombre": "Portachuelo",
         "banda": "La Legión del Chorizo Portachueleño",
         "estilo": "Metal épico",

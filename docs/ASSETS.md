@@ -163,6 +163,7 @@ Los sonidos actuales son **provisionales**, creados por código con `tools/gener
 | `musica_batalla_cotoca.mp3` | Música de las batallas de Cotoca ("Last Note Standing"). Empieza en el segundo 10 y, si termina, vuelve al segundo 10. No suena en el secreto de la Laguna Escondida. Cada zona elige su música de batalla en `data/territorios.json` (`musica_batalla` y `musica_batalla_inicio`) |
 | `musica_batalla_warnes.mp3` | Música de las batallas de Warnes. Empieza en el segundo 0 y, si termina, vuelve a ese segundo. Se configura en `data/territorios.json` (`musica_batalla`) |
 | `musica_batalla_montero.mp3` | Música de las batallas de Montero. Empieza en el segundo 4 y, si termina, vuelve a ese segundo. Se configura en `data/territorios.json` (`musica_batalla`) |
+| `musica_batalla_portachuelo.mp3` | Música de las batallas de Portachuelo ("Midnight in Portachuelo"). Empieza en el segundo 0 y, si termina, vuelve a ese segundo. Se configura en `data/territorios.json` (`musica_batalla`) |
 
 Para cambiarla, sube otra canción con el mismo nombre (`musica_menu.mp3` u `musica_menu.ogg`). El volumen y el encendido de la música y de los efectos se ajustan en **SONIDO** del menú principal y se guardan aparte de la partida.
 
