@@ -22,6 +22,7 @@ func _ready() -> void:
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	m.add_child(v)
 	v.add_child(UI.encabezado(zona["nombre"], volver_centro))
+	v.add_child(_barra_zonas())
 	var info := UI.panel()
 	info.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	if zona.get("info_esquina", "") == "abajo_derecha":
@@ -57,6 +58,35 @@ func _ready() -> void:
 				fi.add_child(UI.icono_tipo(ident[par[0]], 28))
 				fi.add_child(UI.etiqueta(par[1] + "  ", 16, Datos.color_familia(ident[par[0]])))
 		iv.add_child(fi)
+
+
+## Zonas abiertas en el orden del mapa de campaña.
+func _zonas_abiertas() -> Array:
+	var lista := []
+	for dep in Datos.territorios.values():
+		for z in dep["zonas"]:
+			if z.has("nodos") and Estado.zona_disponible(z):
+				lista.append(z)
+	return lista
+
+
+## Botones para ir a la zona abierta anterior o siguiente sin volver al menú.
+func _barra_zonas() -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_theme_constant_override("separation", 12)
+	var lista := _zonas_abiertas()
+	var idx := -1
+	for i in lista.size():
+		if lista[i]["id"] == zona["id"]:
+			idx = i
+	if idx > 0:
+		var ant: Dictionary = lista[idx - 1]
+		h.add_child(UI.boton("< " + ant["nombre"], func(): Estado.ir("mapa", {"zona": ant["id"]}), Vector2(260, 56)))
+	if idx >= 0 and idx < lista.size() - 1:
+		var sig: Dictionary = lista[idx + 1]
+		h.add_child(UI.boton(sig["nombre"] + " >", func(): Estado.ir("mapa", {"zona": sig["id"]}), Vector2(260, 56)))
+	return h
 
 
 ## Punto del mapa: ícono de estado sobre el marcador del arte y etiqueta corta debajo.
