@@ -471,6 +471,8 @@
       },
       {
         "id": "warnes",
+        "musica_batalla": "warnes_batalla",
+        "musica_batalla_inicio": 0,
         "nombre": "Warnes",
         "banda": "Los Horneados del Metal de Warnes",
         "estilo": "Heavy metal",
@@ -977,6 +979,8 @@
       },
       {
         "id": "montero",
+        "musica_batalla": "montero_batalla",
+        "musica_batalla_inicio": 4,
         "nombre": "Montero",
         "banda": "Los Patos Rocosos",
         "estilo": "Thrash metal",
