@@ -51,7 +51,7 @@ func _version() -> void:
 	est.content_margin_bottom = 2
 	caja.add_theme_stylebox_override("panel", est)
 	caja.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	caja.add_child(_texto("VERSIÓN 0.2 · BETA DE COTOCA", 18, ROJO, Color.BLACK, 4))
+	caja.add_child(_texto("VERSIÓN 0.2 · BETA DE SANTA CRUZ", 18, ROJO, Color.BLACK, 4))
 	caja.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	caja.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	caja.offset_right = -8

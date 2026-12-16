@@ -7,7 +7,7 @@ var listo := false
 
 func _ready() -> void:
 	UI.fondo(self, Datos.textura("escenarios", "esc_inicio"), 0.0)
-	var ver := UI.etiqueta("v0.2 · Beta de Cotoca", 16, Color(1, 1, 1, 0.5))
+	var ver := UI.etiqueta("v0.2 · Beta de Santa Cruz", 16, Color(1, 1, 1, 0.5))
 	ver.position = Vector2(16, 12)
 	add_child(ver)
 	# Evita que el doble toque que saltó el video cuente aquí

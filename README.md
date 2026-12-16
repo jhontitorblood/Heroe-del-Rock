@@ -2,7 +2,7 @@
 
 RPG táctico por turnos para Android, ambientado en Bolivia, donde el progreso nace de **tareas reales**: ejercicio, práctica de instrumento, tareas de la casa y trabajo o estudio.
 
-**Versión 0.2.0: beta de Cotoca.** Arte provisional. Hecho con Godot 4.6.1.
+**Versión 0.2.0: beta de Santa Cruz.** Arte provisional. Hecho con Godot 4.6.1.
 
 ## Descargar e instalar el APK
 
