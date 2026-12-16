@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dg0xaufmiuwdq"
-path="res://.godot/imported/0008.png-bc32b1c2b65266567a1c41aa8b6ccdc1.ctex"
+uid="uid://dwo5tqkkcjik2"
+path="res://.godot/imported/0009.png-d5c2800dc024fc484a4dfea2b4e2bde5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/animaciones/protagonista_m_rock/0008.png"
-dest_files=["res://.godot/imported/0008.png-bc32b1c2b65266567a1c41aa8b6ccdc1.ctex"]
+source_file="res://assets/animaciones/protagonista_m_rock/0009.png"
+dest_files=["res://.godot/imported/0009.png-d5c2800dc024fc484a4dfea2b4e2bde5.ctex"]
 
 [params]
 
