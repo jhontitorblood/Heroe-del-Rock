@@ -110,22 +110,19 @@ func zona_de_personaje(base_id: String) -> String:
 	return String(_zona_de.get(base_id, ""))
 
 
-## Desde Warnes en adelante los enemigos son espectrales; Cotoca conserva sus sprites.
+## Todos los enemigos del juego son espectrales (incluida Cotoca).
 func cambia_forma(zona_id: String) -> bool:
-	return zona_id != "" and zona_id != "cotoca"
+	return zona_id != ""
 
 
-## Enemigo: espectral si su zona cambia de forma.
-func espectral_enemigo(base_id: String) -> bool:
-	return cambia_forma(zona_de_personaje(base_id))
+## Enemigo: siempre espectral.
+func espectral_enemigo(_base_id: String) -> bool:
+	return true
 
 
-## Aliado: normal si su zona de origen cambia de forma; si no, el valor por defecto.
-func espectral_aliado(base_id: String, por_defecto: bool) -> bool:
-	var z := zona_de_personaje(base_id)
-	if cambia_forma(z):
-		return false
-	return por_defecto
+## Aliado: siempre normal en todo el juego.
+func espectral_aliado(_base_id: String, _por_defecto: bool) -> bool:
+	return false
 
 
 func familia_de(base_id: String) -> String:
