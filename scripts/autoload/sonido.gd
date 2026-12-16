@@ -6,7 +6,7 @@ extends Node
 ##   aparte de la partida, así se conservan aunque empieces una partida nueva.
 
 const RUTA_AJUSTES := "user://ajustes.json"
-const MUSICA_MENU := "res://assets/musica/menu"
+const MUSICA_MENU := "res://assets/musica/musica_menu"
 ## Pantallas sin música de menús (todas las demás la tienen)
 const SIN_MUSICA := ["intro", "combate"]
 const BUS_MUSICA := "Musica"

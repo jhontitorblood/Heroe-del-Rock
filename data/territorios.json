@@ -466,12 +466,12 @@
           "unico": "idiofono",
           "descripcion": "Bandas de pueblo y voces de fiesta, el ritmo de la tamborita camba y la marimba del Jichi."
         },
-        "musica_batalla": "batalla_cotoca",
+        "musica_batalla": "musica_batalla_cotoca",
         "musica_batalla_inicio": 10
       },
       {
         "id": "warnes",
-        "musica_batalla": "warnes_batalla",
+        "musica_batalla": "musica_batalla_warnes",
         "musica_batalla_inicio": 0,
         "nombre": "Warnes",
         "banda": "Los Horneados del Metal de Warnes",
@@ -979,7 +979,7 @@
       },
       {
         "id": "montero",
-        "musica_batalla": "montero_batalla",
+        "musica_batalla": "musica_batalla_montero",
         "musica_batalla_inicio": 4,
         "nombre": "Montero",
         "banda": "Los Patos Rocosos",
