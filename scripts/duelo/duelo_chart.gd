@@ -66,7 +66,7 @@ static func cargar(carpeta: String, instrumento := "guitarra", dificultad := "ex
 	var ini := leer_ini(ruta_ini) if ruta_ini != "" else {}
 
 	if ruta_mid != "":
-		var bytes := FileAccess.get_file_as_bytes(ruta_mid)
+		var bytes: PackedByteArray = leer_bytes(ruta_mid)["bytes"]
 		if bytes.is_empty():
 			return _error("No se pudo leer " + ruta_mid)
 		var r := parse_midi(bytes, ini, instrumento, dificultad)
@@ -74,7 +74,7 @@ static func cargar(carpeta: String, instrumento := "guitarra", dificultad := "ex
 		if r.get("ok", false) or ruta_chart == "":
 			return r
 		# el .mid no sirvió: se intenta con el .chart de la misma carpeta
-		var texto_alt := texto_chart(FileAccess.get_file_as_bytes(ruta_chart))
+		var texto_alt := texto_chart(leer_bytes(ruta_chart)["bytes"])
 		if texto_alt != "":
 			var r_alt := parse_chart(texto_alt, ini, instrumento, dificultad)
 			r_alt["formato"] = "chart"
@@ -82,14 +82,26 @@ static func cargar(carpeta: String, instrumento := "guitarra", dificultad := "ex
 				return r_alt
 		return r
 	if ruta_chart != "":
-		var bytes_c := FileAccess.get_file_as_bytes(ruta_chart)
+		var lectura := leer_bytes(ruta_chart)
+		var bytes_c: PackedByteArray = lectura["bytes"]
 		if bytes_c.is_empty():
-			return _error("No se pudo leer %s (0 bytes: falta el permiso de archivos o el archivo está vacío)" % ruta_chart.get_file())
-		var texto := texto_chart(bytes_c)
-		var r2 := parse_chart(texto, ini, instrumento, dificultad)
+			return _error("No se pudo leer %s (%s)" % [ruta_chart.get_file(), String(lectura["info"])])
+		var r2 := parse_chart(texto_chart(bytes_c), ini, instrumento, dificultad)
 		r2["formato"] = "chart"
 		if not r2.get("ok", false) and "secciones" in String(r2.get("error", "")):
-			r2["error"] = String(r2["error"]) + " Archivo " + _vista_bytes(bytes_c)
+			# segundo intento: copiar el archivo a la carpeta de la app y leer la copia
+			var copia := "user://duelo_copia.chart"
+			var detalle := ""
+			if DirAccess.copy_absolute(ruta_chart, copia) == OK:
+				var l2 := leer_bytes(copia)
+				var r3 := parse_chart(texto_chart(l2["bytes"]), ini, instrumento, dificultad)
+				if r3.get("ok", false) or not ("secciones" in String(r3.get("error", ""))):
+					r3["formato"] = "chart"
+					return r3
+				detalle = " Copia: " + _vista_bytes(l2["bytes"])
+			else:
+				detalle = " (no se pudo copiar el archivo)"
+			r2["error"] = String(r2["error"]) + " Archivo %s %s.%s" % [String(lectura["info"]), _vista_bytes(bytes_c), detalle]
 		return r2
 	return _error("La carpeta no tiene notes.chart ni notes.mid")
 
@@ -150,6 +162,22 @@ static func texto_chart(b: PackedByteArray) -> String:
 
 static func _tiene_secciones(texto: String) -> bool:
 	return _secciones_chart(texto).size() > 0
+
+
+## Lee un archivo completo por bloques. Devuelve {bytes, info} (info explica la lectura).
+static func leer_bytes(ruta: String) -> Dictionary:
+	var f := FileAccess.open(ruta, FileAccess.READ)
+	if f == null:
+		return {"bytes": PackedByteArray(), "info": "no se pudo abrir, error %d" % FileAccess.get_open_error()}
+	var largo := f.get_length()
+	var out := PackedByteArray()
+	while not f.eof_reached():
+		var parte := f.get_buffer(65536)
+		if parte.is_empty():
+			break
+		out.append_array(parte)
+	f.close()
+	return {"bytes": out, "info": "tamaño %d, leídos %d" % [largo, out.size()]}
 
 
 static func _vista_bytes(b: PackedByteArray) -> String:

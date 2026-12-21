@@ -355,9 +355,11 @@ func _prueba_pantalla() -> void:
 	Ajustes.reiniciar(true)
 	Ajustes.poner("modo", "duelo")
 	Datos.reglas["duelo"]["segmento_seg"] = 20
-	var ficha := Biblioteca.entrada(_crear_cancion_prueba())
-	ficha["jugable"] = true
-	ficha["pistas"] = []
+	var real := OS.get_environment("DUELO_CANCION")  # carpeta de una canción real (opcional)
+	var ficha := Biblioteca.entrada(real if real != "" else _crear_cancion_prueba())
+	if real == "":
+		ficha["jugable"] = true
+		ficha["pistas"] = []
 	Biblioteca.establecer([ficha])
 	_ok("pantalla: la canción de prueba se lee", Biblioteca.leer_chart(ficha["ruta"], "experto").get("ok", false))
 	Engine.time_scale = 5.0
@@ -375,7 +377,7 @@ func _prueba_pantalla() -> void:
 	while c.panel_capa == null and t < 600:
 		await _esperar(1)
 		t += 1
-	_ok("pantalla: aparece el panel previo", c.panel_capa != null and c.cancion.get("nombre", "") == "Prueba de duelo")
+	_ok("pantalla: aparece el panel previo", c.panel_capa != null and (real != "" or c.cancion.get("nombre", "") == "Prueba de duelo"))
 	_ok("pantalla: el panel tiene ¡A tocar!", _pulsar(c.panel_capa, ["¡A tocar!"]))
 	t = 0
 	while (c.pista == null or c.motor == null) and t < 600:
@@ -472,7 +474,7 @@ func _prueba_pantalla() -> void:
 	var pc = main.actual
 	var tocada := false
 	for bt in pc.find_children("*", "Button", true, false):
-		if "Prueba de duelo" in bt.text:
+		if String(ficha["nombre"]) in bt.text:
 			bt.pressed.emit()
 			tocada = true
 			break
