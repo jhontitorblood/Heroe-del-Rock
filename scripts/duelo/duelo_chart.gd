@@ -74,7 +74,7 @@ static func cargar(carpeta: String, instrumento := "guitarra", dificultad := "ex
 		if r.get("ok", false) or ruta_chart == "":
 			return r
 		# el .mid no sirvió: se intenta con el .chart de la misma carpeta
-		var texto_alt := leer_texto(ruta_chart)
+		var texto_alt := texto_chart(FileAccess.get_file_as_bytes(ruta_chart))
 		if texto_alt != "":
 			var r_alt := parse_chart(texto_alt, ini, instrumento, dificultad)
 			r_alt["formato"] = "chart"
@@ -82,11 +82,14 @@ static func cargar(carpeta: String, instrumento := "guitarra", dificultad := "ex
 				return r_alt
 		return r
 	if ruta_chart != "":
-		var texto := leer_texto(ruta_chart)
-		if texto == "":
-			return _error("No se pudo leer " + ruta_chart)
+		var bytes_c := FileAccess.get_file_as_bytes(ruta_chart)
+		if bytes_c.is_empty():
+			return _error("No se pudo leer %s (0 bytes: falta el permiso de archivos o el archivo está vacío)" % ruta_chart.get_file())
+		var texto := texto_chart(bytes_c)
 		var r2 := parse_chart(texto, ini, instrumento, dificultad)
 		r2["formato"] = "chart"
+		if not r2.get("ok", false) and "secciones" in String(r2.get("error", "")):
+			r2["error"] = String(r2["error"]) + " Archivo " + _vista_bytes(bytes_c)
 		return r2
 	return _error("La carpeta no tiene notes.chart ni notes.mid")
 
@@ -115,6 +118,48 @@ static func decodificar_texto(b: PackedByteArray) -> String:
 	if b.size() >= 3 and b[0] == 0xEF and b[1] == 0xBB and b[2] == 0xBF:
 		return b.slice(3).get_string_from_utf8()
 	return b.get_string_from_utf8()
+
+
+## Decodifica un .chart probando varias codificaciones hasta que aparezcan secciones.
+static func texto_chart(b: PackedByteArray) -> String:
+	var primero := decodificar_texto(b)
+	if _tiene_secciones(primero):
+		return primero
+	var sin_ceros := PackedByteArray()
+	for x in b:
+		if x != 0:
+			sin_ceros.append(x)
+	var invertido := b.duplicate()
+	var i := 0
+	while i + 1 < invertido.size():
+		var t := invertido[i]
+		invertido[i] = invertido[i + 1]
+		invertido[i + 1] = t
+		i += 2
+	var candidatos := [
+		b.get_string_from_utf16(),
+		invertido.get_string_from_utf16(),
+		sin_ceros.get_string_from_utf8(),
+		b.get_string_from_ascii(),
+	]
+	for c in candidatos:
+		if _tiene_secciones(String(c)):
+			return String(c)
+	return primero
+
+
+static func _tiene_secciones(texto: String) -> bool:
+	return _secciones_chart(texto).size() > 0
+
+
+static func _vista_bytes(b: PackedByteArray) -> String:
+	var n := mini(b.size(), 24)
+	var hex := []
+	var txt := ""
+	for k in n:
+		hex.append("%02X" % b[k])
+		txt += char(b[k]) if b[k] >= 32 and b[k] < 127 else "."
+	return "(%d bytes) empieza por: %s | %s" % [b.size(), " ".join(hex), txt]
 
 
 ## Lee un song.ini. Devuelve las claves en minúsculas.
@@ -220,6 +265,7 @@ static func _secciones_chart(texto: String) -> Dictionary:
 	var out := {}
 	var actual := ""
 	var dentro := false
+	texto = texto.replace("\r\n", "\n").replace("\r", "\n").replace("\u0000", "")
 	for linea in texto.split("\n"):
 		var l := linea.strip_edges()
 		if l == "":

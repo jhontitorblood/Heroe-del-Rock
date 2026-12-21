@@ -83,6 +83,17 @@ func _prueba_lector() -> void:
 	var u8 := DueloChart.parse_chart(DueloChart.decodificar_texto(bom8), {}, "guitarra", "experto")
 	_ok("lector: UTF-8 con BOM y CRLF", u8.ok and u8.notas.size() == 17, str(u8.get("error", "")))
 
+	var cr := DueloChart.parse_chart(DueloChart.texto_chart(texto_a.replace("\n", "\r").to_utf8_buffer()), {}, "guitarra", "experto")
+	_ok("lector: saltos de línea CR", cr.ok and cr.notas.size() == 17, str(cr.get("error", "")))
+	var ceros := PackedByteArray()
+	for x in texto_a.to_utf8_buffer():
+		ceros.append(x)
+		ceros.append(0)
+	var nul := DueloChart.parse_chart(DueloChart.texto_chart(ceros), {}, "guitarra", "experto")
+	_ok("lector: UTF-16 sin BOM", nul.ok and nul.notas.size() == 17, str(nul.get("error", "")))
+	var basura := DueloChart.parse_chart(DueloChart.texto_chart(PackedByteArray([1, 2, 3, 4, 5, 6])), {}, "guitarra", "experto")
+	_ok("lector: archivo que no es chart da error claro", not basura.ok and "secciones" in String(basura.error))
+
 	# Chart sin guitarra: usa otra pista y, si no hay ninguna, explica qué pistas tiene
 	var dir := OS.get_cache_dir().path_join("duelo_prueba_instr")
 	DirAccess.make_dir_recursive_absolute(dir)
