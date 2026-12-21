@@ -14,6 +14,7 @@ extends RefCounted
 
 const INSTRUMENTOS := {
 	"guitarra": {"chart": "Single", "mid": ["PART GUITAR", "T1 GEMS"]},
+	"guitarra_coop": {"chart": "DoubleGuitar", "mid": ["PART GUITAR COOP"]},
 	"bajo": {"chart": "DoubleBass", "mid": ["PART BASS"]},
 	"ritmo": {"chart": "DoubleRhythm", "mid": ["PART RHYTHM"]},
 	"bateria": {"chart": "Drums", "mid": ["PART DRUMS"]},
@@ -28,6 +29,8 @@ const DIFICULTADES := {
 	"experto": {"chart": "Expert", "base": 95},
 }
 const DIF_ORDEN := ["facil", "medio", "dificil", "experto"]
+## Si el chart no tiene guitarra se usa la primera de estas pistas que exista.
+const INSTR_ORDEN := ["guitarra", "guitarra_coop", "ritmo", "bajo", "teclado", "bateria"]
 
 const NOTA_ESTRELLA_MID := 116
 
@@ -71,7 +74,7 @@ static func cargar(carpeta: String, instrumento := "guitarra", dificultad := "ex
 		if r.get("ok", false) or ruta_chart == "":
 			return r
 		# el .mid no sirvió: se intenta con el .chart de la misma carpeta
-		var texto_alt := FileAccess.get_file_as_string(ruta_chart)
+		var texto_alt := leer_texto(ruta_chart)
 		if texto_alt != "":
 			var r_alt := parse_chart(texto_alt, ini, instrumento, dificultad)
 			r_alt["formato"] = "chart"
@@ -79,7 +82,7 @@ static func cargar(carpeta: String, instrumento := "guitarra", dificultad := "ex
 				return r_alt
 		return r
 	if ruta_chart != "":
-		var texto := FileAccess.get_file_as_string(ruta_chart)
+		var texto := leer_texto(ruta_chart)
 		if texto == "":
 			return _error("No se pudo leer " + ruta_chart)
 		var r2 := parse_chart(texto, ini, instrumento, dificultad)
@@ -88,12 +91,38 @@ static func cargar(carpeta: String, instrumento := "guitarra", dificultad := "ex
 	return _error("La carpeta no tiene notes.chart ni notes.mid")
 
 
+## Lee un archivo de texto detectando UTF-8 (con o sin BOM) y UTF-16 (LE o BE).
+static func leer_texto(ruta: String) -> String:
+	return decodificar_texto(FileAccess.get_file_as_bytes(ruta))
+
+
+static func decodificar_texto(b: PackedByteArray) -> String:
+	if b.size() >= 2:
+		if b[0] == 0xFF and b[1] == 0xFE:
+			return b.slice(2).get_string_from_utf16()
+		if b[0] == 0xFE and b[1] == 0xFF:
+			var inv := b.slice(2)
+			var i := 0
+			while i + 1 < inv.size():
+				var t := inv[i]
+				inv[i] = inv[i + 1]
+				inv[i + 1] = t
+				i += 2
+			return inv.get_string_from_utf16()
+		# UTF-16 sin BOM: los caracteres ASCII dejan un 0 en cada segundo byte
+		if b.size() >= 8 and b[1] == 0 and b[3] == 0 and b[5] == 0 and b[0] != 0:
+			return b.get_string_from_utf16()
+	if b.size() >= 3 and b[0] == 0xEF and b[1] == 0xBB and b[2] == 0xBF:
+		return b.slice(3).get_string_from_utf8()
+	return b.get_string_from_utf8()
+
+
 ## Lee un song.ini. Devuelve las claves en minúsculas.
 static func leer_ini(ruta: String) -> Dictionary:
 	var out := {}
 	if not FileAccess.file_exists(ruta):
 		return out
-	var texto := FileAccess.get_file_as_string(ruta)
+	var texto := leer_texto(ruta)
 	if texto.begins_with("\ufeff"):
 		texto = texto.substr(1)
 	for linea in texto.split("\n"):
@@ -162,7 +191,7 @@ static func parse_chart(texto: String, ini := {}, instrumento := "guitarra", dif
 	# pista pedida
 	var nombre_sec: String = DIFICULTADES[dificultad].chart + INSTRUMENTOS[instrumento].chart
 	if not secciones.has(nombre_sec):
-		return _error("El chart no tiene la pista " + nombre_sec)
+		return _error("El chart no tiene la pista %s. Pistas que sí tiene: %s" % [nombre_sec, _pistas_de(secciones)])
 	var eventos: Array = secciones[nombre_sec].eventos
 
 	var crudas: Array = []      # {tick, carril, len, abierta}
@@ -221,6 +250,16 @@ static func _secciones_chart(texto: String) -> Dictionary:
 		else:
 			out[actual].kv[izq] = der.trim_prefix("\"").trim_suffix("\"")
 	return out
+
+
+static func _pistas_de(secciones: Dictionary) -> String:
+	var l := []
+	for k in secciones:
+		if not (String(k) in ["Song", "SyncTrack", "Events"]):
+			l.append(String(k))
+	if l.is_empty():
+		return "ninguna (el archivo no parece un .chart válido: %d secciones)" % secciones.size()
+	return ", ".join(l)
 
 
 static func _meta_chart(cancion: Dictionary, ini: Dictionary) -> Dictionary:

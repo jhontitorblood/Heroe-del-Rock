@@ -189,18 +189,26 @@ static func cargar_cache(raices: Array) -> Array:
 static func leer_chart(ruta: String, dificultad := "medio", instrumento := "guitarra") -> Dictionary:
 	var orden: Array = DueloChart.DIF_ORDEN
 	var i := orden.find(dificultad)
-	var intentos := [dificultad]
+	var dificultades := [dificultad]
 	for k in range(i - 1, -1, -1):
-		intentos.append(orden[k])
+		dificultades.append(orden[k])
 	for k in range(i + 1, orden.size()):
-		intentos.append(orden[k])
-	var ultimo := {}
-	for dif in intentos:
-		var r: Dictionary = DueloChart.cargar(ruta, instrumento, dif)
-		if r.get("ok", false):
-			return r
-		ultimo = r
-	return ultimo
+		dificultades.append(orden[k])
+	# Primero la guitarra; si el chart no la tiene, otra pista de 5 carriles.
+	var instrumentos := [instrumento]
+	for ins in DueloChart.INSTR_ORDEN:
+		if not ins in instrumentos:
+			instrumentos.append(ins)
+	var primero := {}
+	for ins in instrumentos:
+		for dif in dificultades:
+			var r: Dictionary = DueloChart.cargar(ruta, ins, dif)
+			if r.get("ok", false):
+				r["instrumento"] = ins
+				return r
+			if primero.is_empty():
+				primero = r
+	return primero
 
 
 ## Carga el audio de la canción. Con varias pistas las reproduce sincronizadas.
@@ -255,7 +263,8 @@ static func probar(c: Dictionary, dificultad: String) -> Dictionary:
 			return {"ok": false, "texto": "No se pudo cargar el audio. " + diagnosticar_audio(pistas)}
 		var seg := int(a.get_length())
 		dur = " · audio %d:%02d" % [seg / 60, seg % 60]
-	return {"ok": true, "texto": "Dificultad %s · %d notas · formato %s%s" % [String(r.get("dificultad", dificultad)), notas, String(c.get("formato", "?")), dur]}
+	var pista := "" if String(r.get("instrumento", "guitarra")) == "guitarra" else " · pista de " + String(r.get("instrumento", "")).replace("_", " ")
+	return {"ok": true, "texto": "Dificultad %s · %d notas · formato %s%s%s" % [String(r.get("dificultad", dificultad)), notas, String(c.get("formato", "?")), pista, dur]}
 
 
 static func _flujo(ruta: String) -> AudioStream:

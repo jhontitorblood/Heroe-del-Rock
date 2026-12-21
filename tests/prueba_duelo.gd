@@ -62,6 +62,43 @@ func _prueba_lector() -> void:
 	var d := Biblioteca.leer_chart(ProjectSettings.globalize_path(base + "mid_b"), "facil")
 	_ok("lector: dificultad sin notas usa otra", d.ok and d.dificultad != "facil")
 
+	# Codificaciones: UTF-16 con BOM, UTF-16 BE y UTF-8 con BOM
+	var ruta_a := ProjectSettings.globalize_path(base + "chart_a")
+	var texto_a := FileAccess.get_file_as_string(ruta_a.path_join("notes.chart"))
+	var bytes16 := PackedByteArray([0xFF, 0xFE])
+	bytes16.append_array(texto_a.to_utf16_buffer())
+	var u16 := DueloChart.parse_chart(DueloChart.decodificar_texto(bytes16), {}, "guitarra", "experto")
+	_ok("lector: UTF-16 con BOM", u16.ok and u16.notas.size() == 17, str(u16.get("error", "")))
+	var bytes_be := PackedByteArray([0xFE, 0xFF])
+	var le := texto_a.to_utf16_buffer()
+	var k := 0
+	while k + 1 < le.size():
+		bytes_be.append(le[k + 1])
+		bytes_be.append(le[k])
+		k += 2
+	var ube := DueloChart.parse_chart(DueloChart.decodificar_texto(bytes_be), {}, "guitarra", "experto")
+	_ok("lector: UTF-16 BE", ube.ok and ube.notas.size() == 17, str(ube.get("error", "")))
+	var bom8 := PackedByteArray([0xEF, 0xBB, 0xBF])
+	bom8.append_array(texto_a.replace("\n", "\r\n").to_utf8_buffer())
+	var u8 := DueloChart.parse_chart(DueloChart.decodificar_texto(bom8), {}, "guitarra", "experto")
+	_ok("lector: UTF-8 con BOM y CRLF", u8.ok and u8.notas.size() == 17, str(u8.get("error", "")))
+
+	# Chart sin guitarra: usa otra pista y, si no hay ninguna, explica qué pistas tiene
+	var dir := OS.get_cache_dir().path_join("duelo_prueba_instr")
+	DirAccess.make_dir_recursive_absolute(dir)
+	var sin_guitarra := texto_a.replace("Single]", "GHLGuitar]")
+	var f := FileAccess.open(dir.path_join("notes.chart"), FileAccess.WRITE)
+	f.store_string(sin_guitarra)
+	f = null
+	var rb := Biblioteca.leer_chart(dir, "medio")
+	_ok("lector: sin guitarra usa otra pista", rb.ok and rb.instrumento != "guitarra", str(rb.get("error", "")))
+	var solo_ghl := texto_a.replace("Single]", "GHLGuitar]").replace("DoubleBass]", "GHLBass]").replace("Drums]", "GHLRhythm]")
+	f = FileAccess.open(dir.path_join("notes.chart"), FileAccess.WRITE)
+	f.store_string(solo_ghl)
+	f = null
+	var rn := Biblioteca.leer_chart(dir, "medio")
+	_ok("lector: sin pistas jugables explica cuáles tiene", not rn.ok and "GHLGuitar" in String(rn.error), str(rn.get("error", "")))
+
 
 func _prueba_biblioteca() -> void:
 	var raiz := ProjectSettings.globalize_path("res://tests/fixtures_duelo")
