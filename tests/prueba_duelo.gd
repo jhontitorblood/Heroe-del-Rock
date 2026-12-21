@@ -53,17 +53,17 @@ func _batalla_c1() -> Batalla:
 
 func _prueba_lector() -> void:
 	var base := "res://tests/fixtures_duelo/"
-	var a := DueloChart.cargar(ProjectSettings.globalize_path(base + "chart_a"), "guitarra", "experto")
+	var a := DueloChart.cargar(base + "chart_a", "guitarra", "experto")
 	_ok("lector: chart experto", a.ok and a.notas.size() == 17, str(a.get("error", "")))
 	_ok("lector: delay del song.ini", is_equal_approx(a.meta.delay, 0.1))
 	_ok("lector: fase de estrella", a.fases_estrella.size() == 1)
-	var m := DueloChart.cargar(ProjectSettings.globalize_path(base + "mid_b"), "guitarra", "experto")
+	var m := DueloChart.cargar(base + "mid_b", "guitarra", "experto")
 	_ok("lector: mid experto", m.ok and m.notas.size() == 11, str(m.get("error", "")))
-	var d := Biblioteca.leer_chart(ProjectSettings.globalize_path(base + "mid_b"), "facil")
+	var d := Biblioteca.leer_chart(base + "mid_b", "facil")
 	_ok("lector: dificultad sin notas usa otra", d.ok and d.dificultad != "facil")
 
 	# Codificaciones: UTF-16 con BOM, UTF-16 BE y UTF-8 con BOM
-	var ruta_a := ProjectSettings.globalize_path(base + "chart_a")
+	var ruta_a := base + "chart_a"
 	var texto_a := FileAccess.get_file_as_string(ruta_a.path_join("notes.chart"))
 	var bytes16 := PackedByteArray([0xFF, 0xFE])
 	bytes16.append_array(texto_a.to_utf16_buffer())
@@ -112,7 +112,7 @@ func _prueba_lector() -> void:
 
 
 func _prueba_biblioteca() -> void:
-	var raiz := ProjectSettings.globalize_path("res://tests/fixtures_duelo")
+	var raiz := "res://tests/fixtures_duelo"
 	var lista: Array = await Biblioteca.escanear(raiz)
 	_ok("biblioteca: encuentra las 3 carpetas", lista.size() == 3, str(lista.size()))
 	var e: Dictionary = Biblioteca.entrada(raiz.path_join("chart_a"))

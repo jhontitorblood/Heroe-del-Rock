@@ -73,6 +73,21 @@ jobs:
           if grep -q "FALLO\|SCRIPT ERROR" prueba_duelo.log; then echo "La prueba del duelo encontró errores"; exit 1; fi
           grep -q "FIN DE LA PRUEBA DEL DUELO" prueba_duelo.log
 
+      - name: Prueba del duelo con el juego empaquetado (igual que en el celular)
+        run: |
+          # El juego exportado compila los scripts de otra forma que el editor: se prueba ese modo.
+          cp export_presets.cfg /tmp/export_presets.bak
+          sed -i 's#exclude_filter="tests/\*, tools/\*, docs/\*"#exclude_filter="tools/*, docs/*"#; s#include_filter="data/\*.json"#include_filter="data/*.json, tests/fixtures_duelo/*"#' export_presets.cfg
+          mkdir -p build
+          godot --headless --export-pack "Android" "$PWD/build/prueba.pck"
+          cp /tmp/export_presets.bak export_presets.cfg
+          cd build
+          godot --headless --main-pack prueba.pck res://tests/prueba_duelo.tscn 2>&1 | tee ../prueba_pck.log
+          cd ..
+          rm -f build/prueba.pck
+          if grep -q "FALLO\|SCRIPT ERROR" prueba_pck.log; then echo "La prueba empaquetada encontró errores"; exit 1; fi
+          grep -q "FIN DE LA PRUEBA DEL DUELO" prueba_pck.log
+
       - name: Exportar APK
         run: |
           mkdir -v -p build

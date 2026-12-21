@@ -291,7 +291,8 @@ static func parse_chart(texto: String, ini := {}, instrumento := "guitarra", dif
 ## Devuelve {nombre: {kv: {}, eventos: [{tick, tipo, args}]}}
 static func _secciones_chart(texto: String) -> Dictionary:
 	var out := {}
-	var actual := ""
+	var kv_actual := {}
+	var ev_actual := []
 	var dentro := false
 	texto = texto.replace("\r\n", "\n").replace("\r", "\n").replace("\u0000", "")
 	for linea in texto.split("\n"):
@@ -300,8 +301,14 @@ static func _secciones_chart(texto: String) -> Dictionary:
 			continue
 		if not dentro:
 			if l.begins_with("[") and l.ends_with("]"):
-				actual = l.substr(1, l.length() - 2)
-				out[actual] = {"kv": {}, "eventos": []}
+				# Cada sección recibe diccionario y lista propios, creados en ejecución
+				# (en el juego exportado los literales constantes son de solo lectura).
+				kv_actual = Dictionary()
+				ev_actual = Array()
+				var sec := Dictionary()
+				sec["kv"] = kv_actual
+				sec["eventos"] = ev_actual
+				out[l.substr(1, l.length() - 2)] = sec
 			elif l == "{":
 				dentro = true
 			continue
@@ -317,12 +324,17 @@ static func _secciones_chart(texto: String) -> Dictionary:
 			var partes := der.split(" ", false)
 			if partes.size() == 0:
 				continue
-			var args: Array = []
+			var args := Array()
 			for k in range(1, partes.size()):
 				args.append(partes[k])
-			(out[actual].eventos as Array).append({"tick": int(izq), "tipo": partes[0], "args": args, "crudo": der})
+			var ev := Dictionary()
+			ev["tick"] = int(izq)
+			ev["tipo"] = partes[0]
+			ev["args"] = args
+			ev["crudo"] = der
+			ev_actual.append(ev)
 		else:
-			out[actual].kv[izq] = der.trim_prefix("\"").trim_suffix("\"")
+			kv_actual[izq] = der.trim_prefix("\"").trim_suffix("\"")
 	return out
 
 
