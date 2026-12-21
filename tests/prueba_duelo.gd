@@ -9,6 +9,7 @@ const Motor = preload("res://scripts/duelo/duelo_motor.gd")
 const DueloChart = preload("res://scripts/duelo/duelo_chart.gd")
 const Biblioteca = preload("res://scripts/duelo/duelo_biblioteca.gd")
 const Ajustes = preload("res://scripts/duelo/duelo_ajustes.gd")
+const Progreso = preload("res://scripts/duelo/duelo_progreso.gd")
 
 var main: Control
 
@@ -26,6 +27,7 @@ func _ok(nombre: String, cond: bool, extra := "") -> void:
 func _ready() -> void:
 	seed(7)
 	_prueba_lector()
+	_prueba_progreso()
 	await _prueba_biblioteca()
 	_prueba_motor()
 	_prueba_modo_auto()
@@ -306,6 +308,44 @@ func _balance() -> void:
 		print(linea)
 
 
+func _prueba_progreso() -> void:
+	Progreso.reiniciar(true)
+	Ajustes.reiniciar(true)
+	var c := Biblioteca.entrada("res://tests/fixtures_duelo/chart_a")  # trae Medio y Experto
+	var esc := Progreso.escalera(c)
+	_ok("progreso: detecta las dificultades del chart", esc == ["medio", "experto"], str(esc))
+	_ok("progreso: empieza solo en la más fácil", Progreso.desbloqueadas(c) == ["medio"], str(Progreso.desbloqueadas(c)))
+	_ok("progreso: pedir una bloqueada da la más alta desbloqueada", Progreso.efectiva(c, "experto") == "medio" and Progreso.efectiva(c, "facil") == "medio")
+	_ok("progreso: dice cuál sigue bloqueada", Progreso.siguiente_bloqueada(c) == "experto")
+	_ok("progreso: el texto de estado", "Medio: disponible" in Progreso.estado_texto(c) and "Experto: bloqueada" in Progreso.estado_texto(c), Progreso.estado_texto(c))
+	_ok("progreso: ganar Medio desbloquea Experto", Progreso.registrar_victoria(c, "medio") == "experto")
+	_ok("progreso: Experto ya está libre", Progreso.desbloqueadas(c) == ["medio", "experto"] and Progreso.efectiva(c, "experto") == "experto")
+	_ok("progreso: repetir una victoria no desbloquea de nuevo", Progreso.registrar_victoria(c, "medio") == "" and Progreso.registrar_victoria(c, "experto") == "")
+	_ok("progreso: resumen para la lista", Progreso.resumen(c) == "ganó Medio, Experto", Progreso.resumen(c))
+	Progreso.reiniciar()  # vuelve a leer del disco
+	_ok("progreso: se guarda en el teléfono", Progreso.ganadas(c) == ["medio", "experto"], str(Progreso.ganadas(c)))
+	# La clave no depende de la carpeta
+	var movida := c.duplicate()
+	movida["ruta"] = "/otra/carpeta"
+	_ok("progreso: sigue siendo la misma canción si cambia de carpeta", Progreso.ganadas(movida) == ["medio", "experto"])
+	# Sin bloqueo
+	Progreso.reiniciar(true)
+	Ajustes.poner("bloqueo", false)
+	_ok("progreso: sin bloqueo todo está disponible", Progreso.desbloqueadas(c) == ["medio", "experto"] and Progreso.efectiva(c, "experto") == "experto" and Progreso.estado_texto(c) == "")
+	Ajustes.poner("bloqueo", true)
+	# Un chart con una sola dificultad
+	var m := Biblioteca.entrada("res://tests/fixtures_duelo/mid_c")
+	var esc_m := Progreso.escalera(m)
+	_ok("progreso: canción con pocas dificultades", not esc_m.is_empty() and Progreso.desbloqueadas(m).size() == 1, str(esc_m))
+	# Un chart que no sirve no se guarda como si tuviera dificultades
+	var rota := c.duplicate()
+	rota["nombre"] = "Rota"
+	rota["ruta"] = "/no/existe"
+	_ok("progreso: chart ilegible no da dificultades", Progreso.escalera(rota).is_empty() and Progreso.efectiva(rota, "medio") == "medio")
+	Progreso.reiniciar(true)
+	Ajustes.reiniciar(true)
+
+
 # ---------------------------------------------------------------------
 # Pantalla de combate en modo duelo
 # ---------------------------------------------------------------------
@@ -319,13 +359,16 @@ func _esperar(frames: int) -> void:
 func _crear_cancion_prueba() -> String:
 	var dir := OS.get_cache_dir().path_join("duelo_prueba_cancion")
 	DirAccess.make_dir_recursive_absolute(dir)
-	var txt := "[Song]\n{\n  Resolution = 192\n}\n[SyncTrack]\n{\n  0 = TS 4\n  0 = B 120000\n}\n[ExpertSingle]\n{\n"
-	for i in 150:
-		var tick := 768 + i * 96
-		txt += "  %d = N %d %d\n" % [tick, i % 5, 0 if i % 11 else 192]
-		if i % 13 == 0:
-			txt += "  %d = N %d 0\n" % [tick, (i + 2) % 5]
-	txt += "}\n"
+	var txt := "[Song]\n{\n  Resolution = 192\n}\n[SyncTrack]\n{\n  0 = TS 4\n  0 = B 120000\n}\n"
+	# Fácil: una nota cada 0,5 s · Medio: cada 0,25 s · Difícil y Experto: con acordes
+	for pista in [["EasySingle", 2, 0], ["MediumSingle", 1, 0], ["HardSingle", 1, 17], ["ExpertSingle", 1, 13]]:
+		txt += "[%s]\n{\n" % pista[0]
+		for i in range(0, 150, int(pista[1])):
+			var tick := 768 + i * 96
+			txt += "  %d = N %d %d\n" % [tick, i % 5, 0 if i % 11 else 192]
+			if int(pista[2]) > 0 and i % int(pista[2]) == 0:
+				txt += "  %d = N %d 0\n" % [tick, (i + 2) % 5]
+		txt += "}\n"
 	var f := FileAccess.open(dir.path_join("notes.chart"), FileAccess.WRITE)
 	f.store_string(txt)
 	f = FileAccess.open(dir.path_join("song.ini"), FileAccess.WRITE)
@@ -353,6 +396,7 @@ func _cerrar_avisos() -> void:
 func _prueba_pantalla() -> void:
 	DirAccess.remove_absolute("user://partida.json")
 	Ajustes.reiniciar(true)
+	Progreso.reiniciar(true)
 	Ajustes.poner("modo", "duelo")
 	Datos.reglas["duelo"]["segmento_seg"] = 20
 	var real := OS.get_environment("DUELO_CANCION")  # carpeta de una canción real (opcional)
@@ -378,6 +422,16 @@ func _prueba_pantalla() -> void:
 		await _esperar(1)
 		t += 1
 	_ok("pantalla: aparece el panel previo", c.panel_capa != null and (real != "" or c.cancion.get("nombre", "") == "Prueba de duelo"))
+	# Con una sola dificultad desbloqueada, el botón Dificultad explica cómo desbloquear la siguiente
+	_pulsar(c.panel_capa, ["Dificultad"])
+	await _esperar(2)
+	var bloqueada_avisada := false
+	for l in c.find_children("*", "Label", true, false):
+		if l.text == "Dificultad bloqueada":
+			bloqueada_avisada = true
+	_ok("panel: con la dificultad bloqueada se explica cómo desbloquearla", bloqueada_avisada)
+	_pulsar(c, ["Aceptar"])
+	await _esperar(2)
 	_ok("pantalla: el panel tiene ¡A tocar!", _pulsar(c.panel_capa, ["¡A tocar!"]))
 	t = 0
 	while (c.pista == null or c.motor == null) and t < 600:
@@ -415,6 +469,9 @@ func _prueba_pantalla() -> void:
 	_ok("pantalla: el duelo a mano termina en victoria", c.b.resultado() == "victoria", c.b.resultado())
 	_ok("pantalla: hubo combo y aciertos", c.motor.mejor_combo >= 10 and c.motor.aciertos[0] >= 10,
 		"gemas %d aciertos %s fallos %d vacios %d combo %d" % [c.motor.gemas.size(), str(c.motor.aciertos), c.motor.fallos, c.motor.toques_vacios, c.motor.mejor_combo])
+	_ok("progreso: el primer duelo es en la dificultad más fácil", String(c.chart_duelo.get("dificultad", "")) == "facil", String(c.chart_duelo.get("dificultad", "")))
+	_ok("progreso: ganar tocando desbloquea la siguiente", Progreso.ganadas(ficha) == ["facil"] and Progreso.desbloqueadas(ficha) == ["facil", "medio"], str(Progreso.ganadas(ficha)) + " " + str(Progreso.desbloqueadas(ficha)))
+	_ok("progreso: se avisa del desbloqueo", c.desbloqueos.size() == 1 and "Medio" in String(c.desbloqueos[0]), str(c.desbloqueos))
 	await _esperar(3)
 	await _cerrar_avisos()
 
@@ -432,6 +489,32 @@ func _prueba_pantalla() -> void:
 	_ok("jefe: terminó el combate en duelo", c.terminado and c.duelo_activo)
 	_ok("jefe: jugó la segunda fase", c.fase2_hecha)
 	_ok("jefe: ganó el duelo automático", c.b.resultado() == "victoria", c.b.resultado())
+	_ok("progreso: con Auto no se desbloquea nada", Progreso.ganadas(ficha) == ["facil"] and c.desbloqueos.is_empty(), str(Progreso.ganadas(ficha)))
+	_ok("progreso: la dificultad preferida se usa al estar desbloqueada", String(c.chart_duelo.get("dificultad", "")) == "medio", String(c.chart_duelo.get("dificultad", "")))
+	await _esperar(3)
+	await _cerrar_avisos()
+
+	# 2a) Panel previo: el botón Dificultad recorre solo las desbloqueadas
+	Estado.d["nodos"] = {}
+	Estado.ir("combate", {"zona": "cotoca", "nodo": "c1"})
+	await _esperar(3)
+	c = main.actual
+	t = 0
+	while c.panel_capa == null and t < 600:
+		await _esperar(1)
+		t += 1
+	_ok("panel: empieza en la preferida, ya desbloqueada", String(c.chart_duelo.get("dificultad", "")) == "medio", String(c.chart_duelo.get("dificultad", "")))
+	_pulsar(c.panel_capa, ["Dificultad"])
+	await _esperar(3)
+	_ok("panel: Dificultad pasa a la siguiente desbloqueada", String(c.chart_duelo.get("dificultad", "")) == "facil" and Ajustes.obtener("dificultad") == "facil", String(c.chart_duelo.get("dificultad", "")))
+	Ajustes.poner("dificultad", "medio")
+	_pulsar(c.panel_capa, ["Combate clásico (sin música)"])
+	await _esperar(5)
+	c._alternar_auto()
+	guardia = 0
+	while not c.terminado and guardia < 60000:
+		await _esperar(1)
+		guardia += 1
 	await _esperar(3)
 	await _cerrar_avisos()
 

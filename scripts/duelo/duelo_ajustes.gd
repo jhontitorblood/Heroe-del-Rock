@@ -6,7 +6,8 @@ const RUTA := "user://duelo_ajustes.json"
 const DEFECTO := {
 	"raices": [],  # carpetas donde buscar canciones
 	"modo": "duelo",  # "duelo" o "clasico" (combate por turnos de siempre)
-	"dificultad": "medio",  # facil / medio / dificil / experto
+	"dificultad": "medio",  # dificultad preferida: facil / medio / dificil / experto
+	"bloqueo": true,  # cada canción empieza en su dificultad más fácil y se desbloquean ganando
 	"calibracion_ms": 0,  # + si las notas llegan tarde respecto al audio
 	"cancion": "",  # ruta de la última canción elegida
 }

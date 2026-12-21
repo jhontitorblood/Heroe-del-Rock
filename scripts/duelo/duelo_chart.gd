@@ -106,6 +106,25 @@ static func cargar(carpeta: String, instrumento := "guitarra", dificultad := "ex
 	return _error("La carpeta no tiene notes.chart ni notes.mid")
 
 
+## Dificultades que trae el chart de la carpeta, para la pista que se va a tocar (la guitarra o,
+## si no hay, la primera de INSTR_ORDEN que exista). Devuelve {instrumento, dificultades} con las
+## dificultades ordenadas de fácil a experto; la lista va vacía si el chart no sirve.
+static func dificultades_de(carpeta: String) -> Dictionary:
+	var r := Dictionary()
+	r["instrumento"] = ""
+	r["dificultades"] = Array()
+	for ins in INSTR_ORDEN:
+		var lista := Array()
+		for dif in DIF_ORDEN:
+			if bool(cargar(carpeta, ins, dif).get("ok", false)):
+				lista.append(dif)
+		if not lista.is_empty():
+			r["instrumento"] = ins
+			r["dificultades"] = lista
+			return r
+	return r
+
+
 ## Lee un archivo de texto detectando UTF-8 (con o sin BOM) y UTF-16 (LE o BE).
 static func leer_texto(ruta: String) -> String:
 	return decodificar_texto(FileAccess.get_file_as_bytes(ruta))

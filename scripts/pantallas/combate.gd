@@ -8,6 +8,7 @@ const DueloChart = preload("res://scripts/duelo/duelo_chart.gd")
 const DueloUI = preload("res://scripts/duelo/duelo_ui.gd")
 const Biblioteca = preload("res://scripts/duelo/duelo_biblioteca.gd")
 const Ajustes = preload("res://scripts/duelo/duelo_ajustes.gd")
+const Progreso = preload("res://scripts/duelo/duelo_progreso.gd")
 
 var b: Batalla
 var zona: Dictionary
@@ -40,6 +41,8 @@ var btn_banda: Button
 var panel_capa: Control = null
 var desliza_duelo: Node = null
 var motivo_clasico := ""
+var duelo_asistido := false  # se usó Auto durante el duelo: no cuenta para desbloquear
+var desbloqueos := []  # textos de dificultades desbloqueadas en este combate
 var error_chart := ""
 var acum_dano := {}
 var t_anim := {}
@@ -774,6 +777,8 @@ func _alternar_auto() -> void:
 	btn_auto.text = "Auto: SÍ" if auto else "Auto: NO"
 	if duelo_activo:
 		# En el duelo, Auto toca por ti con una precisión fija
+		if auto:
+			duelo_asistido = true
 		if motor != null:
 			motor.bot = float(Datos.reglas["duelo"]["precision_auto"]) if auto else 0.0
 		if auto and panel_capa != null:
@@ -1125,12 +1130,17 @@ func _fin() -> void:
 		var txt := "+%d XP para todo el equipo." % int(res["xp"])
 		for s in res["subidas"]:
 			txt += "\n" + s
+		for d in desbloqueos:
+			txt += "\n" + d
 		UI.aviso(self, "¡VICTORIA!", txt, func():
 			var dlg: Array = nodo.get("dialogo_despues", []) if primera_vez else []
 			UI.dialogo(self, dlg, _ofrecer_despertar))
 	else:
 		Estado.aplicar_derrota()
-		UI.aviso(self, "Derrota", "Tu equipo quedó DESAFINADO por 5 minutos. Cada ejercicio extra registrado en Tareas reales resta 1 minuto.", func():
+		var txt_derrota := "Tu equipo quedó DESAFINADO por 5 minutos. Cada ejercicio extra registrado en Tareas reales resta 1 minuto."
+		for d in desbloqueos:
+			txt_derrota += "\n" + d
+		UI.aviso(self, "Derrota", txt_derrota, func():
 			Estado.ir("mapa", {"zona": zona["id"]}))
 
 
@@ -1430,7 +1440,8 @@ func _duelo_sortear(preferir_fija: bool) -> void:
 
 
 func _duelo_cargar(c: Dictionary) -> bool:
-	var r := Biblioteca.leer_chart(String(c["ruta"]), String(Ajustes.obtener("dificultad")))
+	var dif := Progreso.efectiva(c, String(Ajustes.obtener("dificultad")))
+	var r := Biblioteca.leer_chart(String(c["ruta"]), dif)
 	if not r.get("ok", false):
 		error_chart = "%s: %s" % [String(c.get("nombre", "?")), String(r.get("error", "motivo desconocido"))]
 		return false
@@ -1483,6 +1494,9 @@ func _duelo_panel_dibujar(v: VBoxContainer, primera: bool) -> void:
 		titulo = "%s — %s" % [cancion["artista"], cancion["nombre"]]
 	v.add_child(UI.etiqueta(titulo, 28, UI.ESPECTRAL, true))
 	v.add_child(UI.etiqueta(_duelo_info(), 18, UI.TENUE, true))
+	var estado_dif := Progreso.estado_texto(cancion)
+	if estado_dif != "":
+		v.add_child(UI.etiqueta(estado_dif, 17, UI.ESPECTRAL, true))
 	var jugar := UI.boton("¡A tocar!", func(): panel_resuelto.emit("tocar"), Vector2(0, 76))
 	jugar.add_theme_font_size_override("font_size", 30)
 	v.add_child(jugar)
@@ -1501,8 +1515,17 @@ func _duelo_panel_dibujar(v: VBoxContainer, primera: bool) -> void:
 	elegir.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fila.add_child(elegir)
 	var dif := UI.boton("Dificultad", func():
-		var i: int = DueloChart.DIF_ORDEN.find(String(chart_duelo.get("dificultad", "medio")))
-		Ajustes.poner("dificultad", DueloChart.DIF_ORDEN[(i + 1) % DueloChart.DIF_ORDEN.size()])
+		var libres := Progreso.desbloqueadas(cancion)
+		var actual := String(chart_duelo.get("dificultad", "medio"))
+		if libres.size() <= 1:
+			var sig := Progreso.siguiente_bloqueada(cancion)
+			if sig == "":
+				UI.aviso(self, "Una sola dificultad", "Esta canción solo trae la dificultad %s." % Progreso.nombre_dif(actual))
+			else:
+				UI.aviso(self, "Dificultad bloqueada", "Gana esta canción en %s tocando tú (sin Auto) para desbloquear %s." % [Progreso.nombre_dif(actual), Progreso.nombre_dif(sig)])
+			return
+		var i := libres.find(actual)
+		Ajustes.poner("dificultad", libres[(i + 1) % libres.size()])
 		_duelo_cargar(cancion)
 		_duelo_panel_dibujar(v, primera), Vector2(0, 56))
 	dif.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1540,6 +1563,7 @@ func _duelo_jugar() -> bool:
 		Ajustes.poner("cancion", "")  # la canción elegida se usa una vez
 	Sonido.detener_batalla()
 	var cfg: Dictionary = Datos.reglas["duelo"]
+	duelo_asistido = auto
 	motor = DueloMotor.new(b, cfg)
 	var tipo := String(nodo.get("tipo", "normal"))
 	var clave := tipo if tipo in ["sublider", "lider", "jefe"] else ("lider" if tipo == "secreto" else "normal")
@@ -1572,6 +1596,17 @@ func _duelo_jugar() -> bool:
 	_duelo_flush()
 	_refrescar_unidades()
 	lbl_info.text = "Precisión %d%%  ·  Mejor combo %d" % [int(motor.precision_jugador() * 100.0), motor.mejor_combo]
+	if motor.ganador == "jugador":
+		if duelo_asistido and not bool(cfg.get("auto_desbloquea", false)):
+			if Progreso.bloqueo_activo() and Progreso.siguiente_bloqueada(cancion) != "":
+				lbl_info.text += "  ·  Con Auto no se desbloquean dificultades"
+		else:
+			var nuevo := Progreso.registrar_victoria(cancion, String(chart_duelo.get("dificultad", "")))
+			if nuevo != "":
+				var aviso_nuevo := "¡%s desbloqueada en «%s»!" % [Progreso.nombre_dif(nuevo), String(cancion.get("nombre", "esta canción"))]
+				desbloqueos.append(aviso_nuevo)
+				lbl_info.text += "  ·  " + aviso_nuevo
+				UI.flotante(self, "¡%s desbloqueada!" % Progreso.nombre_dif(nuevo), UI.ORO, Vector2(450, 230))
 	await get_tree().create_timer(1.2 / maxf(1.0, Engine.time_scale / 4.0)).timeout
 	if is_instance_valid(pista):
 		pista.queue_free()

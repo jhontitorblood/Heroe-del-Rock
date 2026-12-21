@@ -141,6 +141,7 @@
     "sost_poder": 0.3,
     "separacion_min": 0.12,
     "ult_rival_espera": 6.0,
-    "precision_auto": 0.7
+    "precision_auto": 0.7,
+    "auto_desbloquea": false
   }
 }

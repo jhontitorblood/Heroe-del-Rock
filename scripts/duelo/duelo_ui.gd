@@ -3,6 +3,7 @@ extends RefCounted
 
 const UI = preload("res://scripts/ui/ui.gd")
 const Biblioteca = preload("res://scripts/duelo/duelo_biblioteca.gd")
+const Progreso = preload("res://scripts/duelo/duelo_progreso.gd")
 
 const MAX_VISIBLES := 50
 
@@ -61,6 +62,9 @@ static func items_canciones(canciones: Array) -> Array:
 			t = "%s — %s" % [c["artista"], c["nombre"]]
 		if int(c.get("dificultad", -1)) >= 0:
 			t += "   ★%d" % int(c["dificultad"])
+		var gan := Progreso.resumen(c)
+		if gan != "":
+			t += "   ·   " + gan
 		r.append({"texto": t, "clave": (String(c["nombre"]) + " " + String(c["artista"]) + " " + String(c["album"])).to_lower(), "valor": c})
 	return r
 

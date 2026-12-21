@@ -6,6 +6,7 @@ const Biblioteca = preload("res://scripts/duelo/duelo_biblioteca.gd")
 const Ajustes = preload("res://scripts/duelo/duelo_ajustes.gd")
 const DueloUI = preload("res://scripts/duelo/duelo_ui.gd")
 const DueloChart = preload("res://scripts/duelo/duelo_chart.gd")
+const Progreso = preload("res://scripts/duelo/duelo_progreso.gd")
 
 const NOMBRES_DIF := {"facil": "Fácil", "medio": "Medio", "dificil": "Difícil", "experto": "Experto"}
 
@@ -58,12 +59,24 @@ func _refrescar() -> void:
 	b_modo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	f1.add_child(b_modo)
 	var dif: String = Ajustes.obtener("dificultad")
-	var b_dif := UI.boton("Dificultad: " + NOMBRES_DIF.get(dif, "Medio"), func():
+	var bloqueo := Progreso.bloqueo_activo()
+	var b_dif := UI.boton("Dificultad preferida: " + NOMBRES_DIF.get(dif, "Medio"), func():
 		var i: int = DueloChart.DIF_ORDEN.find(dif)
 		Ajustes.poner("dificultad", DueloChart.DIF_ORDEN[(i + 1) % DueloChart.DIF_ORDEN.size()])
 		_refrescar(), Vector2(0, 60))
 	b_dif.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	f1.add_child(b_dif)
+	var f1b := HBoxContainer.new()
+	v1.add_child(f1b)
+	var b_bloqueo := UI.boton("Desbloqueo por canción: " + ("SÍ" if bloqueo else "NO"), func():
+		Ajustes.poner("bloqueo", not bloqueo)
+		_refrescar(), Vector2(0, 60))
+	b_bloqueo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	f1b.add_child(b_bloqueo)
+	if bloqueo:
+		v1.add_child(UI.etiqueta("Cada canción empieza en la dificultad más fácil que traiga. Cuando ganas un duelo en ella tocando tú (con Auto no cuenta) se desbloquea la siguiente solo para esa canción: Fácil → Medio → Difícil → Experto. La dificultad preferida es la que se usará cuando esté desbloqueada.", 17, UI.TENUE, true))
+	else:
+		v1.add_child(UI.etiqueta("Sin bloqueo: todas las dificultades que traiga cada canción están disponibles.", 17, UI.TENUE, true))
 	if modo_duelo and jugables.is_empty():
 		v1.add_child(UI.etiqueta("Todavía no hay canciones: mientras tanto las batallas son el combate clásico.", 18, Color("#ff9a6a"), true))
 
@@ -128,10 +141,11 @@ func _refrescar() -> void:
 	if not jugables.is_empty():
 		v3.add_child(UI.etiqueta("Toca una canción para probarla y elegirla para tu próximo duelo (si no, se elige una al azar).", 18, UI.TEXTO, true))
 		v3.add_child(DueloUI.lista(desliza, DueloUI.items_canciones(jugables), func(c: Dictionary):
-			var prueba := Biblioteca.probar(c, String(Ajustes.obtener("dificultad")))
+			var prueba := Biblioteca.probar(c, Progreso.efectiva(c, String(Ajustes.obtener("dificultad"))))
 			if prueba["ok"]:
 				Ajustes.poner("cancion", c["ruta"])
-				UI.aviso(self, "Canción lista", "%s\n\n%s\n\nSonará en tu próximo duelo." % [c["nombre"], prueba["texto"]])
+				var estado := Progreso.estado_texto(c)
+				UI.aviso(self, "Canción lista", "%s\n\n%s%s\n\nSonará en tu próximo duelo." % [c["nombre"], prueba["texto"], ("\n" + estado) if estado != "" else ""])
 			else:
 				UI.aviso(self, "Esta canción no se puede jugar", "%s\n\n%s" % [c["nombre"], prueba["texto"]]), 300.0, "Buscar por canción, artista o álbum..."))
 
