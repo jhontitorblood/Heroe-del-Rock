@@ -106,6 +106,12 @@ func _parar_batalla() -> void:
 	tw_batalla.tween_callback(reproductor_batalla.stop)
 
 
+## Apaga la música de batalla (el duelo pone la canción elegida).
+func detener_batalla() -> void:
+	if reproductor_batalla != null and reproductor_batalla.playing:
+		_parar_batalla()
+
+
 func sonando_batalla() -> bool:
 	return reproductor_batalla != null and reproductor_batalla.playing
 

@@ -696,6 +696,63 @@ func _puntaje(u: Unidad, t: Unidad) -> float:
 
 
 # ---------------------------------------------------------------------
+# Duelo estilo Guitar Hero: golpes sueltos, sin turnos (ver scripts/duelo/duelo_motor.gd)
+# ---------------------------------------------------------------------
+
+## Daño medio de un golpe (sin azar ni sinergia). El duelo lo usa para calibrar el poder de cada nota.
+func dano_esperado(u: Unidad, t: Unidad, poder: float = 1.0) -> float:
+	var atk: float = u.atk * maxf(0.2, 1.0 + u.mod("mejora_atk") - u.mod("debil_atk"))
+	var defe: float = t.def * maxf(0.2, 1.0 - t.mod("debil_def"))
+	var base := atk * poder * (1.0 + u.poder_extra) * (60.0 / (60.0 + defe * 2.0))
+	var mult := Datos.multiplicador_afinidad(u.familia, t.familia)
+	if u.lado == ALIADO:
+		mult += bonus_dano_aliados
+	return maxf(1.0, base * mult)
+
+
+## Un golpe suelto del duelo. Usa el mismo cálculo de daño que el combate por turnos
+## (afinidad, defensa, estados), pero sin sinergia de ronda y sin cargar el medidor de quien
+## lo recibe: en el duelo los medidores se cargan con los aciertos.
+func golpe_duelo(u: Unidad, t: Unidad, poder: float, eventos: Array) -> int:
+	var medidor_previo := t.medidor
+	golpes_ronda.clear()
+	var dmg := _calcular_dano(u, t, poder, eventos)
+	t.medidor = medidor_previo
+	return dmg
+
+
+## Cada cierto tiempo del duelo pasa "un turno" de estados para todos: daño continuo y duración.
+func tick_duelo() -> Array:
+	var eventos := []
+	for u in unidades:
+		if not u.vivo():
+			continue
+		var dot := 0.0
+		for e in u.estados:
+			if e["tipo"] == "dot":
+				dot += float(e["valor"]) * u.hp_max
+		if dot > 0:
+			var dmg := int(max(1.0, dot))
+			u.hp = max(0, u.hp - dmg)
+			eventos.append({"t": "dano", "obj": u.uid, "valor": dmg, "nota": "Quemadura"})
+			if not u.vivo():
+				u.estados.clear()
+				u.escudo = 0.0
+				eventos.append({"t": "cae", "obj": u.uid})
+				continue
+		var restantes := []
+		for e in u.estados:
+			e["turnos"] = int(e["turnos"]) - 1
+			if int(e["turnos"]) > 0:
+				restantes.append(e)
+		u.estados = restantes
+		if u.escudo > 0 and not _tiene_escudo_activo(u):
+			u.escudo = 0.0
+	adelantados = []
+	return eventos
+
+
+# ---------------------------------------------------------------------
 # Orden de turnos (para la barra superior)
 # ---------------------------------------------------------------------
 

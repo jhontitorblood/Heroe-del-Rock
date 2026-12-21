@@ -59,6 +59,7 @@ func _refrescar() -> void:
 		pv.add_child(UI.etiqueta("Química (hasta +15% de sinergia): " + " · ".join(q), 18, UI.ESPECTRAL, true))
 	else:
 		pv.add_child(UI.etiqueta("La química aparece cuando tienes compañeros en el equipo.", 18, UI.TENUE, true))
+	cuerpo.add_child(UI.boton("Duelos musicales: canciones, dificultad y modo de batalla", func(): Estado.ir("canciones"), Vector2(0, 64)))
 
 
 func _tarjeta(padre: Control, titulo: String, desc: String, texto_boton: String, deshabilitado: bool, tipo: String) -> void:

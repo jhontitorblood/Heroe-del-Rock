@@ -67,6 +67,12 @@ jobs:
           if grep -q "FALLO\|SCRIPT ERROR" prueba.log; then echo "La prueba encontró errores"; exit 1; fi
           grep -q "FIN DE LA PRUEBA" prueba.log
 
+      - name: Prueba del duelo musical (lector de canciones, motor y combate)
+        run: |
+          godot --headless res://tests/prueba_duelo.tscn 2>&1 | tee prueba_duelo.log
+          if grep -q "FALLO\|SCRIPT ERROR" prueba_duelo.log; then echo "La prueba del duelo encontró errores"; exit 1; fi
+          grep -q "FIN DE LA PRUEBA DEL DUELO" prueba_duelo.log
+
       - name: Exportar APK
         run: |
           mkdir -v -p build

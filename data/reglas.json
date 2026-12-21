@@ -108,5 +108,39 @@
     "por_nivel_enemigo": 12,
     "multiplicador_jefe": 1.5,
     "necesaria_por_nivel": 60
+  },
+  "duelo": {
+    "segmento_seg": 60,
+    "k_jugador": 1.5,
+    "k_rival": 1.25,
+    "precision_rival": {
+      "normal": 0.55,
+      "sublider": 0.65,
+      "lider": 0.75,
+      "jefe": 0.85,
+      "fase2_extra": 0.05
+    },
+    "ventanas": [
+      0.05,
+      0.095,
+      0.14
+    ],
+    "mult_juicio": [
+      1.0,
+      0.85,
+      0.6
+    ],
+    "combo_mult_por": 0.0075,
+    "combo_mult_max": 0.3,
+    "medidor_unidad": 4.0,
+    "medidor_banda": 1.0,
+    "medidor_rival": 1.6,
+    "tick_estados": 4.0,
+    "sost_min": 0.25,
+    "sost_tick": 0.25,
+    "sost_poder": 0.3,
+    "separacion_min": 0.12,
+    "ult_rival_espera": 6.0,
+    "precision_auto": 0.7
   }
 }

@@ -2,6 +2,12 @@ extends "res://scripts/pantallas/pantalla.gd"
 ## Pantalla de combate por turnos + Despertar espectral al ganar.
 
 const Batalla = preload("res://scripts/core/batalla.gd")
+const DueloMotor = preload("res://scripts/duelo/duelo_motor.gd")
+const DueloPista = preload("res://scripts/duelo/duelo_pista.gd")
+const DueloChart = preload("res://scripts/duelo/duelo_chart.gd")
+const DueloUI = preload("res://scripts/duelo/duelo_ui.gd")
+const Biblioteca = preload("res://scripts/duelo/duelo_biblioteca.gd")
+const Ajustes = preload("res://scripts/duelo/duelo_ajustes.gd")
 
 var b: Batalla
 var zona: Dictionary
@@ -20,6 +26,26 @@ var ultimo_actor = null
 var ultima_hab := ""
 var golpe_sonado := false
 var parlantes: Array[AudioStreamPlayer] = []
+var campo: Control
+
+# Duelo estilo Guitar Hero (ver scripts/duelo/): las batallas se juegan tocando una canción
+var duelo_activo := false  # este combate es un duelo musical
+var motor: DueloMotor
+var pista: DueloPista
+var cancion := {}  # ficha de la canción elegida (Biblioteca)
+var chart_duelo := {}  # chart leído de esa canción
+var seg_duelo := {}  # tramo que se juega: {inicio, fin}
+var botones_def := {}  # uid -> botón de su definitiva
+var btn_banda: Button
+var panel_capa: Control = null
+var desliza_duelo: Node = null
+var acum_dano := {}
+var t_anim := {}
+var tw_unidad := {}
+var t_acum := 0.0
+var t_refresco := 0.0
+var t_sonido := 0.0
+signal panel_resuelto(modo: String)
 
 # Formaciones (x, y de los pies) según cantidad de combatientes por lado; los enemigos se reflejan
 const FORMACIONES := {
@@ -170,12 +196,18 @@ func _ready() -> void:
 		Estado.d["encontrados"][id] = true
 		i += 1
 	var bonus := b.preparar_bonus_banda()
+	duelo_activo = _duelo_disponible()
 	_construir()
 	if not bonus.is_empty():
 		lbl_info.text = "%s Tu equipo junta %s tipos de instrumento distintos: +%d%% de daño y la Definitiva de banda se carga más rápido." % [
 			bonus["nombre"], "las 5" if bonus["nombre"].contains("Orquesta") else "3 o más", int(float(bonus["dano"]) * 100)]
 		await get_tree().create_timer(1.6).timeout
-	_siguiente()
+		if not is_inside_tree():
+			return
+	if duelo_activo:
+		_duelo_flujo()
+	else:
+		_siguiente()
 
 
 # ---------------------------------------------------------------------
@@ -205,7 +237,7 @@ func _construir() -> void:
 	top.add_child(UI.boton("Retirarse", _retirarse, Vector2(150, 50)))
 
 	# Campo de batalla: sprites libres en formación (aliados a la izquierda, enemigos a la derecha)
-	var campo := Control.new()
+	campo = Control.new()
 	campo.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	campo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(campo)
@@ -256,6 +288,8 @@ func _construir() -> void:
 	caja_habs.add_theme_constant_override("separation", 8)
 	av.add_child(caja_habs)
 	_refrescar()
+	if duelo_activo:
+		_duelo_ajustar_ui()
 
 
 ## Un combatiente en el campo: sombra bajo los pies, sprite sin recuadro y barras debajo.
@@ -366,6 +400,14 @@ func _texto(t: String, tam: int, color: Color) -> Label:
 
 
 func _refrescar() -> void:
+	_refrescar_unidades()
+	_dibujar_orden()
+	if b.actual:
+		lbl_turno.text = "Ronda %d · Turno de %s" % [b.ronda, b.actual.nombre]
+
+
+## Barras de vida y medidores de todos (sin tocar el orden de turnos).
+func _refrescar_unidades() -> void:
 	for u in b.unidades:
 		var t: Dictionary = tarjetas[u.uid]
 		t["hp"].max_value = u.hp_max
@@ -380,13 +422,10 @@ func _refrescar() -> void:
 		if u.vivo() and u.escondido > 0:
 			t["hp_txt"].text = "Escondido por el Duende"
 	barra_banda.value = b.medidor_banda
-	_dibujar_orden()
-	if b.actual:
-		lbl_turno.text = "Ronda %d · Turno de %s" % [b.ronda, b.actual.nombre]
 
 
 func _dibujar_orden() -> void:
-	if orden_box == null:
+	if orden_box == null or duelo_activo:
 		return
 	for c in orden_box.get_children():
 		c.queue_free()
@@ -580,6 +619,9 @@ func _elegir_habilidad(id: String) -> void:
 
 
 func _tocar_tarjeta(uid: String) -> void:
+	if duelo_activo:
+		_duelo_apuntar(uid)
+		return
 	if not esperando_jugador or seleccion == "" or not b.necesita_objetivo(seleccion):
 		return
 	var t = b.por_uid(uid)
@@ -728,6 +770,13 @@ func _sacudir(c: Control) -> void:
 func _alternar_auto() -> void:
 	auto = not auto
 	btn_auto.text = "Auto: SÍ" if auto else "Auto: NO"
+	if duelo_activo:
+		# En el duelo, Auto toca por ti con una precisión fija
+		if motor != null:
+			motor.bot = float(Datos.reglas["duelo"]["precision_auto"]) if auto else 0.0
+		if auto and panel_capa != null:
+			panel_resuelto.emit("tocar")
+		return
 	if auto and esperando_jugador:
 		esperando_jugador = false
 		var el := b.ia_elegir(b.actual)
@@ -737,12 +786,17 @@ func _alternar_auto() -> void:
 func _retirarse() -> void:
 	if terminado:
 		return
+	if pista != null:
+		pista.pausar()
 	var capa := UI.capa_modal(self)
 	var v := UI.centrado(capa)
 	v.add_child(UI.etiqueta("¿Retirarte del combate?", 28, UI.ORO))
 	v.add_child(UI.etiqueta("Retirarse cuenta como derrota: tu equipo quedará Desafinado.", 22, UI.TEXTO, true))
 	var h := HBoxContainer.new()
-	h.add_child(UI.boton("Seguir peleando", func(): capa.queue_free(), Vector2(260, 64)))
+	h.add_child(UI.boton("Seguir peleando", func():
+		capa.queue_free()
+		if pista != null:
+			pista.reanudar(), Vector2(260, 64)))
 	h.add_child(UI.boton("Retirarse", func():
 		terminado = true
 		Estado.aplicar_derrota()
@@ -1202,3 +1256,396 @@ func _despertar(id: String, nivel: int) -> void:
 			else:
 				lbl_res.text = "Falló... pero el eco se fortalece (+10% al siguiente intento)."
 				actualizar.call())
+
+
+# ---------------------------------------------------------------------
+# Duelo estilo Guitar Hero
+# ---------------------------------------------------------------------
+# En lugar de pelear por turnos, el equipo toca una canción de Clone Hero: cada acierto es un
+# golpe tuyo y el rival "toca" solo. El resto del juego (recompensas, desafinado, despertar,
+# segunda fase del jefe) funciona igual porque el duelo termina con el mismo `b.resultado()`.
+
+func _duelo_disponible() -> bool:
+	return Ajustes.obtener("modo") == "duelo" and not Biblioteca.jugables().is_empty()
+
+
+func _process(delta: float) -> void:
+	if not duelo_activo or motor == null:
+		return
+	t_acum += delta
+	if t_acum >= 0.5:
+		t_acum = 0.0
+		_duelo_flush()
+	t_refresco += delta
+	if t_refresco >= 0.15:
+		t_refresco = 0.0
+		_refrescar_unidades()
+		_duelo_actualizar_botones()
+
+
+## Prepara la pantalla para el duelo: sin orden de turnos y con las definitivas como botones.
+func _duelo_ajustar_ui() -> void:
+	if orden_box != null:
+		orden_box.visible = false
+	lbl_turno.text = "Duelo musical"
+	lbl_info.text = ""
+	btn_usar.visible = false
+	for c in caja_habs.get_children():
+		c.queue_free()
+	botones_def.clear()
+	for u in b.lado(Batalla.ALIADO, false):
+		if u.definitiva == "":
+			continue
+		var bt := UI.boton("", _duelo_definitiva.bind(u.uid), Vector2(0, 56))
+		bt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bt.add_theme_font_size_override("font_size", 16)
+		bt.clip_text = true
+		bt.tooltip_text = u.nombre
+		bt.disabled = true
+		caja_habs.add_child(bt)
+		botones_def[u.uid] = bt
+	btn_banda = UI.boton("BANDA", _duelo_banda, Vector2(0, 56))
+	btn_banda.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	btn_banda.add_theme_font_size_override("font_size", 17)
+	btn_banda.disabled = true
+	caja_habs.add_child(btn_banda)
+
+
+## Vuelve a la pantalla de combate por turnos (si no se puede jugar el duelo).
+func _duelo_restaurar_ui() -> void:
+	if orden_box != null:
+		orden_box.visible = true
+	for c in caja_habs.get_children():
+		c.queue_free()
+	botones_def.clear()
+	btn_banda = null
+	_refrescar()
+
+
+func _duelo_actualizar_botones() -> void:
+	if motor == null or terminado:
+		return
+	for uid in botones_def:
+		var bt = botones_def[uid]
+		var u = b.por_uid(uid)
+		if not is_instance_valid(bt) or u == null:
+			continue
+		var h := b.hab(u.definitiva)
+		var lista: bool = motor.definitiva_lista(u)
+		bt.disabled = not lista
+		bt.text = ("¡%s!" % h.get("nombre", u.definitiva)) if lista else ("%s %d%%" % [h.get("nombre", u.definitiva), int(u.medidor)])
+		bt.modulate = Color(1.0, 0.92, 0.45) if lista else Color.WHITE
+	if is_instance_valid(btn_banda):
+		var lista_b: bool = motor.banda_lista()
+		btn_banda.disabled = not lista_b
+		btn_banda.text = "¡BANDA!" if lista_b else "BANDA %d%%" % int(b.medidor_banda)
+		btn_banda.modulate = Color(1.0, 0.92, 0.45) if lista_b else Color.WHITE
+	# Anillo rojo bajo el rival al que apuntan tus golpes
+	var objetivo = motor.objetivo_jugador()
+	for u in b.lado(Batalla.ENEMIGO, false):
+		var so: Sombra = tarjetas[u.uid]["sombra"]
+		var modo := 2 if objetivo != null and u.uid == objetivo.uid else 0
+		if so.modo != modo:
+			so.modo = modo
+			so.queue_redraw()
+
+
+func _duelo_apuntar(uid: String) -> void:
+	var u = b.por_uid(uid)
+	if motor == null or u == null or u.lado != Batalla.ENEMIGO or not u.vivo():
+		return
+	motor.foco = uid
+	_duelo_actualizar_botones()
+
+
+func _duelo_definitiva(uid: String) -> void:
+	if motor == null or motor.terminado:
+		return
+	_duelo_eventos(motor.usar_definitiva(uid))
+	_refrescar_unidades()
+
+
+func _duelo_banda() -> void:
+	if motor == null or motor.terminado:
+		return
+	_duelo_eventos(motor.usar_banda())
+	_refrescar_unidades()
+
+
+# --- Flujo --------------------------------------------------------------
+
+func _duelo_flujo() -> void:
+	var primera := true
+	while is_inside_tree():
+		var modo: String = await _duelo_panel(primera)
+		if not is_inside_tree():
+			return
+		var jugado := false
+		if modo == "tocar":
+			jugado = await _duelo_jugar()
+			if not is_inside_tree():
+				return
+		if not jugado:
+			# Clásico (elegido, sin canciones legibles o con el audio dañado)
+			duelo_activo = false
+			_duelo_restaurar_ui()
+			_siguiente()
+			return
+		primera = false
+		if await _termino():
+			return
+
+
+## Elige una canción al azar (o la que dejaste elegida) y lee su chart. Deja `cancion` vacío si ninguna sirve.
+func _duelo_sortear(preferir_fija: bool) -> void:
+	var lista := Biblioteca.jugables()
+	if lista.is_empty():
+		cancion = {}
+		return
+	var fija := String(Ajustes.obtener("cancion"))
+	if preferir_fija and fija != "":
+		for c in lista:
+			if String(c["ruta"]) == fija and _duelo_cargar(c):
+				return
+	var previa := String(cancion.get("ruta", ""))
+	var orden := lista.duplicate()
+	orden.shuffle()
+	var intentos := 0
+	for c in orden:
+		if String(c["ruta"]) == previa and orden.size() > 1:
+			continue
+		intentos += 1
+		if _duelo_cargar(c):
+			return
+		if intentos >= 12:
+			break
+	cancion = {}
+
+
+func _duelo_cargar(c: Dictionary) -> bool:
+	var r := Biblioteca.leer_chart(String(c["ruta"]), String(Ajustes.obtener("dificultad")))
+	if not r.get("ok", false):
+		return false
+	cancion = c
+	chart_duelo = r
+	seg_duelo = DueloChart.elegir_segmento(r, float(Datos.reglas["duelo"]["segmento_seg"]))
+	return true
+
+
+func _duelo_info() -> String:
+	var n := 0
+	for nota in chart_duelo["notas"]:
+		if nota["t"] >= seg_duelo["inicio"] and nota["t"] < seg_duelo["fin"]:
+			n += 1
+	var nombres := {"facil": "Fácil", "medio": "Medio", "dificil": "Difícil", "experto": "Experto"}
+	return "Tramo de %d s · %d notas · dificultad %s" % [int(seg_duelo["fin"] - seg_duelo["inicio"]), n, nombres.get(String(chart_duelo.get("dificultad", "medio")), "Medio")]
+
+
+## Panel previo: canción, dificultad y botón de empezar. Devuelve "tocar" o "clasico".
+func _duelo_panel(primera: bool) -> String:
+	_duelo_sortear(primera)
+	if cancion.is_empty():
+		lbl_info.text = "No se pudo leer ninguna canción: combate clásico."
+		return "clasico"
+	if auto:
+		return "tocar"
+	panel_capa = UI.capa_modal(self)
+	var v := UI.centrado(panel_capa, 800)
+	_duelo_panel_dibujar(v, primera)
+	var modo: String = await panel_resuelto
+	if is_instance_valid(panel_capa):
+		panel_capa.queue_free()
+	panel_capa = null
+	return modo
+
+
+func _duelo_panel_dibujar(v: VBoxContainer, primera: bool) -> void:
+	for c in v.get_children():
+		c.queue_free()
+	v.add_child(UI.etiqueta("¡Duelo musical!" if primera else "¡Segunda fase! Otra canción", 34, UI.ORO))
+	var nombres := []
+	for u in b.lado(Batalla.ENEMIGO, false):
+		nombres.append(u.nombre)
+	v.add_child(UI.etiqueta("Rival: " + ", ".join(nombres), 22, Color("#ff6a6a"), true))
+	var titulo := String(cancion["nombre"])
+	if String(cancion["artista"]) != "":
+		titulo = "%s — %s" % [cancion["artista"], cancion["nombre"]]
+	v.add_child(UI.etiqueta(titulo, 28, UI.ESPECTRAL, true))
+	v.add_child(UI.etiqueta(_duelo_info(), 18, UI.TENUE, true))
+	var jugar := UI.boton("¡A tocar!", func(): panel_resuelto.emit("tocar"), Vector2(0, 76))
+	jugar.add_theme_font_size_override("font_size", 30)
+	v.add_child(jugar)
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 10)
+	v.add_child(fila)
+	var otra := UI.boton("Otra canción", func():
+		_duelo_sortear(false)
+		if cancion.is_empty():
+			panel_resuelto.emit("clasico")
+		else:
+			_duelo_panel_dibujar(v, primera), Vector2(0, 56))
+	otra.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fila.add_child(otra)
+	var elegir := UI.boton("Elegir canción", func(): _duelo_panel_lista(v, primera), Vector2(0, 56))
+	elegir.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fila.add_child(elegir)
+	var dif := UI.boton("Dificultad", func():
+		var i: int = DueloChart.DIF_ORDEN.find(String(chart_duelo.get("dificultad", "medio")))
+		Ajustes.poner("dificultad", DueloChart.DIF_ORDEN[(i + 1) % DueloChart.DIF_ORDEN.size()])
+		_duelo_cargar(cancion)
+		_duelo_panel_dibujar(v, primera), Vector2(0, 56))
+	dif.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fila.add_child(dif)
+	v.add_child(UI.boton("Combate clásico (sin música)", func(): panel_resuelto.emit("clasico"), Vector2(0, 52)))
+	v.add_child(UI.etiqueta("Toca los 5 carriles cuando las notas lleguen a la línea. Toca a un rival para apuntarle y usa las definitivas cuando brillen.", 17, UI.TENUE, true))
+
+
+## Lista de canciones con buscador, dentro del mismo panel.
+func _duelo_panel_lista(v: VBoxContainer, primera: bool) -> void:
+	for c in v.get_children():
+		c.queue_free()
+	if desliza_duelo == null:
+		desliza_duelo = DesplazamientoTactil.agregar(self)
+	v.add_child(UI.etiqueta("Elige tu canción", 30, UI.ORO))
+	v.add_child(DueloUI.lista(desliza_duelo, DueloUI.items_canciones(Biblioteca.jugables()), func(c: Dictionary):
+		if _duelo_cargar(c):
+			_duelo_panel_dibujar(v, primera)
+		else:
+			UI.aviso(self, "No se pudo leer", "Esa canción no tiene notas que se puedan jugar."), 300.0, "Buscar por canción, artista o álbum..."))
+	v.add_child(UI.boton("Volver", func(): _duelo_panel_dibujar(v, primera), Vector2(0, 52)))
+
+
+## Juega un duelo con la canción elegida. Devuelve false si no se pudo (y se pasa al combate clásico).
+func _duelo_jugar() -> bool:
+	var pistas: Array = cancion.get("pistas", [])
+	var audio: AudioStream = null
+	if not pistas.is_empty():
+		audio = Biblioteca.cargar_audio(pistas)
+		if audio == null:
+			lbl_info.text = "No se pudo cargar el audio de la canción: combate clásico."
+			return false
+	if String(Ajustes.obtener("cancion")) == String(cancion.get("ruta", "")):
+		Ajustes.poner("cancion", "")  # la canción elegida se usa una vez
+	Sonido.detener_batalla()
+	var cfg: Dictionary = Datos.reglas["duelo"]
+	motor = DueloMotor.new(b, cfg)
+	var tipo := String(nodo.get("tipo", "normal"))
+	var clave := tipo if tipo in ["sublider", "lider", "jefe"] else ("lider" if tipo == "secreto" else "normal")
+	var precision := float(cfg["precision_rival"][clave])
+	if fase2_hecha:
+		precision += float(cfg["precision_rival"]["fase2_extra"])
+	motor.preparar(chart_duelo["notas"], float(seg_duelo["inicio"]), float(seg_duelo["fin"]), precision)
+	if auto:
+		motor.bot = float(cfg["precision_auto"])
+	pista = DueloPista.new()
+	pista.z_index = 8
+	add_child(pista)
+	await get_tree().process_frame
+	if not is_inside_tree():
+		return true
+	var r := campo.get_global_rect()
+	if r.size.y < 200.0:
+		r = Rect2(Vector2(450, 80), Vector2(380, 420))
+	var ancho := minf(380.0, r.size.x)
+	pista.position = Vector2(r.position.x + (r.size.x - ancho) / 2.0, r.position.y) - global_position
+	pista.size = Vector2(ancho, r.size.y)
+	pista.eventos.connect(_duelo_eventos)
+	lbl_turno.text = String(cancion["nombre"])
+	lbl_info.text = "Toca los carriles al ritmo. Toca a un rival para apuntarle."
+	var calib := float(Ajustes.obtener("calibracion_ms")) / 1000.0
+	pista.iniciar(motor, audio, calib, float(chart_duelo.get("bpm_inicial", 0.0)), String(cancion["nombre"]))
+	await pista.terminado
+	if not is_inside_tree():
+		return true
+	_duelo_flush()
+	_refrescar_unidades()
+	lbl_info.text = "Precisión %d%%  ·  Mejor combo %d" % [int(motor.precision_jugador() * 100.0), motor.mejor_combo]
+	await get_tree().create_timer(1.2 / maxf(1.0, Engine.time_scale / 4.0)).timeout
+	if is_instance_valid(pista):
+		pista.queue_free()
+	pista = null
+	return true
+
+
+# --- Eventos del duelo -------------------------------------------------
+
+func _pos_tarjeta(uid: String) -> Vector2:
+	var t: Dictionary = tarjetas.get(uid, {})
+	if t.is_empty():
+		return Vector2.ZERO
+	var nd: Control = t["nodo"]
+	return nd.global_position - global_position + Vector2(nd.size.x * 0.3, nd.size.y * 0.12)
+
+
+## Muestra lo que pasó: golpes, daño (sumado cada medio segundo), definitivas y caídas.
+func _duelo_eventos(ev: Array) -> void:
+	var ahora := Time.get_ticks_msec() / 1000.0
+	for e in ev:
+		var uid: String = e.get("obj", "")
+		match e["t"]:
+			"golpe":
+				ultimo_actor = b.por_uid(uid)
+				if ahora - float(t_anim.get("a" + uid, -9.0)) > 0.2:
+					t_anim["a" + uid] = ahora
+					_anim_embestida(uid)
+					if ahora - t_sonido > 0.1:
+						t_sonido = ahora
+						_sonar(Datos.sonido("golpe"), -10.0)
+			"dano":
+				acum_dano[uid] = int(acum_dano.get(uid, 0)) + int(e["valor"])
+				if ahora - float(t_anim.get("g" + uid, -9.0)) > 0.18:
+					t_anim["g" + uid] = ahora
+					_anim_golpe(uid)
+					if ultimo_actor != null and String(e.get("nota", "")) != "Quemadura":
+						_efecto_golpe(uid, ultimo_actor.clase)
+			"cae":
+				_duelo_flush()
+				UI.flotante(self, "¡Cae!", Color("#aaaaaa"), _pos_tarjeta(uid) + Vector2(0, 30))
+				_anim_cae(uid, true)
+				if tarjetas.get(uid, {}).get("apoyo") != null:
+					_desenlace(uid)
+			"accion":
+				var u = b.por_uid(uid)
+				if u != null:
+					lbl_info.text = "%s usa %s" % [u.nombre, e["nombre"]]
+					_anim_accion(uid, e.get("id", ""))
+					ultimo_actor = u
+					ultima_hab = e.get("id", "")
+					if float(b.hab(ultima_hab).get("poder", 0)) > 0:
+						_sonar(Datos.sonido_ataque(u.base_id))
+						_sonar(Datos.sonido("golpe_fuerte"), -3.0)
+			"cura":
+				UI.flotante(self, "+%d" % int(e["valor"]), Color("#5aff8a"), _pos_tarjeta(uid))
+				_anim_brillo(uid, Color(0.6, 1.6, 0.7))
+			"estado":
+				UI.flotante(self, e["texto"], UI.ESPECTRAL, _pos_tarjeta(uid) + Vector2(0, 30))
+			"revive":
+				UI.flotante(self, "¡Revive!", UI.ORO, _pos_tarjeta(uid))
+				_anim_cae(uid, false)
+				_anim_brillo(uid, Color(1.8, 1.6, 0.8))
+
+
+func _duelo_flush() -> void:
+	for uid in acum_dano:
+		if int(acum_dano[uid]) > 0:
+			UI.flotante(self, "-%d" % int(acum_dano[uid]), Color("#ff5a5a"), _pos_tarjeta(uid))
+	acum_dano.clear()
+
+
+## Embestida corta de quien golpea (más rápida que la del combate por turnos).
+func _anim_embestida(uid: String) -> void:
+	var t: Dictionary = tarjetas.get(uid, {})
+	if t.is_empty():
+		return
+	var spr: TextureRect = t["spr"]
+	if tw_unidad.has(uid) and tw_unidad[uid] != null:
+		tw_unidad[uid].kill()
+	var dir := 1.0 if t["lado"] == Batalla.ALIADO else -1.0
+	if t["tex_ataque"] != null:
+		spr.texture = t["tex_ataque"]
+	var tw := spr.create_tween()
+	tw_unidad[uid] = tw
+	tw.tween_property(spr, "position:x", dir * 36.0, 0.07).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.05)
+	tw.tween_property(spr, "position:x", 0.0, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_callback(func(): spr.texture = t["tex_normal"])

@@ -1,0 +1,75 @@
+[Song]
+{
+  Name = "Prueba A"
+  Artist = "Tester"
+  Charter = "Claude"
+  Resolution = 192
+  Offset = 0
+  Player2 = bass
+  Difficulty = 0
+  PreviewStart = 0
+  PreviewEnd = 0
+  Genre = "rock"
+  MediaType = "cd"
+  MusicStream = "song.ogg"
+}
+[SyncTrack]
+{
+  0 = TS 4
+  0 = B 120000
+  768 = B 150000
+  1536 = TS 3
+  1536 = B 90500
+  2304 = B 133250
+}
+[Events]
+{
+  0 = E "section Intro"
+  768 = E "section Verso"
+}
+[ExpertSingle]
+{
+  0 = N 0 0
+  192 = N 1 0
+  384 = N 2 96
+  384 = N 3 96
+  576 = N 4 384
+  768 = N 7 0
+  960 = N 0 0
+  960 = N 5 0
+  1152 = N 1 0
+  1152 = N 6 0
+  1344 = N 2 192
+  1536 = N 0 0
+  1536 = N 1 0
+  1536 = N 2 0
+  1728 = N 3 576
+  2304 = N 4 0
+  2400 = N 0 0
+  2500 = N 1 48
+  3000 = S 2 800
+  3500 = N 2 0
+  3600 = E solo
+}
+[MediumSingle]
+{
+  0 = N 0 0
+  384 = N 1 0
+  768 = N 2 192
+  1536 = N 3 0
+}
+[ExpertDoubleBass]
+{
+  0 = N 1 0
+  192 = N 2 0
+  300 = N 0 0
+}
+[ExpertDrums]
+{
+  0 = N 0 0
+  96 = N 1 0
+  192 = N 2 0
+  192 = N 0 0
+  288 = N 5 0
+  384 = N 32 0
+}
