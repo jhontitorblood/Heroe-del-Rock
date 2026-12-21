@@ -385,6 +385,60 @@ func _prueba_pantalla() -> void:
 	await _esperar(3)
 	await _cerrar_avisos()
 
+	# 2b) Canción con problemas: se prueba, se avisa el motivo y se pasa al clásico
+	_ok("probar: canción buena pasa", Biblioteca.probar(ficha, "medio")["ok"], str(Biblioteca.probar(ficha, "medio")))
+	var sin_chart := ficha.duplicate()
+	sin_chart["ruta"] = "/no/existe/cancion"
+	sin_chart["nombre"] = "Rota"
+	_ok("probar: chart que falta se reporta", not Biblioteca.probar(sin_chart, "medio")["ok"])
+	var sin_audio := ficha.duplicate()
+	sin_audio["pistas"] = ["/no/existe/song.ogg"]
+	var pr_audio: Dictionary = Biblioteca.probar(sin_audio, "medio")
+	_ok("probar: audio que falta se reporta", not pr_audio["ok"] and "song.ogg" in String(pr_audio["texto"]), str(pr_audio))
+	Biblioteca.establecer([sin_chart])
+	Estado.d["nodos"] = {}
+	Estado.ir("combate", {"zona": "cotoca", "nodo": "c1"})
+	await _esperar(12)
+	c = main.actual
+	_ok("rota: cae al combate clásico", not c.duelo_activo)
+	var avisado := false
+	for l in c.find_children("*", "Label", true, false):
+		if "será clásico" in l.text:
+			avisado = true
+	_ok("rota: avisa que el combate será clásico", avisado)
+	_pulsar(c, ["Aceptar"])
+	await _esperar(5)
+	c._alternar_auto()
+	guardia = 0
+	while not c.terminado and guardia < 60000:
+		await _esperar(1)
+		guardia += 1
+	_ok("rota: el combate clásico se puede terminar", c.terminado)
+	await _esperar(3)
+	await _cerrar_avisos()
+
+	# 2c) Pantalla de canciones: aparece la canción y al tocarla se prueba
+	Biblioteca.establecer([ficha])
+	Estado.ir("canciones")
+	await _esperar(8)
+	var pc = main.actual
+	var tocada := false
+	for bt in pc.find_children("*", "Button", true, false):
+		if "Prueba de duelo" in bt.text:
+			bt.pressed.emit()
+			tocada = true
+			break
+	_ok("canciones: la canción aparece en la lista", tocada)
+	await _esperar(3)
+	var lista_ok := false
+	for l in pc.find_children("*", "Label", true, false):
+		if l.text == "Canción lista":
+			lista_ok = true
+	_ok("canciones: al tocarla se prueba y queda elegida", lista_ok and Ajustes.obtener("cancion") == ficha["ruta"])
+	_pulsar(pc, ["Aceptar"])
+	Ajustes.poner("cancion", "")
+	await _esperar(3)
+
 	# 3) Sin canciones, el combate es el de siempre
 	Biblioteca.establecer([])
 	Estado.ir("combate", {"zona": "cotoca", "nodo": "c1"})

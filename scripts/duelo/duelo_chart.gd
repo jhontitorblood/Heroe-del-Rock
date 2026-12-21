@@ -68,6 +68,15 @@ static func cargar(carpeta: String, instrumento := "guitarra", dificultad := "ex
 			return _error("No se pudo leer " + ruta_mid)
 		var r := parse_midi(bytes, ini, instrumento, dificultad)
 		r["formato"] = "mid"
+		if r.get("ok", false) or ruta_chart == "":
+			return r
+		# el .mid no sirvió: se intenta con el .chart de la misma carpeta
+		var texto_alt := FileAccess.get_file_as_string(ruta_chart)
+		if texto_alt != "":
+			var r_alt := parse_chart(texto_alt, ini, instrumento, dificultad)
+			r_alt["formato"] = "chart"
+			if r_alt.get("ok", false):
+				return r_alt
 		return r
 	if ruta_chart != "":
 		var texto := FileAccess.get_file_as_string(ruta_chart)

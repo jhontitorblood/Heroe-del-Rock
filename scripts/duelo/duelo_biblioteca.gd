@@ -221,6 +221,43 @@ static func cargar_audio(rutas: Array) -> AudioStream:
 	return sync
 
 
+## Explica por qué no se pudo cargar el audio ("" si todos los archivos cargan bien).
+static func diagnosticar_audio(rutas: Array) -> String:
+	var problemas := []
+	for r in rutas:
+		var ruta := String(r)
+		var nombre := ruta.get_file()
+		if not FileAccess.file_exists(ruta):
+			problemas.append("%s: el archivo no existe o Android no deja leerlo (revisa el permiso de archivos)" % nombre)
+			continue
+		var tam := FileAccess.get_file_as_bytes(ruta).size()
+		if tam == 0:
+			problemas.append("%s: no se pudo leer (0 bytes; falta el permiso de archivos o está dañado)" % nombre)
+			continue
+		if _flujo(ruta) == null:
+			problemas.append("%s: Godot no pudo decodificarlo (%d KB, .%s). Conviértelo a .ogg" % [nombre, tam / 1024, ruta.get_extension().to_lower()])
+	return "; ".join(problemas)
+
+
+## Prueba una canción tal como la usará el duelo (chart y audio). Devuelve {ok, texto}.
+static func probar(c: Dictionary, dificultad: String) -> Dictionary:
+	var r := leer_chart(String(c["ruta"]), dificultad)
+	if not r.get("ok", false):
+		return {"ok": false, "texto": "No se pudo leer el chart (%s): %s" % [String(c.get("formato", "?")), String(r.get("error", "motivo desconocido"))]}
+	var notas: int = r["notas"].size()
+	if notas < 8:
+		return {"ok": false, "texto": "El chart casi no tiene notas (%d) en ninguna dificultad." % notas}
+	var dur := ""
+	var pistas: Array = c.get("pistas", [])
+	if not pistas.is_empty():
+		var a := cargar_audio(pistas)
+		if a == null:
+			return {"ok": false, "texto": "No se pudo cargar el audio. " + diagnosticar_audio(pistas)}
+		var seg := int(a.get_length())
+		dur = " · audio %d:%02d" % [seg / 60, seg % 60]
+	return {"ok": true, "texto": "Dificultad %s · %d notas · formato %s%s" % [String(r.get("dificultad", dificultad)), notas, String(c.get("formato", "?")), dur]}
+
+
 static func _flujo(ruta: String) -> AudioStream:
 	match ruta.get_extension().to_lower():
 		"ogg":

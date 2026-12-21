@@ -39,6 +39,8 @@ var botones_def := {}  # uid -> botón de su definitiva
 var btn_banda: Button
 var panel_capa: Control = null
 var desliza_duelo: Node = null
+var motivo_clasico := ""
+var error_chart := ""
 var acum_dano := {}
 var t_anim := {}
 var tw_unidad := {}
@@ -1389,7 +1391,12 @@ func _duelo_flujo() -> void:
 			# Clásico (elegido, sin canciones legibles o con el audio dañado)
 			duelo_activo = false
 			_duelo_restaurar_ui()
-			_siguiente()
+			if motivo_clasico != "" and not auto:
+				var aviso := motivo_clasico
+				motivo_clasico = ""
+				UI.aviso(self, "Este combate será clásico", aviso + "\n\nEn Ensayo › Duelos musicales puedes probar cada canción y ver qué falla.", _siguiente)
+			else:
+				_siguiente()
 			return
 		primera = false
 		if await _termino():
@@ -1425,6 +1432,7 @@ func _duelo_sortear(preferir_fija: bool) -> void:
 func _duelo_cargar(c: Dictionary) -> bool:
 	var r := Biblioteca.leer_chart(String(c["ruta"]), String(Ajustes.obtener("dificultad")))
 	if not r.get("ok", false):
+		error_chart = "%s: %s" % [String(c.get("nombre", "?")), String(r.get("error", "motivo desconocido"))]
 		return false
 	cancion = c
 	chart_duelo = r
@@ -1445,6 +1453,9 @@ func _duelo_info() -> String:
 func _duelo_panel(primera: bool) -> String:
 	_duelo_sortear(primera)
 	if cancion.is_empty():
+		motivo_clasico = "No se pudo leer ninguna de tus canciones."
+		if error_chart != "":
+			motivo_clasico += "\n\n" + error_chart
 		lbl_info.text = "No se pudo leer ninguna canción: combate clásico."
 		return "clasico"
 	if auto:
@@ -1522,6 +1533,7 @@ func _duelo_jugar() -> bool:
 	if not pistas.is_empty():
 		audio = Biblioteca.cargar_audio(pistas)
 		if audio == null:
+			motivo_clasico = "No se pudo cargar el audio de «%s».\n\n%s" % [String(cancion.get("nombre", "?")), Biblioteca.diagnosticar_audio(pistas)]
 			lbl_info.text = "No se pudo cargar el audio de la canción: combate clásico."
 			return false
 	if String(Ajustes.obtener("cancion")) == String(cancion.get("ruta", "")):

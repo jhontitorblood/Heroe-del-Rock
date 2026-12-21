@@ -126,10 +126,14 @@ func _refrescar() -> void:
 			txt.append("%d: %s" % [motivos[k], k])
 		v3.add_child(UI.etiqueta("No se pueden jugar → " + "  |  ".join(txt), 16, Color("#ff9a6a"), true))
 	if not jugables.is_empty():
-		v3.add_child(UI.etiqueta("Toca una canción para usarla en tu próximo duelo (si no, se elige una al azar).", 18, UI.TEXTO, true))
+		v3.add_child(UI.etiqueta("Toca una canción para probarla y elegirla para tu próximo duelo (si no, se elige una al azar).", 18, UI.TEXTO, true))
 		v3.add_child(DueloUI.lista(desliza, DueloUI.items_canciones(jugables), func(c: Dictionary):
-			Ajustes.poner("cancion", c["ruta"])
-			UI.aviso(self, "Canción elegida", "%s\n\nSonará en tu próximo duelo." % c["nombre"]), 300.0, "Buscar por canción, artista o álbum..."))
+			var prueba := Biblioteca.probar(c, String(Ajustes.obtener("dificultad")))
+			if prueba["ok"]:
+				Ajustes.poner("cancion", c["ruta"])
+				UI.aviso(self, "Canción lista", "%s\n\n%s\n\nSonará en tu próximo duelo." % [c["nombre"], prueba["texto"]])
+			else:
+				UI.aviso(self, "Esta canción no se puede jugar", "%s\n\n%s" % [c["nombre"], prueba["texto"]]), 300.0, "Buscar por canción, artista o álbum..."))
 
 	# --- Calibración
 	var p4 := UI.panel()
