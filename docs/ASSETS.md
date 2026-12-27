@@ -186,6 +186,7 @@ Los sonidos actuales son **provisionales**, creados por código con `tools/gener
 | `musica_batalla_warnes.ogg` | Música de las batallas de Warnes. Empieza en el segundo 0 y, si termina, vuelve a ese segundo. Se configura en `data/territorios.json` (`musica_batalla`) |
 | `musica_batalla_montero.ogg` | Música de las batallas de Montero. Empieza en el segundo 4 y, si termina, vuelve a ese segundo. Se configura en `data/territorios.json` (`musica_batalla`) |
 | `musica_batalla_portachuelo.ogg` | Música de las batallas de Portachuelo ("Midnight in Portachuelo"). Empieza en el segundo 0 y, si termina, vuelve a ese segundo. Se configura en `data/territorios.json` (`musica_batalla`) |
+| `musica_batalla_yapacani.ogg` | Música de las batallas de Yapacaní ("Venom on the Highway", con voz y letra en inglés sobre la gente tóxica de la ciudad; 143 BPM). Empieza en el segundo 13 (donde entra el primer verso, saltando la intro hablada) y, si termina, vuelve a ese segundo. Se configura en `data/territorios.json` (`musica_batalla` y `musica_batalla_inicio`) |
 
 Para cambiarla, sube otra canción con el mismo nombre (`musica_menu.ogg`). El volumen y el encendido de la música y de los efectos se ajustan en **SONIDO** del menú principal y se guardan aparte de la partida.
 

@@ -2227,8 +2227,8 @@
       },
       {
         "id": "yapacani",
-        "musica_batalla": "musica_batalla_montero",
-        "musica_batalla_inicio": 4,
+        "musica_batalla": "musica_batalla_yapacani",
+        "musica_batalla_inicio": 13,
         "nombre": "Yapacaní",
         "banda": "Los Cambas Punk",
         "estilo": "Punk",
@@ -2895,7 +2895,7 @@
             "fuerza_hp": 1.8
           }
         ],
-        "nota": "Provisional: diálogos, historia de Capitán Pogo y el hombre del poncho gris, y música de batalla (usa la de Montero). Personajes y fondos esc_yapacani_* ya son arte final."
+        "nota": "Provisional: diálogos e historia de Capitán Pogo y el hombre del poncho gris. Personajes, fondos esc_yapacani_* y música de batalla (Venom on the Highway) ya son arte final."
       }
     ],
     "lugares": [

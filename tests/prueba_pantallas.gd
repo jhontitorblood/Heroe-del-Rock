@@ -257,6 +257,9 @@ func _ready() -> void:
 			and tipos_y.get("lider", 0) == 1 and tipos_y.get("jefe", 0) == 1 and tipos_y.get("secreto", 0) == 1
 	_ok("Yapacaní: 12 nodos con sus 31 personajes, cada uno una vez: %s" % str(mal_y), forma_y and una_vez_y and mal_y.is_empty())
 	_ok("el mapa de Yapacaní existe", Datos.textura("mapas", zy["mapa"]) != null)
+	# Yapacaní tiene su propia música de batalla y el segundo de inicio cae dentro de la canción
+	var mus_y = load("res://assets/musica/%s.ogg" % String(zy.get("musica_batalla", "")))
+	_ok("Yapacaní tiene su música de batalla propia", mus_y != null and String(zy.get("musica_batalla", "")) == "musica_batalla_yapacani" and float(zy.get("musica_batalla_inicio", 0)) > 0.0 and mus_y.get_length() > float(zy.get("musica_batalla_inicio", 0)) + 30.0)
 	# Se abre al vencer a Raven; su secreto lo abre Matraca; y el secreto de Portachuelo lo abre un sublíder de Yapacaní
 	var p11_antes: bool = Estado.nodo_vencido("p11")
 	Estado.estado_nodo("p11")["vencido"] = false
