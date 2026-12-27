@@ -1239,5 +1239,334 @@
     "banda": "Capilla Escondida",
     "imagen": "e_luly",
     "bio": "Kalimbista de dedos rápidos y sonrisa tranquila. Su kalimba suena como gotas sobre metal."
+  },
+  "e_alfiler": {
+    "nombre": "Alfiler",
+    "clase": "guitarrista",
+    "instrumento": "Guitarra eléctrica",
+    "genero": "punk",
+    "rareza": "comun",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_alfiler",
+    "bio": "Guitarrista que se cose la ropa con imperdibles. Llega a Yapacaní con tres acordes y ninguna intención de bajar el volumen."
+  },
+  "e_barril": {
+    "nombre": "Barril",
+    "clase": "baterista",
+    "instrumento": "Batería de barriles",
+    "genero": "punk",
+    "rareza": "comun",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_barril",
+    "bio": "Baterista de los barrios de Yapacaní. Arma su batería con barriles de aceite y le pega como si le debieran plata."
+  },
+  "e_rabia": {
+    "nombre": "Rabia",
+    "clase": "vocalista",
+    "instrumento": "Voz (micrófono)",
+    "genero": "punk",
+    "rareza": "comun",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_rabia",
+    "bio": "Vocalista de voz rota y puño siempre en alto. Grita lo que el resto del pueblo se calla."
+  },
+  "e_jejen": {
+    "nombre": "Jején",
+    "clase": "vientista",
+    "instrumento": "Armónica",
+    "genero": "punk",
+    "rareza": "raro",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_jejen",
+    "bio": "Armónica pequeña, picadura grande: como el jején del río Yapacaní, no deja de zumbarte en el oído."
+  },
+  "e_garrapata": {
+    "nombre": "Garrapata",
+    "clase": "bajista",
+    "instrumento": "Bajo con púa",
+    "genero": "punk",
+    "rareza": "raro",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_garrapata",
+    "bio": "Bajista que se prende a la canción y no la suelta hasta el último acorde."
+  },
+  "e_tachas": {
+    "nombre": "Tachas",
+    "clase": "guitarrista",
+    "instrumento": "Guitarra Telecaster",
+    "genero": "punk",
+    "rareza": "raro",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_tachas",
+    "bio": "Guitarrista de chaleco lleno de tachas. Dicen que cada una es un concierto que terminó en pogo."
+  },
+  "e_cadena": {
+    "nombre": "Cadena",
+    "clase": "tamborilero",
+    "instrumento": "Tambores de lata",
+    "genero": "punk",
+    "rareza": "raro",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_cadena",
+    "bio": "Toca tachos de pintura con caños de metal. Su ritmo suena a portón de galpón que se viene abajo."
+  },
+  "e_chicle": {
+    "nombre": "Chicle",
+    "clase": "tecladista",
+    "instrumento": "Teclado Casio de juguete",
+    "genero": "punk",
+    "rareza": "raro",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_chicle",
+    "bio": "Tecladista de un Casio de juguete. Sus melodías son dulces y se te pegan como un chicle."
+  },
+  "e_navaja": {
+    "nombre": "Navaja",
+    "clase": "guitarrista",
+    "instrumento": "Guitarra de doble punta",
+    "genero": "punk",
+    "rareza": "raro",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_navaja",
+    "bio": "Guitarrista de abrigo largo y guitarra afilada. Sus solos cortan más que su mirada."
+  },
+  "e_mugre": {
+    "nombre": "Mugre",
+    "clase": "corista",
+    "instrumento": "Coros a gritos",
+    "genero": "punk",
+    "rareza": "raro",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_mugre",
+    "bio": "Corista que pone el coro a gritos. Cuando ella canta, todo el barrio responde."
+  },
+  "e_pique": {
+    "nombre": "Pique",
+    "clase": "charanguista",
+    "instrumento": "Charango eléctrico",
+    "genero": "punk",
+    "rareza": "raro",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_pique",
+    "bio": "Charanguista de sombrero camba. Mezcla el charango con la distorsión y nadie sabe si es folklore o ruido."
+  },
+  "e_mosquito": {
+    "nombre": "Mosquito",
+    "clase": "cornista",
+    "instrumento": "Trompeta de ska",
+    "genero": "punk",
+    "rareza": "raro",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_mosquito",
+    "bio": "Trompetista de ska que no para de revolotear. Su trompeta abollada suena a fiesta y a pelea."
+  },
+  "e_garrafon": {
+    "nombre": "Garrafón",
+    "clase": "bajista",
+    "instrumento": "Bajo de tina",
+    "genero": "punk",
+    "rareza": "raro",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_garrafon",
+    "bio": "Bajista de tina y una sola cuerda. Con ese instrumento improvisado saca más graves que cualquier amplificador."
+  },
+  "e_zanja": {
+    "nombre": "Zanja",
+    "clase": "cornista",
+    "instrumento": "Trombón de varas",
+    "genero": "punk",
+    "rareza": "raro",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_zanja",
+    "bio": "Trombonista de la cuadra. Sus notas largas abren zanjas en el piso del escenario."
+  },
+  "e_tucan": {
+    "nombre": "Tucán",
+    "clase": "clarinetista",
+    "instrumento": "Saxofón",
+    "genero": "punk",
+    "rareza": "raro",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_tucan",
+    "bio": "Saxofonista de pico alto y colores chillones. Su saxo canta más fuerte que cualquier tucán del monte."
+  },
+  "e_toborochi": {
+    "nombre": "Toborochi",
+    "clase": "vientista",
+    "instrumento": "Sikus",
+    "genero": "punk",
+    "rareza": "raro",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_toborochi",
+    "bio": "Sikusera de flores rosadas y púas en los hombros. Como el toborochi: bonita de lejos, espinosa de cerca."
+  },
+  "e_pacu": {
+    "nombre": "Pacú",
+    "clase": "baterista",
+    "instrumento": "Batería de ollas",
+    "genero": "punk",
+    "rareza": "raro",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_pacu",
+    "bio": "Baterista que arma su set con ollas de cocina. Su ritmo se escucha hasta en la chacra más lejana."
+  },
+  "e_tabano": {
+    "nombre": "Tábano",
+    "clase": "guitarrista",
+    "instrumento": "Guitarra casera de tabla",
+    "genero": "punk",
+    "rareza": "raro",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_tabano",
+    "bio": "Guitarrista de guitarra casera hecha con una tabla. Pica como el tábano y no se deja espantar."
+  },
+  "e_cicatriz": {
+    "nombre": "Cicatriz",
+    "clase": "violinista",
+    "instrumento": "Violín eléctrico",
+    "genero": "punk",
+    "rareza": "raro",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_cicatriz",
+    "bio": "Violinista punk de arco veloz. Cada cicatriz de su cara es una canción que se atrevió a tocar."
+  },
+  "e_surubi": {
+    "nombre": "Surubí",
+    "clase": "vientista",
+    "instrumento": "Acordeón",
+    "genero": "punk",
+    "rareza": "epico",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_surubi",
+    "bio": "Acordeonista de bigote enorme. Pescó su acordeón en el río y desde entonces no lo suelta."
+  },
+  "e_sirena": {
+    "nombre": "Sirena",
+    "clase": "vocalista",
+    "instrumento": "Voz de sirena",
+    "genero": "punk",
+    "rareza": "epico",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_sirena",
+    "bio": "Vocalista de trenzas con cadenas. Su voz suena como una sirena de ambulancia cruzando Yapacaní."
+  },
+  "e_cuchilla": {
+    "nombre": "Cuchilla",
+    "clase": "guitarrista",
+    "instrumento": "Guitarra SG",
+    "genero": "punk",
+    "rareza": "epico",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_cuchilla",
+    "bio": "Guitarrista de abrigo de púas y solos de filo. Prefiere cortar los acordes antes de que terminen."
+  },
+  "e_clavo": {
+    "nombre": "Clavo",
+    "clase": "bajista",
+    "instrumento": "Bajo Rickenbacker",
+    "genero": "punk",
+    "rareza": "epico",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_clavo",
+    "bio": "Bajista de hombros llenos de clavos. Cada nota la clava en el pecho de quien escucha."
+  },
+  "e_pandemonio": {
+    "nombre": "Pandemonio",
+    "clase": "baterista",
+    "instrumento": "Doble bombo",
+    "genero": "punk",
+    "rareza": "epico",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_pandemonio",
+    "bio": "Baterista de doble bombo y mirada de fuego. Donde ella toca, el pogo no se detiene."
+  },
+  "e_garaje": {
+    "nombre": "Garaje",
+    "clase": "organista",
+    "instrumento": "Órgano Farfisa",
+    "genero": "punk",
+    "rareza": "epico",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_garaje",
+    "bio": "Organista de traje de los años 60. Ensaya en el garaje desde antes de que la banda tuviera nombre."
+  },
+  "s_tachuela": {
+    "nombre": "Tachuela",
+    "clase": "bajista",
+    "instrumento": "Contrabajo",
+    "genero": "punk",
+    "rareza": "epico",
+    "banda": "Los Cambas Punk",
+    "imagen": "s_tachuela",
+    "mult": {
+      "hp": 1.15,
+      "atk": 1.05
+    },
+    "bio": "Sublíder de Los Cambas Punk. Su contrabajo con llamas hace temblar el piso del escenario."
+  },
+  "s_matraca": {
+    "nombre": "Matraca",
+    "clase": "vibraslapista",
+    "instrumento": "Tabla de lavar y matraca",
+    "genero": "punk",
+    "rareza": "epico",
+    "banda": "Los Cambas Punk",
+    "imagen": "s_matraca",
+    "mult": {
+      "hp": 1.15,
+      "atk": 1.05
+    },
+    "bio": "Sublíder de Los Cambas Punk. Toca la tabla de lavar y la matraca: el ritmo más callejero de Yapacaní."
+  },
+  "l_damian": {
+    "nombre": "Damián Ráfaga",
+    "clase": "baterista",
+    "instrumento": "Batería punk",
+    "genero": "punk",
+    "rareza": "legendario",
+    "banda": "Los Cambas Punk",
+    "imagen": "l_damian",
+    "mult": {
+      "hp": 1.3,
+      "atk": 1.2,
+      "def": 1.1
+    },
+    "bio": "Líder de Los Cambas Punk. Su batería no descansa: golpea más rápido de lo que el público puede saltar."
+  },
+  "j_pogo": {
+    "nombre": "Capitán Pogo",
+    "clase": "orador",
+    "instrumento": "Megáfono",
+    "genero": "punk",
+    "rareza": "mitico",
+    "banda": "Los Cambas Punk",
+    "imagen": "j_pogo",
+    "mult": {
+      "hp": 1.4,
+      "atk": 2.0,
+      "def": 0.8,
+      "spd": 1.2
+    },
+    "bio": "Jefe de Yapacaní, el Caos Callejero. Grita órdenes por su megáfono y arma el pogo más grande de Santa Cruz. (Provisional)"
+  },
+  "e_quirquincho": {
+    "nombre": "Quirquincho",
+    "clase": "charanguista",
+    "instrumento": "Charango de quirquincho",
+    "genero": "punk",
+    "rareza": "legendario",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_quirquincho",
+    "bio": "Músico misterioso de Yapacaní. Su charango, con caja de caparazón de quirquincho, suena a armadura vieja."
+  },
+  "e_chicha": {
+    "nombre": "Doña Chicha",
+    "clase": "tamborilero",
+    "instrumento": "Bombo legüero",
+    "genero": "punk",
+    "rareza": "legendario",
+    "banda": "Los Cambas Punk",
+    "imagen": "e_chicha",
+    "bio": "Abuela punk de Yapacaní. Toca el bombo legüero con tanta fuerza que la chicha salta de las ollas."
   }
 }

@@ -75,6 +75,19 @@ En combate se muestran sin recuadro, con la sombra bajo los pies: deja los pies 
 | `j_dario` | 08 · P. Dario (jefe, marimbista) |
 | `j_dario_forjador` | 08 · Dario el Forjador, segunda fase del jefe (solo normal y ataque: no tiene versión espectral porque no se despierta) |
 
+### Hoja de 4 poses → los 4 sprites
+
+Los personajes de Yapacaní salen de una hoja de ChatGPT con fondo transparente y 4 poses de izquierda a derecha (normal, ataque, espectral, espectral atacando). `tools/cortar_hoja_4poses.py` la corta y deja los cuatro archivos con las medidas de arriba (normal y espectral 1024 × 1024 con los pies abajo; ataques 256 × 256 con la misma escala):
+
+```
+python3 tools/cortar_hoja_4poses.py hoja.png e_alfiler            # un personaje
+python3 tools/cortar_hoja_4poses.py --lote carpeta_de_hojas       # el nombre del archivo es el id
+```
+
+Cada zona tiene su color de aura espectral: Cotoca celeste, Warnes amarillo, Montero naranja (fuego), Portachuelo violeta y Yapacaní **rosa neón**. El sello de Yapacaní (Los Cambas Punk): pañuelo a cuadros verde y blanco en el brazo, parche rosa con flor de toborochi, imperdibles y tachas.
+
+Yapacaní (31 personajes, banda "Los Cambas Punk", género punk) todavía no tiene nodos en el mapa: sus datos están en `data/personajes.json` y la zona se abre en la próxima versión.
+
 ## Escenarios — `assets/escenarios/` — 1280 × 720 px
 
 | Archivo | Uso |

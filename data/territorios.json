@@ -2237,7 +2237,18 @@
         ],
         "bloqueo": "Vence a Raven A. en Portachuelo (próxima versión)",
         "lider": "Damián Ráfaga",
-        "jefe": "Capitán Pogo, el Caos Callejero"
+        "jefe": "Capitán Pogo, el Caos Callejero",
+        "comunes": [
+          "e_alfiler",
+          "e_barril",
+          "e_rabia"
+        ],
+        "identidad": {
+          "dominante": "cordofono",
+          "secundario": "aerofono",
+          "unico": "idiofono",
+          "descripcion": "Guitarras y bajos sucios, gritos de calle, vientos de ska y el ritmo de la tabla de lavar. Damián Ráfaga marca el compás y el Capitán Pogo arma el caos."
+        }
       }
     ],
     "lugares": [

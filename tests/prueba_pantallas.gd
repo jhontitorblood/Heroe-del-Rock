@@ -223,6 +223,19 @@ func _ready() -> void:
 			if Datos.personaje(e).is_empty() or Datos.clase_de(e).is_empty():
 				faltan_p.append(e)
 	_ok("personajes de Portachuelo completos", faltan_p.is_empty())
+	# Yapacaní: sus 31 personajes tienen datos, clase y las cuatro imágenes (la zona aún no se abre)
+	var faltan_y := []
+	var cuenta_y := 0
+	for pid in Datos.personajes:
+		var pj: Dictionary = Datos.personaje(pid)
+		if pj.get("banda", "") != "Los Cambas Punk":
+			continue
+		cuenta_y += 1
+		var img: String = pj.get("imagen", pid)
+		if Datos.clase_de(pid).is_empty() or Datos.sprite(img, false) == null or Datos.sprite(img, true) == null \
+				or Datos.sprite_ataque(img, false) == null or Datos.sprite_ataque(img, true) == null:
+			faltan_y.append(pid)
+	_ok("personajes de Yapacaní completos (%d): %s" % [cuenta_y, str(faltan_y)], cuenta_y == 31 and faltan_y.is_empty())
 	var m9_antes: bool = Estado.nodo_vencido("m9")
 	Estado.estado_nodo("m9")["vencido"] = false
 	var p_cerrada: bool = not Estado.zona_disponible(Datos.zona("portachuelo"))
