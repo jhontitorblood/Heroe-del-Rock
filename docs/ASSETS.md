@@ -98,7 +98,12 @@ Yapacaní (31 personajes, banda "Los Cambas Punk", género punk) ya tiene mapa y
 | `esc_cotoca_laguna.png` | Combates en la laguna |
 | `esc_cotoca_curiche.png` | Combates en el curiche |
 | `esc_cotoca_jichi.png` | Combate contra el Jichi |
-| `esc_yapacani_calles.png`, `_mercado`, `_galpon`, `_escenario`, `_carretera`, `_monte` | Combates de Yapacaní (provisionales, sin arte final todavía) |
+| `esc_warnes_calles.png`, `_galpon`, `_escenario`, `_monte` | Combates de Warnes (arte final, 1672 × 941) |
+| `esc_montero_calles.png`, `_ingenio`, `_escenario`, `_canaveral` | Combates de Montero (arte final, 1672 × 941) |
+| `esc_portachuelo_calles.png`, `_plaza`, `_catedral`, `_escenario`, `_cielo` | Combates de Portachuelo (arte final, 1672 × 941) |
+| `esc_yapacani_calles.png`, `_mercado`, `_galpon`, `_escenario`, `_carretera`, `_monte` | Combates de Yapacaní (arte final, 1672 × 941) |
+
+Los fondos de combate de las cinco zonas ya son arte final (16:9, 1672 × 941, mismo estilo que Cotoca): horizonte alto, suelo amplio y despejado en las tres cuartas partes de abajo y colores apagados. Siguen sin la marca `origen`, así que `tools/generar_placeholders.py` no los toca.
 
 ## Mapas — `assets/mapas/` — 1280 × 720 px
 

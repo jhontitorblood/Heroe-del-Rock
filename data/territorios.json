@@ -975,7 +975,7 @@
             "musica_batalla": ""
           }
         ],
-        "nota": "Provisional: personajes, diálogos, leyenda del Guajojó y fondos esc_warnes_* (faltan las imágenes)."
+        "nota": "Provisional: diálogos y leyenda del Guajojó. Personajes y fondos esc_warnes_* ya son arte final."
       },
       {
         "id": "montero",
@@ -1545,7 +1545,7 @@
             "musica_batalla": ""
           }
         ],
-        "nota": "Provisional: personajes, diálogos, historia de Sibtick y la Viudita, y fondos esc_montero_* (faltan las imágenes)."
+        "nota": "Provisional: diálogos e historia de Sibtick y la Viudita. Personajes y fondos esc_montero_* ya son arte final."
       },
       {
         "id": "portachuelo",
@@ -2223,7 +2223,7 @@
             "musica_batalla": ""
           }
         ],
-        "nota": "Provisional: personajes, diálogos, historia de Raven y el Duende, y fondos esc_portachuelo_* (faltan las imágenes)."
+        "nota": "Provisional: diálogos e historia de Raven y el Duende. Personajes y fondos esc_portachuelo_* ya son arte final."
       },
       {
         "id": "yapacani",
@@ -2895,7 +2895,7 @@
             "fuerza_hp": 1.8
           }
         ],
-        "nota": "Provisional: diálogos, historia de Capitán Pogo y el hombre del poncho gris, música de batalla (usa la de Montero) y fondos esc_yapacani_* (faltan las imágenes)."
+        "nota": "Provisional: diálogos, historia de Capitán Pogo y el hombre del poncho gris, y música de batalla (usa la de Montero). Personajes y fondos esc_yapacani_* ya son arte final."
       }
     ],
     "lugares": [
