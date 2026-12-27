@@ -2144,7 +2144,7 @@
               ],
               [
                 "Ale",
-                "Portachuelo vuelve a sonar. Los Cambas Punk de Yapacaní te esperan. (Disponible en la próxima versión)"
+                "Portachuelo vuelve a sonar. Los Cambas Punk de Yapacaní te esperan."
               ],
               [
                 "Dato del mapa",
@@ -2227,17 +2227,22 @@
       },
       {
         "id": "yapacani",
+        "musica_batalla": "musica_batalla_montero",
+        "musica_batalla_inicio": 4,
         "nombre": "Yapacaní",
         "banda": "Los Cambas Punk",
         "estilo": "Punk",
-        "disponible": false,
+        "disponible": true,
+        "requiere_nodo": "p11",
+        "bloqueo": "Vence a Raven A. en Portachuelo para entrar a Yapacaní.",
         "pos": [
           64,
           84
         ],
-        "bloqueo": "Vence a Raven A. en Portachuelo (próxima versión)",
         "lider": "Damián Ráfaga",
         "jefe": "Capitán Pogo, el Caos Callejero",
+        "mapa": "mapa_yapacani",
+        "jefe_nodo": "y11",
         "comunes": [
           "e_alfiler",
           "e_barril",
@@ -2248,7 +2253,649 @@
           "secundario": "aerofono",
           "unico": "idiofono",
           "descripcion": "Guitarras y bajos sucios, gritos de calle, vientos de ska y el ritmo de la tabla de lavar. Damián Ráfaga marca el compás y el Capitán Pogo arma el caos."
-        }
+        },
+        "info_esquina": "arriba_derecha",
+        "nodos": [
+          {
+            "id": "y1",
+            "nombre": "Entrada de Yapacaní",
+            "tipo": "normal",
+            "nivel": 37,
+            "fuerza": 2.05,
+            "enemigos": [
+              "e_alfiler",
+              "e_barril"
+            ],
+            "despertable": [
+              "e_alfiler",
+              "e_barril"
+            ],
+            "fondo": "esc_yapacani_calles",
+            "pos": [
+              1157,
+              400
+            ],
+            "corto": "Entrada",
+            "requiere": {
+              "nodo": "p11"
+            },
+            "dialogo_antes": [
+              [
+                "Alfiler",
+                "¡Alto! Acá en Yapacaní no se entra sin pasar por el pogo."
+              ],
+              [
+                "Barril",
+                "Y sin pagar peaje en acordes. ¡Tres, como mínimo!"
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Alfiler",
+                "Tres acordes y pasaste. Antes eso alcanzaba para todo."
+              ],
+              [
+                "Barril",
+                "Desde que Pogo agarró el megáfono, hasta saltar es obligatorio. Los vecinos ya no se ríen."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.3
+          },
+          {
+            "id": "y2",
+            "nombre": "Surtidor de la carretera",
+            "tipo": "normal",
+            "nivel": 38,
+            "fuerza": 2.15,
+            "enemigos": [
+              "e_rabia",
+              "e_jejen"
+            ],
+            "despertable": [
+              "e_rabia",
+              "e_jejen"
+            ],
+            "fondo": "esc_yapacani_calles",
+            "pos": [
+              982,
+              547
+            ],
+            "corto": "Surtidor",
+            "requiere": {
+              "nodo": "y1"
+            },
+            "dialogo_antes": [
+              [
+                "Rabia",
+                "¡Fila para el diésel y fila para el pogo! Hoy no hay diésel, pero pogo sobra."
+              ],
+              [
+                "Jején",
+                "Mi armónica te va a picar hasta que pidas permiso."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Jején",
+                "Ay... qué picadura más buena la tuya."
+              ],
+              [
+                "Rabia",
+                "El hombre del poncho gris cargó acá y dejó un parlante gigante. Desde esa noche Pogo grita por él."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.3
+          },
+          {
+            "id": "y3",
+            "nombre": "Arrocera del barrio",
+            "tipo": "normal",
+            "nivel": 39,
+            "fuerza": 1.45,
+            "enemigos": [
+              "e_garrapata",
+              "e_tachas",
+              "e_cadena"
+            ],
+            "despertable": [
+              "e_garrapata",
+              "e_tachas",
+              "e_cadena"
+            ],
+            "fondo": "esc_yapacani_calles",
+            "pos": [
+              855,
+              317
+            ],
+            "corto": "Arrocera",
+            "requiere": {
+              "nodo": "y2"
+            },
+            "dialogo_antes": [
+              [
+                "Garrapata",
+                "Me prendo a tu canción y no te suelto."
+              ],
+              [
+                "Tachas",
+                "Cada tacha de mi chaleco es un pogo que ganamos."
+              ],
+              [
+                "Cadena",
+                "Y mi ritmo de tachos suena a galpón que se cae. ¡Cuidado con el techo!"
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Cadena",
+                "Se cayó el galpón... y qué lindo sonó."
+              ],
+              [
+                "Tachas",
+                "Acá cosechamos arroz de día y hacemos ruido de noche. Así es Yapacaní."
+              ],
+              [
+                "Garrapata",
+                "Tachuela cuida el norte del pueblo. Su contrabajo hace temblar el piso."
+              ],
+              [
+                "Dato del mapa",
+                "La provincia Ichilo, a la que pertenece Yapacaní, produce la mitad del arroz del departamento de Santa Cruz."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.4
+          },
+          {
+            "id": "y4",
+            "nombre": "Sublíder: Tachuela",
+            "tipo": "sublider",
+            "nivel": 40,
+            "fuerza": 1.45,
+            "enemigos": [
+              "s_tachuela",
+              "e_chicle",
+              "e_navaja"
+            ],
+            "despertable": "s_tachuela",
+            "fondo": "esc_yapacani_mercado",
+            "pos": [
+              736,
+              135
+            ],
+            "corto": "Tachuela",
+            "requiere": {
+              "nodo": "y3"
+            },
+            "dialogo_antes": [
+              [
+                "Tachuela",
+                "Mi contrabajo tiene llamas y mala educación. ¿Preparado?"
+              ],
+              [
+                "Chicle",
+                "Mis teclas son dulces... y se te pegan."
+              ],
+              [
+                "Navaja",
+                "Mis solos cortan antes de que termines de escucharlos."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Tachuela",
+                "Mi contrabajo ya no suena a orden, suena a rock. Gracias."
+              ],
+              [
+                "Navaja",
+                "Esa música nos obligaba a saltar sin parar. Yo solo quería un solo."
+              ],
+              [
+                "Tachuela",
+                "Te cuento algo: en Portachuelo, detrás del río, hay una capilla escondida. Allí suenan un cuerno antiguo y una kalimba."
+              ],
+              [
+                "Dato del mapa",
+                "Yapacaní queda a unos 100 km al noroeste de la ciudad de Santa Cruz, en la orilla oeste del río Yapacaní, donde desemboca el Surutú."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.7
+          },
+          {
+            "id": "y5",
+            "nombre": "Terminal de buses",
+            "tipo": "normal",
+            "nivel": 41,
+            "fuerza": 1.5,
+            "enemigos": [
+              "e_mugre",
+              "e_pique",
+              "e_mosquito"
+            ],
+            "despertable": [
+              "e_mugre",
+              "e_pique",
+              "e_mosquito"
+            ],
+            "fondo": "esc_yapacani_mercado",
+            "pos": [
+              410,
+              147
+            ],
+            "corto": "Terminal",
+            "requiere": {
+              "nodo": "y4"
+            },
+            "dialogo_antes": [
+              [
+                "Mugre",
+                "¡Canta fuerte o no cantes! Acá el coro grita."
+              ],
+              [
+                "Pique",
+                "Charango eléctrico: ¿folklore o ruido? Averígualo tú mismo."
+              ],
+              [
+                "Mosquito",
+                "¡Zzz! Mi trompeta de ska te va a revolotear."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Mosquito",
+                "Ay, me espantaste... pero qué fiesta."
+              ],
+              [
+                "Pique",
+                "Por esta terminal pasa medio Santa Cruz rumbo a Cochabamba. Y también pasó el del poncho gris."
+              ],
+              [
+                "Mugre",
+                "Se quedó a escuchar el ensayo de Pogo. Después nadie volvió a ensayar igual."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.5
+          },
+          {
+            "id": "y6",
+            "nombre": "Avenida principal",
+            "tipo": "normal",
+            "nivel": 42,
+            "fuerza": 1.5,
+            "enemigos": [
+              "e_garrafon",
+              "e_zanja",
+              "e_tucan"
+            ],
+            "despertable": [
+              "e_garrafon",
+              "e_zanja",
+              "e_tucan"
+            ],
+            "fondo": "esc_yapacani_mercado",
+            "pos": [
+              477,
+              292
+            ],
+            "corto": "Avenida",
+            "requiere": {
+              "nodo": "y5"
+            },
+            "dialogo_antes": [
+              [
+                "Garrafón",
+                "Una cuerda, una tina y todo el graaave."
+              ],
+              [
+                "Zanja",
+                "Mis notas largas abren zanjas en el piso."
+              ],
+              [
+                "Tucán",
+                "¡Mi saxo canta más fuerte que cualquier tucán del monte!"
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Tucán",
+                "Pico arriba, saxo arriba. Buen duelo."
+              ],
+              [
+                "Zanja",
+                "Sigue la avenida y llegas al mercado. Ahí los Cambas hacen más ruido que los vendedores."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.5
+          },
+          {
+            "id": "y7",
+            "nombre": "Mercado central",
+            "tipo": "normal",
+            "nivel": 43,
+            "fuerza": 1.45,
+            "enemigos": [
+              "e_toborochi",
+              "e_pacu",
+              "e_surubi"
+            ],
+            "despertable": [
+              "e_toborochi",
+              "e_pacu",
+              "e_surubi"
+            ],
+            "fondo": "esc_yapacani_mercado",
+            "pos": [
+              584,
+              522
+            ],
+            "corto": "Mercado",
+            "requiere": {
+              "nodo": "y6"
+            },
+            "dialogo_antes": [
+              [
+                "Toborochi",
+                "Bonita de lejos, espinosa de cerca. ¿Ya viste mis púas?"
+              ],
+              [
+                "Pacú",
+                "Mis ollas suenan más que las del almuerzo."
+              ],
+              [
+                "Surubí",
+                "Pesqué este acordeón en el río. ¿Quieres pescar tú también?"
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Surubí",
+                "Tremenda pesca la tuya. Te invito un sonso."
+              ],
+              [
+                "Pacú",
+                "Matraca guarda su tabla de lavar en el galpón del fondo. Es el ritmo más callejero de Yapacaní."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.6
+          },
+          {
+            "id": "y8",
+            "nombre": "Sublíder: Matraca",
+            "tipo": "sublider",
+            "nivel": 44,
+            "fuerza": 1.5,
+            "enemigos": [
+              "s_matraca",
+              "e_tabano",
+              "e_cicatriz"
+            ],
+            "despertable": "s_matraca",
+            "fondo": "esc_yapacani_galpon",
+            "pos": [
+              321,
+              565
+            ],
+            "corto": "Matraca",
+            "requiere": {
+              "nodo": "y7"
+            },
+            "dialogo_antes": [
+              [
+                "Matraca",
+                "Tabla de lavar y matraca: ropa limpia y oídos sucios."
+              ],
+              [
+                "Tábano",
+                "Pico como el tábano y no me espantas."
+              ],
+              [
+                "Cicatriz",
+                "Cada cicatriz de mi cara es una canción que me atreví a tocar."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Matraca",
+                "Mi tabla suena libre otra vez. Te cuento algo: al otro lado del río, en el monte, suenan un charango y un bombo que nadie se atreve a enfrentar."
+              ],
+              [
+                "Cicatriz",
+                "Ese claro solo se abre para quien no falla ni un día."
+              ],
+              [
+                "Dato del mapa",
+                "El nombre de Yapacaní viene del río, que a su vez lleva el de un ave de vuelo pesado: el Ishete, en lengua yuracaré."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.7
+          },
+          {
+            "id": "y9",
+            "nombre": "Cancha de barrio",
+            "tipo": "normal",
+            "nivel": 45,
+            "fuerza": 1.7,
+            "enemigos": [
+              "e_sirena",
+              "e_cuchilla",
+              "e_clavo"
+            ],
+            "despertable": [
+              "e_sirena",
+              "e_cuchilla",
+              "e_clavo"
+            ],
+            "fondo": "esc_yapacani_galpon",
+            "pos": [
+              77,
+              606
+            ],
+            "corto": "Cancha",
+            "requiere": {
+              "nodo": "y8"
+            },
+            "dialogo_antes": [
+              [
+                "Sirena",
+                "¡Mi voz es una sirena de ambulancia! Corre mientras puedas."
+              ],
+              [
+                "Cuchilla",
+                "Corto los acordes antes de que terminen."
+              ],
+              [
+                "Clavo",
+                "Cada nota la clavo en tu pecho."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Clavo",
+                "Tu música me clavó a mí. Primera vez."
+              ],
+              [
+                "Sirena",
+                "Damián te espera en el escenario del fondo. No dejes de moverte cuando toque la batería."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.6
+          },
+          {
+            "id": "y10",
+            "nombre": "Líder: Damián Ráfaga",
+            "tipo": "lider",
+            "nivel": 46,
+            "fuerza": 1.55,
+            "enemigos": [
+              "l_damian",
+              "e_pandemonio",
+              "e_garaje"
+            ],
+            "despertable": "l_damian",
+            "fondo": "esc_yapacani_escenario",
+            "pos": [
+              112,
+              418
+            ],
+            "corto": "Damián",
+            "requiere": {
+              "nodo": "y9"
+            },
+            "dialogo_antes": [
+              [
+                "Damián Ráfaga",
+                "Soy el líder de Los Cambas Punk. Mi batería golpea más rápido de lo que el público puede saltar."
+              ],
+              [
+                "Pandemonio",
+                "Donde yo toco, el pogo no se detiene."
+              ],
+              [
+                "Garaje",
+                "Y yo ensayo en este garaje desde antes de que tuviéramos nombre."
+              ],
+              [
+                "Damián Ráfaga",
+                "Pogo nos pidió que no dejáramos pasar a nadie. Era mi amigo... ya no sé qué es."
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Damián Ráfaga",
+                "Qué ráfaga. Hacía años que nadie me seguía el ritmo."
+              ],
+              [
+                "Damián Ráfaga",
+                "Pogo está en la rotonda de la carretera, con su megáfono y el parlante enorme. Dice que el pogo ahora es obligatorio."
+              ],
+              [
+                "Garaje",
+                "Tráelo de vuelta. Yapacaní no suena igual sin su caos."
+              ],
+              [
+                "Dato del mapa",
+                "Antes de que Yapacaní se fundara, el 23 de agosto de 1953, en el lugar había un puesto militar llamado El Comando."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.6
+          },
+          {
+            "id": "y11",
+            "nombre": "Jefe: Capitán Pogo",
+            "tipo": "jefe",
+            "nivel": 47,
+            "fuerza": 1.5,
+            "enemigos": [
+              "j_pogo"
+            ],
+            "despertable": "j_pogo",
+            "fondo": "esc_yapacani_carretera",
+            "pos": [
+              171,
+              284
+            ],
+            "corto": "Pogo",
+            "requiere": {
+              "nodo": "y10",
+              "nivel": 44,
+              "totales": {
+                "ejercicio": 25
+              }
+            },
+            "dialogo_antes": [
+              [
+                "Narrador",
+                "La rotonda de la carretera está llena de gente saltando sin parar. Encima de un parlante gigante, un hombre de cresta verde grita por su megáfono."
+              ],
+              [
+                "Capitán Pogo",
+                "¡Soy el Caos Callejero y el pogo ahora es obligatorio! ¡Nadie para hasta que yo lo diga!"
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Capitán Pogo",
+                "¿Obligatorio...? No, el pogo siempre fue libre. Un hombre de poncho gris me dejó el parlante y dijo que así nadie se cansaría."
+              ],
+              [
+                "Capitán Pogo",
+                "Cuando lo prendí ya no pude apagarlo. Se fue por la carretera y no dijo adónde."
+              ],
+              [
+                "Ale",
+                "Yapacaní vuelve a sonar. El hombre del poncho gris sigue adelante: todavía queda camino por recorrer."
+              ],
+              [
+                "Dato del mapa",
+                "La fiesta municipal de Yapacaní es el 1 de mayo, por su origen campesino y obrero."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.6
+          },
+          {
+            "id": "ys",
+            "nombre": "Secreto: Claro del Monte",
+            "tipo": "secreto",
+            "nivel": 44,
+            "fuerza": 1.65,
+            "enemigos": [
+              "e_quirquincho",
+              "e_chicha"
+            ],
+            "despertable": [
+              "e_quirquincho",
+              "e_chicha"
+            ],
+            "fondo": "esc_yapacani_monte",
+            "pos": [
+              1087,
+              36
+            ],
+            "corto": "Secreto",
+            "requiere": {
+              "sublider_de": "yapacani",
+              "sublider_nodo": "y8",
+              "racha": 11
+            },
+            "dialogo_antes": [
+              [
+                "Narrador",
+                "Tu constancia te llevó al monte, al otro lado del río. Entre los árboles suenan un charango y un bombo."
+              ],
+              [
+                "Quirquincho",
+                "Mi charango tiene la caja de un quirquincho. Suena a armadura vieja... ¿quieres escucharlo?"
+              ],
+              [
+                "Doña Chicha",
+                "Mi bombo hace saltar la chicha de las ollas, hijo. ¡Sujétate!"
+              ]
+            ],
+            "dialogo_despues": [
+              [
+                "Quirquincho",
+                "Buen combate. Pocas veces mi armadura se queda sin ruido."
+              ],
+              [
+                "Doña Chicha",
+                "Tu música cuida a los demás. Llévame contigo, que yo también quiero pogo."
+              ]
+            ],
+            "oscurecer_fondo": 0.12,
+            "fuerza_hp": 1.8
+          }
+        ],
+        "nota": "Provisional: diálogos, historia de Capitán Pogo y el hombre del poncho gris, música de batalla (usa la de Montero) y fondos esc_yapacani_* (faltan las imágenes)."
       }
     ],
     "lugares": [

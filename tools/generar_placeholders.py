@@ -491,6 +491,12 @@ def main():
         "esc_portachuelo_catedral": ((55, 45, 70), (12, 8, 18), "sala"),
         "esc_portachuelo_escenario": ((90, 30, 60), (20, 5, 15), "escenario"),
         "esc_portachuelo_cielo": ((90, 110, 150), (20, 25, 50), "jichi"),
+        "esc_yapacani_calles": ((120, 40, 90), (30, 8, 25), "pueblo"),
+        "esc_yapacani_mercado": ((110, 70, 60), (28, 14, 22), "pueblo"),
+        "esc_yapacani_galpon": ((70, 30, 60), (16, 6, 22), "sala"),
+        "esc_yapacani_escenario": ((130, 20, 90), (25, 5, 25), "escenario"),
+        "esc_yapacani_carretera": ((40, 45, 70), (8, 8, 20), "jichi"),
+        "esc_yapacani_monte": ((40, 80, 45), (8, 22, 15), "curiche"),
     }
     for n, (a, b, t) in esc.items():
         guardar(escenario(n, a, b, t), "escenarios", n)

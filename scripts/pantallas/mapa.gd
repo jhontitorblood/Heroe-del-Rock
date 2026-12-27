@@ -32,6 +32,9 @@ func _ready() -> void:
 		hueco.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		v.add_child(hueco)
 		info.size_flags_horizontal = Control.SIZE_SHRINK_END
+	elif zona.get("info_esquina", "") == "arriba_derecha":
+		# Puntos repartidos por todo el mapa: el cuadro queda arriba a la derecha, bajo la barra de zonas
+		info.size_flags_horizontal = Control.SIZE_SHRINK_END
 	v.add_child(info)
 	var restantes := Estado.enemigos_restantes_antes_del_jefe(zona)
 	var iv := VBoxContainer.new()

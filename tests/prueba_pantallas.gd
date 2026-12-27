@@ -236,6 +236,43 @@ func _ready() -> void:
 				or Datos.sprite_ataque(img, false) == null or Datos.sprite_ataque(img, true) == null:
 			faltan_y.append(pid)
 	_ok("personajes de Yapacaní completos (%d): %s" % [cuenta_y, str(faltan_y)], cuenta_y == 31 and faltan_y.is_empty())
+	# Yapacaní: 12 nodos (7 normales, 2 sublíderes, líder, jefe y secreto) con cada personaje en un solo combate
+	var zy: Dictionary = Datos.zona("yapacani")
+	var tipos_y := {}
+	var vistos_y := {}
+	var mal_y := []
+	for n in zy["nodos"]:
+		tipos_y[n["tipo"]] = int(tipos_y.get(n["tipo"], 0)) + 1
+		if Datos.textura("escenarios", n["fondo"]) == null:
+			mal_y.append(n["fondo"])
+		for e in n["enemigos"]:
+			vistos_y[e] = int(vistos_y.get(e, 0)) + 1
+			if Datos.personaje(e).get("banda", "") != "Los Cambas Punk":
+				mal_y.append(e)
+	var una_vez_y: bool = vistos_y.size() == 31
+	for e in vistos_y:
+		if int(vistos_y[e]) != 1:
+			una_vez_y = false
+	var forma_y: bool = zy["nodos"].size() == 12 and tipos_y.get("normal", 0) == 7 and tipos_y.get("sublider", 0) == 2 \
+			and tipos_y.get("lider", 0) == 1 and tipos_y.get("jefe", 0) == 1 and tipos_y.get("secreto", 0) == 1
+	_ok("Yapacaní: 12 nodos con sus 31 personajes, cada uno una vez: %s" % str(mal_y), forma_y and una_vez_y and mal_y.is_empty())
+	_ok("el mapa de Yapacaní existe", Datos.textura("mapas", zy["mapa"]) != null)
+	# Se abre al vencer a Raven; su secreto lo abre Matraca; y el secreto de Portachuelo lo abre un sublíder de Yapacaní
+	var p11_antes: bool = Estado.nodo_vencido("p11")
+	Estado.estado_nodo("p11")["vencido"] = false
+	var y_cerrada: bool = not Estado.zona_disponible(zy)
+	Estado.estado_nodo("p11")["vencido"] = true
+	var y_abierta: bool = Estado.zona_disponible(zy)
+	Estado.estado_nodo("p11")["vencido"] = p11_antes
+	_ok("Yapacaní se abre al vencer a Raven", y_cerrada and y_abierta and zy["jefe_nodo"] == "y11")
+	var y4_antes: bool = Estado.nodo_vencido("y4")
+	Estado.estado_nodo("y4")["vencido"] = false
+	var sin_sub: bool = not Estado.sublider_vencido("yapacani")
+	Estado.estado_nodo("y4")["vencido"] = true
+	var con_sub: bool = Estado.sublider_vencido("yapacani")
+	Estado.estado_nodo("y4")["vencido"] = y4_antes
+	_ok("Tachuela abre el secreto de Portachuelo", sin_sub and con_sub and Datos.nodo("portachuelo", "ps")["requiere"].get("sublider_de", "") == "yapacani")
+	_ok("Matraca abre el secreto de Yapacaní", Datos.nodo("yapacani", "ys")["requiere"].get("sublider_nodo", "") == "y8")
 	var m9_antes: bool = Estado.nodo_vencido("m9")
 	Estado.estado_nodo("m9")["vencido"] = false
 	var p_cerrada: bool = not Estado.zona_disponible(Datos.zona("portachuelo"))

@@ -86,7 +86,7 @@ python3 tools/cortar_hoja_4poses.py --lote carpeta_de_hojas       # el nombre de
 
 Cada zona tiene su color de aura espectral: Cotoca celeste, Warnes amarillo, Montero naranja (fuego), Portachuelo violeta y Yapacaní **rosa neón**. El sello de Yapacaní (Los Cambas Punk): pañuelo a cuadros verde y blanco en el brazo, parche rosa con flor de toborochi, imperdibles y tachas.
 
-Yapacaní (31 personajes, banda "Los Cambas Punk", género punk) todavía no tiene nodos en el mapa: sus datos están en `data/personajes.json` y la zona se abre en la próxima versión.
+Yapacaní (31 personajes, banda "Los Cambas Punk", género punk) ya tiene mapa y 12 nodos en `data/territorios.json` (Portachuelo es igual): del 01 al 11 en el orden del mapa (04 y 08 sublíderes, 10 líder, 11 jefe) y el "???" es el secreto. Se abre al vencer a Raven; el secreto lo abre Matraca (racha de 11 días) y un sublíder de Yapacaní abre el secreto de Portachuelo.
 
 ## Escenarios — `assets/escenarios/` — 1280 × 720 px
 
@@ -98,6 +98,7 @@ Yapacaní (31 personajes, banda "Los Cambas Punk", género punk) todavía no tie
 | `esc_cotoca_laguna.png` | Combates en la laguna |
 | `esc_cotoca_curiche.png` | Combates en el curiche |
 | `esc_cotoca_jichi.png` | Combate contra el Jichi |
+| `esc_yapacani_calles.png`, `_mercado`, `_galpon`, `_escenario`, `_carretera`, `_monte` | Combates de Yapacaní (provisionales, sin arte final todavía) |
 
 ## Mapas — `assets/mapas/` — 1280 × 720 px
 
@@ -105,6 +106,7 @@ Yapacaní (31 personajes, banda "Los Cambas Punk", género punk) todavía no tie
 | --- | --- |
 | `mapa_santa_cruz.png` | Mapa de campaña de Santa Cruz, **2520 × 1440** con zona segura: Yapacaní, Portachuelo, Montero, Warnes, Cotoca y la capital. El espacio vacío de la izquierda lleva el panel de información |
 | `mapa_cotoca.png` | Mapa de la zona Cotoca, **2520 × 1440** con zona segura. Marcadores 01–08 = misiones en orden, 09 = zona secreta |
+| `mapa_yapacani.png` | Mapa de la zona Yapacaní, **2520 × 1440** con zona segura. Marcadores 01–11 = combates en orden (04 y 08 sublíderes, 10 líder, 11 jefe), ??? = zona secreta. `pos` de cada nodo = píxel × 2/3 − (200, 120) |
 
 ## Íconos de los puntos del mapa — `assets/ui/` — 256 × 256 px, fondo transparente
 
