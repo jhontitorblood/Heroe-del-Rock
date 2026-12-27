@@ -115,6 +115,8 @@ Los fondos de combate de las cinco zonas ya son arte final (16:9, 1672 × 941, m
 
 ## Íconos de los puntos del mapa — `assets/ui/` — 256 × 256 px, fondo transparente
 
+Las tres púas (`icono_bloqueado`, `icono_desbloqueado`, `icono_vencido`) y los cinco `tipo_*` (128 × 128) ya son arte final.
+
 | Archivo | Cuándo se muestra |
 | --- | --- |
 | `icono_bloqueado.png` | El punto todavía no se puede jugar |
@@ -189,4 +191,4 @@ Para cambiarla, sube otra canción con el mismo nombre (`musica_menu.ogg`). El v
 
 ## Íconos de misiones — `assets/ui/mis_*.png`
 
-Íconos planos provisionales (128×128) generados por `tools/generar_placeholders.py`: `mis_ejercicio`, `mis_practica`, `mis_casa`, `mis_trabajo` (tipos de tarea real), `mis_agua`, `mis_pausa` (micro-órdenes), `mis_enfoque`, `mis_reto` y `mis_hecha`. Se reemplazan subiendo un PNG con el mismo nombre.
+Medallones de arte final (128×128, fondo transparente, mismo estilo que las púas del mapa): `mis_ejercicio`, `mis_practica`, `mis_casa`, `mis_trabajo` (tipos de tarea real), `mis_agua`, `mis_pausa` (micro-órdenes), `mis_enfoque`, `mis_reto` y `mis_hecha`. Siguen sin la marca `origen`, así que `tools/generar_placeholders.py` no los sobrescribe. Se reemplazan subiendo un PNG con el mismo nombre.
